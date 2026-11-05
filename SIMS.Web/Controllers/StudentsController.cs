@@ -144,19 +144,41 @@ public class StudentsController : Controller
     public async Task<IActionResult> Delete(Guid id)
     {
         var student = await _studentService.GetStudentByIdAsync(id);
-        if (student != null)
+        if (student == null)
         {
-            // Delete Identity user
-            var appUser = _userManager.Users.FirstOrDefault(u => u.Email == student.StudentId + AppConstants.DefaultEmailDomain);
-            if (appUser != null)
-            {
-                await _userManager.DeleteAsync(appUser);
-            }
-
-            // Delete Student
-            await _studentService.DeleteStudentAsync(id);
-            TempData["SuccessMessage"] = "Student deleted successfully!";
+            TempData["ErrorMessage"] = "Student not found.";
+            return RedirectToAction(nameof(Index));
         }
+
+        var appUser = _userManager.Users.FirstOrDefault(u => u.Email == student.StudentId + AppConstants.DefaultEmailDomain);
+        if (appUser == null)
+        {
+            TempData["ErrorMessage"] = "Corresponding user account not found.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        var previousLockoutEnd = appUser.LockoutEnd;
+        var previousLockoutEnabled = appUser.LockoutEnabled;
+
+        await _userManager.SetLockoutEnabledAsync(appUser, true);
+        var lockoutResult = await _userManager.SetLockoutEndDateAsync(appUser, DateTimeOffset.MaxValue);
+        if (!lockoutResult.Succeeded)
+        {
+            TempData["ErrorMessage"] = "Failed to lock out student user account.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        var deleteSuccess = await _studentService.DeleteStudentAsync(id);
+        if (!deleteSuccess)
+        {
+            // Revert lockout to avoid leaving system in inconsistent state
+            await _userManager.SetLockoutEndDateAsync(appUser, previousLockoutEnd);
+            await _userManager.SetLockoutEnabledAsync(appUser, previousLockoutEnabled);
+            TempData["ErrorMessage"] = "Failed to delete student record.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        TempData["SuccessMessage"] = "Student deleted successfully!";
         return RedirectToAction(nameof(Index));
     }
 }
