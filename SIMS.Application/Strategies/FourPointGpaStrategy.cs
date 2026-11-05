@@ -40,3 +40,4 @@ public class FourPointGpaStrategy : IGpaCalculationStrategy
         return Math.Round(totalWeightedPoints / totalCredits, 2);
     }
 }
+

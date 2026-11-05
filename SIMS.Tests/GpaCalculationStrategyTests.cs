@@ -105,3 +105,4 @@ public class GpaCalculationStrategyTests
         gpa.Should().Be(8.5);
     }
 }
+
