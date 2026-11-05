@@ -30,6 +30,15 @@ public class FacultyController : Controller
         var course = await _facultyService.GetCourseByIdAsync(id);
         if (course == null) return NotFound();
 
+        if (!User.IsInRole("Administrator"))
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null || !await _facultyService.IsFacultyAssignedToCourseAsync(userId, id))
+            {
+                return Forbid();
+            }
+        }
+
         var grades = await _facultyService.GetCourseGradesAsync(id);
         
         ViewBag.CourseTitle = course.Title;
@@ -43,10 +52,29 @@ public class FacultyController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> SaveGrades(Guid courseId, List<CourseGradeUpdateDto> updates)
     {
+        var course = await _facultyService.GetCourseByIdAsync(courseId);
+        if (course == null) return NotFound();
+
+        if (!User.IsInRole("Administrator"))
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null || !await _facultyService.IsFacultyAssignedToCourseAsync(userId, id))
+            {
+                return Forbid();
+            }
+        }
+
         if (ModelState.IsValid)
         {
-            await _facultyService.UpdateGradesAsync(updates);
-            TempData["SuccessMessage"] = "Grades saved successfully!";
+            var success = await _facultyService.UpdateGradesAsync(courseId, updates);
+            if (success)
+            {
+                TempData["SuccessMessage"] = "Grades saved successfully!";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Failed to save grades. One or more enrollments do not belong to this course.";
+            }
         }
         else
         {
