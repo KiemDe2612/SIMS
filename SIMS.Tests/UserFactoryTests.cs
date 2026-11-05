@@ -103,3 +103,4 @@ public class UserFactoryTests
         studentServiceMock.Verify(s => s.CreateStudentAsync(It.IsAny<CreateStudentDto>()), Times.Never);
     }
 }
+
