@@ -6,6 +6,7 @@ using SIMS.Application.DTOs;
 using SIMS.Application.Interfaces;
 using SIMS.Domain.Constants;
 using SIMS.Domain.Entities;
+using SIMS.Web.Services;
 
 namespace SIMS.Web.Controllers;
 
@@ -14,11 +15,13 @@ public class StudentsController : Controller
 {
     private readonly IStudentService _studentService;
     private readonly UserManager<AppUser> _userManager;
+    private readonly IUserFactory _userFactory;
 
-    public StudentsController(IStudentService studentService, UserManager<AppUser> userManager)
+    public StudentsController(IStudentService studentService, UserManager<AppUser> userManager, IUserFactory? userFactory = null)
     {
         _studentService = studentService;
         _userManager = userManager;
+        _userFactory = userFactory ?? new UserFactory(userManager, studentService);
     }
 
     public async Task<IActionResult> Index()
@@ -52,26 +55,9 @@ public class StudentsController : Controller
     {
         if (ModelState.IsValid)
         {
-            // 1. Create Identity User
-            var email = $"{model.StudentId.ToLower()}{AppConstants.DefaultEmailDomain}";
-            var newUser = new AppUser
-            {
-                UserName = email,
-                Email = email,
-                EmailConfirmed = true,
-                FirstName = model.FirstName,
-                LastName = model.LastName
-            };
-
-            var result = await _userManager.CreateAsync(newUser, $"{model.StudentId}{AppConstants.DefaultPasswordSuffix}");
+            var result = await _userFactory.CreateStudentAsync(model);
             if (result.Succeeded)
             {
-                await _userManager.AddToRoleAsync(newUser, "Student");
-
-                // 2. Create Student Entity
-                model.UserId = newUser.Id;
-                await _studentService.CreateStudentAsync(model);
-
                 TempData["SuccessMessage"] = "Student created successfully!";
                 return RedirectToAction(nameof(Index));
             }
