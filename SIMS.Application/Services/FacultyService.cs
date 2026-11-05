@@ -14,10 +14,24 @@ public class FacultyService : IFacultyService
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<IEnumerable<Course>> GetAssignedCoursesAsync(string userId)
+    public async Task<Faculty?> GetFacultyByUserIdAsync(string userId)
     {
         var faculties = await _unitOfWork.Repository<Faculty>().FindAsync(f => f.UserId == userId);
-        var faculty = faculties.FirstOrDefault();
+        return faculties.FirstOrDefault();
+    }
+
+    public async Task<bool> IsFacultyAssignedToCourseAsync(string userId, Guid courseId)
+    {
+        var faculty = await GetFacultyByUserIdAsync(userId);
+        if (faculty == null) return false;
+
+        var course = await GetCourseByIdAsync(courseId);
+        return course != null && course.AssignedFacultyId == faculty.Id;
+    }
+
+    public async Task<IEnumerable<Course>> GetAssignedCoursesAsync(string userId)
+    {
+        var faculty = await GetFacultyByUserIdAsync(userId);
         
         if (faculty == null) return new List<Course>();
 
@@ -58,17 +72,29 @@ public class FacultyService : IFacultyService
         return result;
     }
 
-    public async Task UpdateGradesAsync(IEnumerable<CourseGradeUpdateDto> updates)
+    public async Task<bool> UpdateGradesAsync(Guid courseId, IEnumerable<CourseGradeUpdateDto> updates)
     {
-        foreach (var update in updates)
+        var updateList = updates?.ToList() ?? new List<CourseGradeUpdateDto>();
+        if (updateList.Count == 0) return true;
+
+        var enrollmentsToUpdate = new List<Enrollment>();
+        foreach (var update in updateList)
         {
             var enrollment = await _unitOfWork.Repository<Enrollment>().GetByIdAsync(update.EnrollmentId);
-            if (enrollment != null)
+            if (enrollment == null || enrollment.CourseId != courseId)
             {
-                enrollment.Grade = update.Grade;
-                _unitOfWork.Repository<Enrollment>().Update(enrollment);
+                return false;
             }
+            enrollment.Grade = update.Grade;
+            enrollmentsToUpdate.Add(enrollment);
         }
+
+        foreach (var enrollment in enrollmentsToUpdate)
+        {
+            _unitOfWork.Repository<Enrollment>().Update(enrollment);
+        }
+
         await _unitOfWork.CompleteAsync();
+        return true;
     }
 }
