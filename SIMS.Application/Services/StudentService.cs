@@ -81,7 +81,8 @@ public class StudentService : IStudentService
         var student = await _unitOfWork.Repository<Student>().GetByIdAsync(id);
         if (student == null) return false;
 
-        _unitOfWork.Repository<Student>().Remove(student);
+        student.IsDeleted = true;
+        _unitOfWork.Repository<Student>().Update(student);
         var result = await _unitOfWork.CompleteAsync();
         return result > 0;
     }
