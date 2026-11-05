@@ -2,121 +2,108 @@
 
 @{
     ViewData["Title"] = "Kết quả học tập";
+    var passedCredits = Model.Where(g => g.Grade >= 5.0).Sum(g => g.Credits);
+    var gradedItems   = Model.Where(g => g.Grade.HasValue).ToList();
+    var cpa           = gradedItems.Any()
+                            ? Math.Round(gradedItems.Average(g => g.Grade!.Value), 2)
+                            : (double?)null;
 }
 
-<div class="container-fluid px-4">
-    <h1 class="mt-4 text-primary"><i class="bi bi-award"></i> @ViewData["Title"]</h1>
-    <ol class="breadcrumb mb-4">
-        <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
-        <li class="breadcrumb-item active">Xem điểm</li>
-    </ol>
+<div class="page-head">
+    <div>
+        <nav aria-label="Breadcrumb" style="margin-bottom:4px">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Bảng điểm</li>
+            </ol>
+        </nav>
+        <h1><i class="bi bi-award" aria-hidden="true"></i> @ViewData["Title"]</h1>
+    </div>
+</div>
 
-    <div class="row">
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-0 bg-primary text-white shadow h-100 py-2 rounded-3">
-                <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-uppercase mb-1">Tổng tín chỉ tích lũy</div>
-                            <div class="h3 mb-0 font-weight-bold">
-                                @Model.Where(g => g.Grade >= 5.0).Sum(g => g.Credits)
-                            </div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="bi bi-journal-text fa-2x text-white-50 opacity-50 fs-1"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-0 bg-success text-white shadow h-100 py-2 rounded-3">
-                <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-uppercase mb-1">Điểm Trung Bình (CPA)</div>
-                            <div class="h3 mb-0 font-weight-bold">
-                                @if (Model.Any(g => g.Grade.HasValue))
-                                {
-                                    @Math.Round(Model.Where(g => g.Grade.HasValue).Average(g => g.Grade.Value), 2)
-                                }
-                                else
-                                {
-                                    <span>N/A</span>
-                                }
-                            </div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="bi bi-graph-up fa-2x text-white-50 opacity-50 fs-1"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<!-- KPI strip -->
+<div class="stat-strip" role="region" aria-label="Tóm tắt kết quả học tập">
+    <div class="stat-card">
+        <span class="stat-icon teal" aria-hidden="true"><i class="bi bi-journal-text"></i></span>
+        <div>
+            <div class="stat-label">Tín chỉ tích lũy (Đạt)</div>
+            <div class="stat-value">@passedCredits</div>
         </div>
     </div>
+    <div class="stat-card">
+        <span class="stat-icon green" aria-hidden="true"><i class="bi bi-graph-up"></i></span>
+        <div>
+            <div class="stat-label">Điểm trung bình (CPA)</div>
+            <div class="stat-value">@(cpa.HasValue ? cpa.Value.ToString("F2") : "N/A")</div>
+        </div>
+    </div>
+</div>
 
-    <div class="card mb-4 shadow-sm border-0">
-        <div class="card-header bg-white pt-4 pb-0">
-            <h5 class="mb-0 text-dark"><i class="bi bi-list-columns-reverse"></i> Bảng điểm chi tiết</h5>
-        </div>
-        <div class="card-body">
-            @if(!Model.Any())
-            {
-                <div class="alert alert-info">Bạn chưa có dữ liệu học tập nào trong hệ thống.</div>
-            }
-            else
-            {
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle">
-                        <thead class="table-light">
+<!-- Chi tiết bảng điểm -->
+<div class="card">
+    <div class="card-header">
+        <h5><i class="bi bi-list-columns-reverse text-muted me-1" aria-hidden="true"></i> Bảng điểm chi tiết</h5>
+    </div>
+    <div class="card-body">
+        @if (!Model.Any())
+        {
+            <div class="empty">
+                <span class="empty-icon"><i class="bi bi-clipboard-data" aria-hidden="true"></i></span>
+                <h6>Chưa có dữ liệu học tập</h6>
+                <p>Bạn chưa đăng ký hoặc chưa có điểm trong hệ thống.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Học kỳ</th>
+                            <th scope="col">Mã môn</th>
+                            <th scope="col">Tên môn học</th>
+                            <th scope="col">Tín chỉ</th>
+                            <th scope="col">Điểm</th>
+                            <th scope="col">Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
                             <tr>
-                                <th>Học kỳ</th>
-                                <th>Mã môn</th>
-                                <th>Tên môn học</th>
-                                <th>Số Tín chỉ</th>
-                                <th>Điểm tổng kết</th>
-                                <th>Trạng thái</th>
+                                <td class="text-muted" style="font-size:.88rem">@item.SemesterName</td>
+                                <td><span class="badge bg-secondary">@item.CourseCode</span></td>
+                                <td class="fw-bold">@item.CourseTitle</td>
+                                <td>@item.Credits <span class="text-muted" style="font-size:.82rem">TC</span></td>
+                                <td>
+                                    @if (item.Grade.HasValue)
+                                    {
+                                        <span class="fw-bold" style="color:var(--accent);font-size:1.05rem">@item.Grade.Value.ToString("F1")</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted fst-italic" style="font-size:.88rem">Chưa có điểm</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (!item.Grade.HasValue)
+                                    {
+                                        <span class="badge bg-warning">Đang học</span>
+                                    }
+                                    else if (item.Grade >= 5.0)
+                                    {
+                                        <span class="badge bg-success"><i class="bi bi-check2" aria-hidden="true"></i> Đạt</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger"><i class="bi bi-x" aria-hidden="true"></i> Không đạt</span>
+                                    }
+                                </td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var item in Model)
-                            {
-                                <tr>
-                                    <td>@item.SemesterName</td>
-                                    <td><span class="badge bg-secondary">@item.CourseCode</span></td>
-                                    <td class="fw-bold">@item.CourseTitle</td>
-                                    <td>@item.Credits</td>
-                                    <td>
-                                        @if(item.Grade.HasValue)
-                                        {
-                                            <span class="fw-bold text-primary">@item.Grade.Value</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="text-muted fst-italic">Chưa có điểm</span>
-                                        }
-                                    </td>
-                                    <td>
-                                        @if(!item.Grade.HasValue)
-                                        {
-                                            <span class="badge bg-warning text-dark">Đang học</span>
-                                        }
-                                        else if(item.Grade >= 5.0)
-                                        {
-                                            <span class="badge bg-success">Passed</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-danger">Not Passed</span>
-                                        }
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-            }
-        </div>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
     </div>
 </div>
