@@ -8,10 +8,12 @@ public class UnitOfWork : IUnitOfWork
 {
     private readonly ApplicationDbContext _context;
     private Hashtable? _repositories;
+    private readonly Func<Type, ApplicationDbContext, object?>? _repositoryFactory;
 
-    public UnitOfWork(ApplicationDbContext context)
+    public UnitOfWork(ApplicationDbContext context, Func<Type, ApplicationDbContext, object?>? repositoryFactory = null)
     {
         _context = context;
+        _repositoryFactory = repositoryFactory;
     }
 
     public IGenericRepository<T> Repository<T>() where T : class
@@ -22,10 +24,14 @@ public class UnitOfWork : IUnitOfWork
 
         if (!_repositories.ContainsKey(type))
         {
-            var repositoryType = typeof(GenericRepository<>);
-            var repositoryInstance = Activator.CreateInstance(repositoryType.MakeGenericType(typeof(T)), _context);
+            object? repositoryInstance = _repositoryFactory?.Invoke(typeof(T), _context);
+            if (repositoryInstance == null)
+            {
+                var repositoryType = typeof(GenericRepository<>);
+                repositoryInstance = Activator.CreateInstance(repositoryType.MakeGenericType(typeof(T)), _context);
+            }
 
-            _repositories.Add(type, repositoryInstance);
+            _repositories.Add(type, repositoryInstance!);
         }
 
         return (IGenericRepository<T>)_repositories[type]!;
