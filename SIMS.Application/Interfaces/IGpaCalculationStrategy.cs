@@ -15,3 +15,4 @@ public interface IGpaCalculationStrategy
     /// </summary>
     double CalculateGpa(IEnumerable<Enrollment> enrollments);
 }
+

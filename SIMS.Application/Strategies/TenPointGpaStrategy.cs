@@ -35,3 +35,4 @@ public class TenPointGpaStrategy : IGpaCalculationStrategy
         return Math.Round(totalWeightedPoints / totalCredits, 2);
     }
 }
+
