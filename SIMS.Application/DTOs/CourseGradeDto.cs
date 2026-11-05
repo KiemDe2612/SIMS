@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace SIMS.Application.DTOs;
 
 public class CourseGradeDto
@@ -12,5 +14,6 @@ public class CourseGradeDto
 public class CourseGradeUpdateDto
 {
     public Guid EnrollmentId { get; set; }
+    [Range(0.0, 10.0, ErrorMessage = "Điểm phải nằm trong khoảng từ 0 đến 10.")]
     public double? Grade { get; set; }
 }
