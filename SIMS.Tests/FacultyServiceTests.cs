@@ -187,4 +187,49 @@ public class FacultyServiceTests
         grades[0].StudentName.Should().NotBe("Student SE12345");
         grades[0].StudentCode.Should().Be("SE12345");
     }
+
+    [Theory]
+    [InlineData(10.1)]
+    [InlineData(-1.0)]
+    public async Task UpdateGrades_InvalidGradeRange_ThrowsArgumentOutOfRangeException(double invalidGrade)
+    {
+        var courseId = Guid.NewGuid();
+        var service = new FacultyService(_uow.Object);
+        var updates = new[]
+        {
+            new CourseGradeUpdateDto { EnrollmentId = Guid.NewGuid(), Grade = invalidGrade }
+        };
+
+        var act = () => service.UpdateGradesAsync(courseId, updates);
+
+        await act.Should().ThrowAsync<ArgumentOutOfRangeException>();
+        _enrollments.Verify(r => r.Update(It.IsAny<Enrollment>()), Times.Never);
+        _uow.Verify(u => u.CompleteAsync(), Times.Never);
+    }
+
+    [Theory]
+    [InlineData(0.0)]
+    [InlineData(10.0)]
+    [InlineData(null)]
+    public async Task UpdateGrades_ValidGrades_AreAccepted(double? validGrade)
+    {
+        var courseId = Guid.NewGuid();
+        var enrollmentId = Guid.NewGuid();
+        var enrollment = new Enrollment { CourseId = courseId, Grade = 5.0 };
+        typeof(BaseEntity).GetProperty("Id")!.SetValue(enrollment, enrollmentId);
+        _enrollments.Setup(r => r.GetByIdAsync(enrollmentId)).ReturnsAsync(enrollment);
+
+        var service = new FacultyService(_uow.Object);
+        var updates = new[]
+        {
+            new CourseGradeUpdateDto { EnrollmentId = enrollmentId, Grade = validGrade }
+        };
+
+        var result = await service.UpdateGradesAsync(courseId, updates);
+
+        result.Should().BeTrue();
+        enrollment.Grade.Should().Be(validGrade);
+        _enrollments.Verify(r => r.Update(enrollment), Times.Once);
+        _uow.Verify(u => u.CompleteAsync(), Times.Once);
+    }
 }

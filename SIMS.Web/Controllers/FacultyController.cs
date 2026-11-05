@@ -66,14 +66,21 @@ public class FacultyController : Controller
 
         if (ModelState.IsValid)
         {
-            var success = await _facultyService.UpdateGradesAsync(courseId, updates);
-            if (success)
+            try
             {
-                TempData["SuccessMessage"] = "Grades saved successfully!";
+                var success = await _facultyService.UpdateGradesAsync(courseId, updates);
+                if (success)
+                {
+                    TempData["SuccessMessage"] = "Grades saved successfully!";
+                }
+                else
+                {
+                    TempData["ErrorMessage"] = "Failed to save grades. One or more enrollments do not belong to this course.";
+                }
             }
-            else
+            catch (ArgumentOutOfRangeException ex)
             {
-                TempData["ErrorMessage"] = "Failed to save grades. One or more enrollments do not belong to this course.";
+                TempData["ErrorMessage"] = ex.Message;
             }
         }
         else

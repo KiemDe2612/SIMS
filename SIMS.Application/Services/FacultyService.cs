@@ -85,6 +85,14 @@ public class FacultyService : IFacultyService
         var updateList = updates?.ToList() ?? new List<CourseGradeUpdateDto>();
         if (updateList.Count == 0) return true;
 
+        foreach (var update in updateList)
+        {
+            if (update.Grade.HasValue && (update.Grade.Value < 0.0 || update.Grade.Value > 10.0))
+            {
+                throw new ArgumentOutOfRangeException(nameof(updates), "Điểm phải nằm trong khoảng từ 0 đến 10 hoặc để trống.");
+            }
+        }
+
         var enrollmentsToUpdate = new List<Enrollment>();
         foreach (var update in updateList)
         {
