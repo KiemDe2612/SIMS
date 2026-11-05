@@ -2,78 +2,67 @@
 
 @{
     ViewData["Title"] = "Hồ sơ cá nhân";
+    // Lấy 1-2 ký tự đầu từ tên để làm avatar initials
+    var parts    = Model.FullName?.Split(' ', StringSplitOptions.RemoveEmptyEntries) ?? Array.Empty<string>();
+    var initials = parts.Length >= 2
+                        ? $"{parts[0][0]}{parts[^1][0]}"
+                        : (parts.Length == 1 ? parts[0][0].ToString() : "?");
+    initials = initials.ToUpper();
 }
 
-<div class="container-fluid px-4">
-    <h1 class="mt-4 text-primary"><i class="bi bi-person-badge"></i> @ViewData["Title"]</h1>
-    <ol class="breadcrumb mb-4">
-        <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
-        <li class="breadcrumb-item active">Hồ sơ cá nhân</li>
-    </ol>
+<div class="page-head">
+    <div>
+        <nav aria-label="Breadcrumb" style="margin-bottom:4px">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Hồ sơ cá nhân</li>
+            </ol>
+        </nav>
+        <h1><i class="bi bi-person-badge" aria-hidden="true"></i> @ViewData["Title"]</h1>
+    </div>
+</div>
 
-    <div class="row">
-        <div class="col-xl-4">
-            <div class="card mb-4 shadow-sm border-0">
-                <div class="card-body text-center">
-                    <img src="https://ui-avatars.com/api/?name=@Model.FullName&background=random&size=128" alt="avatar" class="rounded-circle img-fluid mb-3" style="width: 150px;">
-                    <h5 class="my-3">@Model.FullName</h5>
-                    <p class="text-muted mb-1"><i class="bi bi-mortarboard-fill text-primary"></i> Sinh viên Đại học</p>
-                    <p class="text-muted mb-4"><span class="badge bg-primary px-3 py-2">Mã SV: @Model.StudentId</span></p>
+<div class="grid-2" style="max-width:960px">
+    <!-- Avatar card -->
+    <div style="grid-column:1;max-width:280px">
+        <div class="card text-center">
+            <div class="card-body" style="padding:28px 20px 24px">
+                <div class="profile-avatar-wrap">
+                    <div class="profile-avatar" aria-label="Ảnh đại diện – @Model.FullName" role="img">
+                        @initials
+                    </div>
                 </div>
+                <h5 class="mt-3 mb-1" style="font-size:1.1rem">@Model.FullName</h5>
+                <p class="text-muted mb-2" style="font-size:.88rem">
+                    <i class="bi bi-mortarboard-fill" aria-hidden="true"></i> Sinh viên Đại học
+                </p>
+                <span class="badge bg-secondary px-3 py-2">Mã SV: @Model.StudentId</span>
             </div>
         </div>
-        <div class="col-xl-8">
-            <div class="card mb-4 shadow-sm border-0">
-                <div class="card-header bg-white pt-4 pb-0">
-                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> Thông tin chi tiết</h5>
-                </div>
-                <div class="card-body">
-                    <div class="row mb-3">
-                        <div class="col-sm-3">
-                            <p class="mb-0 fw-bold">Họ và tên</p>
-                        </div>
-                        <div class="col-sm-9">
-                            <p class="text-muted mb-0">@Model.FullName</p>
-                        </div>
-                    </div>
-                    <hr>
-                    <div class="row mb-3">
-                        <div class="col-sm-3">
-                            <p class="mb-0 fw-bold">Email (Tài khoản)</p>
-                        </div>
-                        <div class="col-sm-9">
-                            <p class="text-muted mb-0">@Model.Email</p>
-                        </div>
-                    </div>
-                    <hr>
-                    <div class="row mb-3">
-                        <div class="col-sm-3">
-                            <p class="mb-0 fw-bold">Khoa (Department)</p>
-                        </div>
-                        <div class="col-sm-9">
-                            <p class="text-muted mb-0">@Model.DepartmentName</p>
-                        </div>
-                    </div>
-                    <hr>
-                    <div class="row mb-3">
-                        <div class="col-sm-3">
-                            <p class="mb-0 fw-bold">Ngày sinh</p>
-                        </div>
-                        <div class="col-sm-9">
-                            <p class="text-muted mb-0">@Model.DateOfBirth.ToString("dd/MM/yyyy")</p>
-                        </div>
-                    </div>
-                    <hr>
-                    <div class="row mb-3">
-                        <div class="col-sm-3">
-                            <p class="mb-0 fw-bold">Địa chỉ</p>
-                        </div>
-                        <div class="col-sm-9">
-                            <p class="text-muted mb-0">@Model.Address</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    </div>
+
+    <!-- Detail card -->
+    <div class="card">
+        <div class="card-header">
+            <h5><i class="bi bi-info-circle text-muted me-1" aria-hidden="true"></i> Thông tin chi tiết</h5>
+        </div>
+        <div class="card-body">
+            <dl class="profile-dl">
+                <dt>Họ và tên</dt>
+                <dd>@Model.FullName</dd>
+
+                <dt>Email (Tài khoản)</dt>
+                <dd><a href="mailto:@Model.Email">@Model.Email</a></dd>
+
+                <dt>Khoa</dt>
+                <dd>@Model.DepartmentName</dd>
+
+                <dt>Ngày sinh</dt>
+                <dd>@Model.DateOfBirth.ToString("dd/MM/yyyy")</dd>
+
+                <dt>Địa chỉ</dt>
+                <dd>@(string.IsNullOrWhiteSpace(Model.Address) ? "—" : Model.Address)</dd>
+            </dl>
         </div>
     </div>
 </div>

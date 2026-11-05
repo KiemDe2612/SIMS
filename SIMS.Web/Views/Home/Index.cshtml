@@ -1,66 +1,213 @@
 @{
     ViewData["Title"] = "Tổng quan";
+}
+
+@* ══════════════════════════════════════════════
+   ADMIN Dashboard
+   ══════════════════════════════════════════════ *@
+@if (User.IsInRole("Administrator"))
+{
     var departments = ((List<KeyValuePair<string, int>>)ViewBag.DepartmentCounts)
         .Select(p => new { Name = p.Key, Count = p.Value }).ToList();
     var max = Math.Max(1, departments.Any() ? departments.Max(d => d.Count) : 1);
+
+    <div class="page-head">
+        <div>
+            <h1><i class="bi bi-grid-1x2" aria-hidden="true"></i> Tổng quan hệ thống</h1>
+            <p>Số liệu thời gian thực – SIMS.</p>
+        </div>
+        <a asp-controller="Students" asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> Thêm sinh viên
+        </a>
+    </div>
+
+    <section class="kpi-strip" aria-label="Số liệu chính">
+        <a class="kpi" href="/Students" aria-label="@ViewBag.TotalStudents sinh viên – xem danh sách">
+            <div class="kpi-label">Sinh viên</div>
+            <div class="kpi-value">@ViewBag.TotalStudents</div>
+            <div class="kpi-note">Xem danh sách <i class="bi bi-arrow-right" aria-hidden="true"></i></div>
+        </a>
+        <a class="kpi" href="/Courses" aria-label="@ViewBag.TotalCourses khóa học – xem danh sách">
+            <div class="kpi-label">Khóa học</div>
+            <div class="kpi-value">@ViewBag.TotalCourses</div>
+            <div class="kpi-note">Xem danh sách <i class="bi bi-arrow-right" aria-hidden="true"></i></div>
+        </a>
+        <a class="kpi" href="/Faculty" aria-label="@ViewBag.TotalFaculties giảng viên">
+            <div class="kpi-label">Giảng viên</div>
+            <div class="kpi-value">@ViewBag.TotalFaculties</div>
+            <div class="kpi-note">Xem môn phụ trách <i class="bi bi-arrow-right" aria-hidden="true"></i></div>
+        </a>
+    </section>
+
+    <div class="grid-2">
+        <section class="card" aria-labelledby="dept-title">
+            <div class="panel-head">
+                <h2 id="dept-title">Sinh viên theo khoa</h2>
+                <span class="text-muted" style="font-size:.85rem">@ViewBag.TotalStudents sinh viên</span>
+            </div>
+            <div class="card-body">
+                @if (departments.Any())
+                {
+                    <ul class="bar-list" role="list">
+                        @foreach (var d in departments)
+                        {
+                            <li>
+                                <div class="bar-row"><span>@d.Name</span><b>@d.Count</b></div>
+                                <div class="bar-track" role="progressbar" aria-valuenow="@d.Count" aria-valuemin="0" aria-valuemax="@max" aria-label="@d.Name: @d.Count sinh viên">
+                                    <div class="bar-fill" style="width:@((d.Count * 100 / max))%"></div>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <div class="empty">
+                        <span class="empty-icon"><i class="bi bi-bar-chart" aria-hidden="true"></i></span>
+                        <h6>Chưa có dữ liệu</h6>
+                        <p>Thêm sinh viên để xem thống kê theo khoa.</p>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <section class="card" aria-labelledby="quicklinks-title">
+            <div class="panel-head">
+                <h2 id="quicklinks-title">Truy cập nhanh</h2>
+            </div>
+            <div class="card-body" style="padding-top:4px">
+                <a href="/Students/Create" class="link-row">
+                    <div>
+                        <span style="font-size:.95rem;font-weight:500">Thêm sinh viên mới</span>
+                        <span>Tạo tài khoản và hồ sơ sinh viên</span>
+                    </div>
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+                <a href="/Courses/Create" class="link-row">
+                    <div>
+                        <span style="font-size:.95rem;font-weight:500">Tạo khóa học mới</span>
+                        <span>Thêm môn học vào hệ thống</span>
+                    </div>
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+                <a href="/Students" class="link-row">
+                    <div>
+                        <span style="font-size:.95rem;font-weight:500">Danh sách sinh viên</span>
+                        <span>Xem, sửa, xóa thông tin</span>
+                    </div>
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+                <a href="/Courses" class="link-row">
+                    <div>
+                        <span style="font-size:.95rem;font-weight:500">Danh sách khóa học</span>
+                        <span>Quản lý phân công giảng viên</span>
+                    </div>
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </section>
+    </div>
 }
 
-<div class="page-head">
-    <div>
-        <h1>Tổng quan</h1>
-        <p>Số liệu hiện tại của hệ thống quản lý sinh viên.</p>
+@* ══════════════════════════════════════════════
+   STUDENT Dashboard
+   ══════════════════════════════════════════════ *@
+@if (User.IsInRole("Student"))
+{
+    <div class="page-head">
+        <div>
+            <h1><i class="bi bi-mortarboard" aria-hidden="true"></i> Trang chủ Sinh viên</h1>
+            <p>Chào mừng bạn đến với SIMS – Hệ thống quản lý sinh viên.</p>
+        </div>
     </div>
-    @if (User.IsInRole("Administrator"))
-    {
-        <a asp-controller="Students" asp-action="Create" class="btn btn-primary">
-            <i class="bi bi-plus-lg"></i> Thêm sinh viên
+
+    <div class="grid-eq">
+        <a href="/StudentPortal/Profile" class="card card-action-link" style="text-decoration:none;color:inherit">
+            <div class="card-body d-flex gap-3 align-items-center">
+                <span class="stat-icon teal" style="width:48px;height:48px;border-radius:12px;font-size:1.4rem;flex:none" aria-hidden="true">
+                    <i class="bi bi-person-badge"></i>
+                </span>
+                <div>
+                    <div style="font-weight:600;font-size:1rem">Hồ sơ cá nhân</div>
+                    <div class="text-muted" style="font-size:.88rem">Xem thông tin tài khoản của bạn</div>
+                </div>
+                <i class="bi bi-chevron-right ms-auto text-muted" aria-hidden="true"></i>
+            </div>
         </a>
-    }
-</div>
+        <a href="/StudentPortal/Registration" class="card card-action-link" style="text-decoration:none;color:inherit">
+            <div class="card-body d-flex gap-3 align-items-center">
+                <span class="stat-icon" style="width:48px;height:48px;border-radius:12px;font-size:1.4rem;flex:none;background:#eff6ff;color:#2563eb" aria-hidden="true">
+                    <i class="bi bi-plus-square"></i>
+                </span>
+                <div>
+                    <div style="font-weight:600;font-size:1rem">Đăng ký môn học</div>
+                    <div class="text-muted" style="font-size:.88rem">Đăng ký hoặc hủy học phần</div>
+                </div>
+                <i class="bi bi-chevron-right ms-auto text-muted" aria-hidden="true"></i>
+            </div>
+        </a>
+        <a href="/StudentPortal/MyGrades" class="card card-action-link" style="text-decoration:none;color:inherit">
+            <div class="card-body d-flex gap-3 align-items-center">
+                <span class="stat-icon green" style="width:48px;height:48px;border-radius:12px;font-size:1.4rem;flex:none" aria-hidden="true">
+                    <i class="bi bi-bar-chart-line"></i>
+                </span>
+                <div>
+                    <div style="font-weight:600;font-size:1rem">Bảng điểm (CPA)</div>
+                    <div class="text-muted" style="font-size:.88rem">Xem kết quả học tập của bạn</div>
+                </div>
+                <i class="bi bi-chevron-right ms-auto text-muted" aria-hidden="true"></i>
+            </div>
+        </a>
+        <div class="card">
+            <div class="card-body">
+                <div class="text-muted" style="font-size:.85rem;font-weight:500;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Thông tin</div>
+                <p style="font-size:.95rem;margin:0;color:var(--ink-2)">Liên hệ phòng Đào tạo nếu cần hỗ trợ về đăng ký học phần hoặc bảng điểm.</p>
+            </div>
+        </div>
+    </div>
+}
 
-<section class="kpi-strip" aria-label="Số liệu chính">
-    <a class="kpi" href="/Students">
-        <div class="kpi-label">Sinh viên</div>
-        <div class="kpi-value">@ViewBag.TotalStudents</div>
-        <div class="kpi-note">Xem danh sách</div>
-    </a>
-    <a class="kpi" href="/Courses">
-        <div class="kpi-label">Khóa học</div>
-        <div class="kpi-value">@ViewBag.TotalCourses</div>
-        <div class="kpi-note">Xem danh sách</div>
-    </a>
-    <a class="kpi" href="/Faculties">
-        <div class="kpi-label">Giảng viên</div>
-        <div class="kpi-value">@ViewBag.TotalFaculties</div>
-        <div class="kpi-note">Xem danh sách</div>
-    </a>
-</section>
+@* ══════════════════════════════════════════════
+   FACULTY Dashboard
+   ══════════════════════════════════════════════ *@
+@if (User.IsInRole("Faculty") && !User.IsInRole("Administrator"))
+{
+    <div class="page-head">
+        <div>
+            <h1><i class="bi bi-easel" aria-hidden="true"></i> Trang chủ Giảng viên</h1>
+            <p>Xem và nhập điểm cho các môn học bạn đang phụ trách.</p>
+        </div>
+        <a href="/Faculty" class="btn btn-primary">
+            <i class="bi bi-pencil-square" aria-hidden="true"></i> Nhập điểm
+        </a>
+    </div>
 
-<div class="grid-2">
-    <section class="card" aria-labelledby="dept-title">
-        <div class="panel-head">
-            <h2 id="dept-title">Sinh viên theo khoa</h2>
-            <span class="text-muted" style="font-size:.85rem">@ViewBag.TotalStudents sinh viên</span>
+    <div class="card">
+        <div class="card-body d-flex gap-3 align-items-center" style="padding:24px">
+            <span class="stat-icon teal" style="width:52px;height:52px;border-radius:12px;font-size:1.5rem;flex:none" aria-hidden="true">
+                <i class="bi bi-journal-bookmark"></i>
+            </span>
+            <div>
+                <div style="font-weight:600;font-size:1.05rem">Môn phụ trách &amp; Điểm số</div>
+                <div class="text-muted" style="font-size:.9rem;margin-top:2px">Xem danh sách các môn học được phân công và nhập điểm cho sinh viên.</div>
+            </div>
+            <a href="/Faculty" class="btn btn-outline-primary ms-auto" style="white-space:nowrap">
+                Xem ngay <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
         </div>
-        <div class="card-body">
-            <ul class="bar-list">
-                @foreach (var d in departments)
-                {
-                    <li>
-                        <div class="bar-row"><span>@d.Name</span><b>@d.Count</b></div>
-                        <div class="bar-track"><div class="bar-fill" style="width:@((d.Count * 100 / max))%"></div></div>
-                    </li>
-                }
-            </ul>
-        </div>
-    </section>
+    </div>
+}
 
-    <section class="card" aria-labelledby="recent-title">
-        <div class="panel-head">
-            <h2 id="recent-title">Đăng ký gần đây</h2>
+@* Chưa đăng nhập hoặc không có vai trò *@
+@if (!User.Identity?.IsAuthenticated ?? true)
+{
+    <div class="page-head">
+        <div>
+            <h1>Chào mừng đến SIMS</h1>
+            <p>Hệ thống Quản lý Thông tin Sinh viên.</p>
         </div>
-        <div class="card-body">
-            <div class="empty">Chưa có đăng ký môn học nào.</div>
-        </div>
-    </section>
-</div>
+        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary">
+            <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Đăng nhập
+        </a>
+    </div>
+}
