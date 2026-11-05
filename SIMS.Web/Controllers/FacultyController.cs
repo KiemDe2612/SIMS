@@ -58,7 +58,7 @@ public class FacultyController : Controller
         if (!User.IsInRole("Administrator"))
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (userId == null || !await _facultyService.IsFacultyAssignedToCourseAsync(userId, id))
+            if (userId == null || !await _facultyService.IsFacultyAssignedToCourseAsync(userId, courseId))
             {
                 return Forbid();
             }
