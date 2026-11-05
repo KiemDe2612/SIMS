@@ -1,5 +1,6 @@
 using SIMS.Application.DTOs;
 using SIMS.Application.Interfaces;
+using SIMS.Application.Observers;
 using SIMS.Domain.Constants;
 using SIMS.Domain.Entities;
 using SIMS.Domain.Interfaces;
@@ -9,11 +10,15 @@ namespace SIMS.Application.Services;
 public class StudentPortalService : IStudentPortalService
 {
     private readonly IUnitOfWork _unitOfWork;
+    private readonly EnrollmentSubject _enrollmentSubject;
 
-    public StudentPortalService(IUnitOfWork unitOfWork)
+    public StudentPortalService(IUnitOfWork unitOfWork, EnrollmentSubject? enrollmentSubject = null)
     {
         _unitOfWork = unitOfWork;
+        _enrollmentSubject = enrollmentSubject ?? new EnrollmentSubject();
     }
+
+    public EnrollmentSubject EnrollmentSubject => _enrollmentSubject;
 
     public async Task<Student?> GetStudentEntityByUserIdAsync(string userId)
     {
@@ -114,7 +119,14 @@ public class StudentPortalService : IStudentPortalService
         };
 
         await _unitOfWork.Repository<Enrollment>().AddAsync(enrollment);
-        return await _unitOfWork.CompleteAsync() > 0;
+        var success = await _unitOfWork.CompleteAsync() > 0;
+        if (success)
+        {
+            await _enrollmentSubject.Notify(enrollment);
+            return true;
+        }
+
+        return false;
     }
 
     public async Task<bool> DropCourseAsync(string userId, Guid courseId)
