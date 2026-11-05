@@ -143,3 +143,4 @@ public class EnrollmentObserverTests
         observerMock.Verify(o => o.OnEnrolled(It.IsAny<Enrollment>()), Times.Never);
     }
 }
+

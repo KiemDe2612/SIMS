@@ -6,3 +6,4 @@ public interface IEnrollmentObserver
 {
     Task OnEnrolled(Enrollment enrollment);
 }
+
