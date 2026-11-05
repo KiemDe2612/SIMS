@@ -21,9 +21,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\SIMS.Application\SIMS.Application.csproj" />
     <ProjectReference Include="..\SIMS.Domain\SIMS.Domain.csproj" />
     <ProjectReference Include="..\SIMS.Infrastructure\SIMS.Infrastructure.csproj" />
+    <ProjectReference Include="..\SIMS.Web\SIMS.Web.csproj" />
   </ItemGroup>
 
 </Project>
