@@ -53,17 +53,25 @@ public class FacultyService : IFacultyService
         var students = await _unitOfWork.Repository<Student>().FindAsync(s => studentIds.Contains(s.Id));
         var studentsById = students.ToDictionary(s => s.Id);
 
+        var userIds = students.Select(s => s.UserId).Where(id => !string.IsNullOrEmpty(id)).Distinct().ToList();
+        var users = await _unitOfWork.Repository<AppUser>().FindAsync(u => userIds.Contains(u.Id));
+        var usersById = users.ToDictionary(u => u.Id);
+
         var result = new List<CourseGradeDto>();
         foreach (var enrollment in enrollments)
         {
             if (studentsById.TryGetValue(enrollment.StudentId, out var student))
             {
+                usersById.TryGetValue(student.UserId, out var appUser);
+                var fullName = appUser != null ? $"{appUser.FirstName} {appUser.LastName}".Trim() : "";
+                if (string.IsNullOrWhiteSpace(fullName)) fullName = student.StudentId;
+
                 result.Add(new CourseGradeDto
                 {
                     EnrollmentId = enrollment.Id,
                     StudentId = student.Id,
                     StudentCode = student.StudentId,
-                    StudentName = "Student " + student.StudentId, // Placeholder because we don't eager load AppUser in Generic Repo yet
+                    StudentName = fullName,
                     Grade = enrollment.Grade
                 });
             }
