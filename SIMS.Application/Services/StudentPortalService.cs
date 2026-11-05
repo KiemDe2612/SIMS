@@ -1,5 +1,6 @@
 using SIMS.Application.DTOs;
 using SIMS.Application.Interfaces;
+using SIMS.Domain.Constants;
 using SIMS.Domain.Entities;
 using SIMS.Domain.Interfaces;
 
@@ -83,6 +84,21 @@ public class StudentPortalService : IStudentPortalService
             .FindAsync(e => e.StudentId == student.Id && e.CourseId == courseId && e.SemesterId == activeSemester.Id);
             
         if (existingEnrollment.Any()) return false; // Already enrolled
+
+        var course = await _unitOfWork.Repository<Course>().GetByIdAsync(courseId);
+        if (course == null) return false;
+
+        if (course.PrerequisiteCourseId.HasValue)
+        {
+            var prereqEnrollments = await _unitOfWork.Repository<Enrollment>()
+                .FindAsync(e => e.StudentId == student.Id && e.CourseId == course.PrerequisiteCourseId.Value);
+
+            var hasPassedPrereq = prereqEnrollments.Any(e => e.Grade.HasValue && e.Grade.Value >= AppConstants.MinimumPassingGrade);
+            if (!hasPassedPrereq)
+            {
+                return false;
+            }
+        }
 
         var enrollment = new Enrollment
         {

@@ -7,4 +7,7 @@ public static class AppConstants
 
     /// <summary>Suffix appended to a student ID to form the default initial password.</summary>
     public const string DefaultPasswordSuffix = "@123";
+
+    /// <summary>Minimum passing grade required to satisfy course prerequisites.</summary>
+    public const double MinimumPassingGrade = 5.0;
 }
