@@ -7,3 +7,4 @@ public interface IUserFactory
 {
     Task<IdentityResult> CreateStudentAsync(CreateStudentDto model);
 }
+
