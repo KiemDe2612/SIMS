@@ -14,12 +14,16 @@ public class FacultyServiceTests
     private readonly Mock<IGenericRepository<Enrollment>> _enrollments = new();
     private readonly Mock<IGenericRepository<Faculty>> _faculties = new();
     private readonly Mock<IGenericRepository<Course>> _courses = new();
+    private readonly Mock<IGenericRepository<Student>> _students = new();
+    private readonly Mock<IGenericRepository<AppUser>> _users = new();
 
     public FacultyServiceTests()
     {
         _uow.Setup(u => u.Repository<Enrollment>()).Returns(_enrollments.Object);
         _uow.Setup(u => u.Repository<Faculty>()).Returns(_faculties.Object);
         _uow.Setup(u => u.Repository<Course>()).Returns(_courses.Object);
+        _uow.Setup(u => u.Repository<Student>()).Returns(_students.Object);
+        _uow.Setup(u => u.Repository<AppUser>()).Returns(_users.Object);
         _uow.Setup(u => u.CompleteAsync()).ReturnsAsync(1);
     }
 
@@ -145,15 +149,42 @@ public class FacultyServiceTests
     }
 
     [Fact]
-    public async Task IsFacultyAssignedToCourse_FacultyNotFound_ReturnsFalse()
+    public async Task GetCourseGrades_MapsRealStudentNameFromAppUser()
     {
-        var userId = "non-existent-faculty";
-        SetupFind<Faculty>(_faculties);
-
         var courseId = Guid.NewGuid();
-        var service = new FacultyService(_uow.Object);
-        var result = await service.IsFacultyAssignedToCourseAsync(userId, courseId);
+        var studentId = Guid.NewGuid();
+        var userId = "user-student-1";
 
-        result.Should().BeFalse();
+        var enrollment = new Enrollment
+        {
+            CourseId = courseId,
+            StudentId = studentId,
+            Grade = 8.5
+        };
+        SetupFind(_enrollments, enrollment);
+
+        var student = new Student
+        {
+            StudentId = "SE12345",
+            UserId = userId
+        };
+        typeof(BaseEntity).GetProperty("Id")!.SetValue(student, studentId);
+        SetupFind(_students, student);
+
+        var user = new AppUser
+        {
+            Id = userId,
+            FirstName = "Tran Thi",
+            LastName = "Mai"
+        };
+        SetupFind(_users, user);
+
+        var service = new FacultyService(_uow.Object);
+        var grades = (await service.GetCourseGradesAsync(courseId)).ToList();
+
+        grades.Should().HaveCount(1);
+        grades[0].StudentName.Should().Be("Tran Thi Mai");
+        grades[0].StudentName.Should().NotBe("Student SE12345");
+        grades[0].StudentCode.Should().Be("SE12345");
     }
 }

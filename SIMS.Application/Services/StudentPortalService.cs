@@ -28,11 +28,16 @@ public class StudentPortalService : IStudentPortalService
 
         var department = await _unitOfWork.Repository<Department>().GetByIdAsync(student.DepartmentId);
 
+        var users = await _unitOfWork.Repository<AppUser>().FindAsync(u => u.Id == userId);
+        var user = users.FirstOrDefault();
+        var fullName = user != null ? $"{user.FirstName} {user.LastName}".Trim() : "";
+        if (string.IsNullOrWhiteSpace(fullName)) fullName = student.StudentId;
+
         return new MyProfileDto
         {
             StudentId = student.StudentId,
-            FullName = "Name is mapped in Controller",
-            Email = "Email is mapped in Controller",
+            FullName = fullName,
+            Email = user?.Email ?? "",
             DepartmentName = department?.Name ?? "N/A",
             DateOfBirth = student.DateOfBirth,
             Address = student.Address
