@@ -113,3 +113,4 @@ public class CachingStudentRepositoryTests : IDisposable
         _innerMock.Verify(r => r.GetByIdAsync(studentId), Times.Once);
     }
 }
+

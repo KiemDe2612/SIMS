@@ -100,3 +100,4 @@ public class CachingStudentRepository : IGenericRepository<Student>
         _cache.Clear();
     }
 }
+
