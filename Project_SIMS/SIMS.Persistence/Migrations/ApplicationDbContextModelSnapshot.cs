@@ -325,7 +325,7 @@ namespace SIMS.Persistence.Migrations
 
                     b.Property<string>("Code")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -356,6 +356,8 @@ namespace SIMS.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AssignedFacultyId");
+
+                    b.HasIndex("Code");
 
                     b.HasIndex("DepartmentId");
 
@@ -432,7 +434,7 @@ namespace SIMS.Persistence.Migrations
 
                     b.HasIndex("SemesterId");
 
-                    b.HasIndex("StudentId");
+                    b.HasIndex("StudentId", "SemesterId");
 
                     b.ToTable("Enrollments");
                 });
@@ -538,7 +540,7 @@ namespace SIMS.Persistence.Migrations
 
                     b.Property<string>("StudentId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -549,6 +551,8 @@ namespace SIMS.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("DepartmentId");
+
+                    b.HasIndex("StudentId");
 
                     b.HasIndex("UserId");
 
