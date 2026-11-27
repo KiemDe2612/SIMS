@@ -7,6 +7,7 @@ using SIMS.Persistence.Data;
 using SIMS.Persistence.Repositories;
 using SIMS.Application.Interfaces;
 using SIMS.Application.Services;
+using SIMS.Application.Services.Import;
 using SIMS.Application.Services.Observers;
 using SIMS.Application.Services.Strategies;
 using SIMS.Infrastructure.Repositories;
@@ -47,6 +48,7 @@ builder.Services.AddScoped<IExportService, ExportService>();
 builder.Services.AddScoped<IGpaCalculationStrategy, TenPointStrategy>();
 builder.Services.AddScoped<ITranscriptService, TranscriptService>();
 builder.Services.AddScoped<IUserFactory, UserFactory>();
+builder.Services.AddScoped<IStudentImportService, StudentImportService>();
 
 // Add Observer Pattern for Enrollments
 builder.Services.AddScoped<IEnrollmentObserver, AuditLogEnrollmentObserver>();
@@ -66,6 +68,16 @@ using (var scope = app.Services.CreateScope())
     try
     {
         await DbInitializer.SeedUsersAndRolesAsync(services);
+
+        // Optional: generate a large data set for paging/performance demos (see README).
+        if (builder.Configuration.GetValue<bool>("Seed:LargeDataset:Enabled"))
+        {
+            var seedOptions = new LargeDatasetOptions(
+                builder.Configuration.GetValue("Seed:LargeDataset:Students", 10_000),
+                builder.Configuration.GetValue("Seed:LargeDataset:Courses", 500),
+                builder.Configuration.GetValue("Seed:LargeDataset:EnrollmentsPerStudent", 10));
+            await LargeDatasetSeeder.SeedAsync(services.GetRequiredService<ApplicationDbContext>(), seedOptions);
+        }
     }
     catch (Exception ex)
     {
