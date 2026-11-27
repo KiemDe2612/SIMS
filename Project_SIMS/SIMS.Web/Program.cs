@@ -94,3 +94,6 @@ app.MapControllerRoute(
 app.MapRazorPages();
 
 app.Run();
+
+// Exposes the generated Program class so integration tests can use WebApplicationFactory<Program>.
+public partial class Program { }
