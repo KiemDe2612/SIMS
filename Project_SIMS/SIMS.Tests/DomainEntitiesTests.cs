@@ -4,6 +4,7 @@ using Xunit;
 
 namespace SIMS.Tests;
 
+[Trait("Category", "Unit")]
 public class DomainEntitiesTests
 {
     [Fact]
