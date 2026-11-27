@@ -8,6 +8,7 @@ using SIMS.Persistence.Queries;
 using SIMS.Persistence.Repositories;
 using SIMS.Application.Interfaces;
 using SIMS.Application.Services;
+using SIMS.Application.Services.Grading;
 using SIMS.Application.Services.Import;
 using SIMS.Application.Services.Observers;
 using SIMS.Application.Services.Strategies;
@@ -46,10 +47,17 @@ builder.Services.AddScoped<IFacultyService, FacultyService>();
 builder.Services.AddScoped<ICourseService, CourseService>();
 builder.Services.AddScoped<IStudentPortalService, StudentPortalService>();
 builder.Services.AddScoped<IExportService, ExportService>();
+// The last registration wins when a single IGpaCalculationStrategy is injected (TranscriptService), so TenPointStrategy stays last.
+// Report pages receive all of them through IEnumerable<IGpaCalculationStrategy>.
+builder.Services.AddScoped<IGpaCalculationStrategy, FourPointStrategy>();
+builder.Services.AddScoped<IGpaCalculationStrategy, LetterGradeStrategy>();
 builder.Services.AddScoped<IGpaCalculationStrategy, TenPointStrategy>();
 builder.Services.AddScoped<ITranscriptService, TranscriptService>();
 builder.Services.AddScoped<IUserFactory, UserFactory>();
 builder.Services.AddScoped<IStudentImportService, StudentImportService>();
+builder.Services.AddScoped<IAcademicStatisticsService, AcademicStatisticsService>();
+builder.Services.AddScoped<IGradeImportService, GradeImportService>();
+builder.Services.AddScoped<IGradeObserver, AuditLogGradeObserver>();
 builder.Services.AddScoped<IStudentQueryService, StudentQueryService>();
 builder.Services.AddScoped<ICourseQueryService, CourseQueryService>();
 

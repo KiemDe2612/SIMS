@@ -94,12 +94,55 @@ public class FacultyController : Controller
     /// <summary>Administrators may manage any course; a faculty member only the courses assigned to them.</summary>
     private async Task<bool> CanManageCourseAsync(Guid courseId)
     {
-        if (User.IsInRole(AppRoles.Administrator)) return true;
-
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (userId == null) return false;
+        return await _facultyService.CanManageCourseAsync(userId, User.IsInRole(AppRoles.Administrator), courseId);
+    }
 
-        var assignedCourses = await _facultyService.GetAssignedCoursesAsync(userId);
-        return assignedCourses.Any(c => c.Id == courseId);
+    [HttpGet]
+    public async Task<IActionResult> ImportGrades(Guid id)
+    {
+        if (!await CanManageCourseAsync(id)) return Forbid();
+        var course = await _facultyService.GetCourseByIdAsync(id);
+        if (course == null) return NotFound();
+
+        ViewBag.CourseId = course.Id;
+        ViewBag.CourseCode = course.Code;
+        ViewBag.CourseTitle = course.Title;
+        return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ImportGrades(Guid id, IFormFile? file, [FromServices] IGradeImportService importService, CancellationToken cancellationToken)
+    {
+        if (!await CanManageCourseAsync(id)) return Forbid();
+        var course = await _facultyService.GetCourseByIdAsync(id);
+        if (course == null) return NotFound();
+
+        ViewBag.CourseId = course.Id;
+        ViewBag.CourseCode = course.Code;
+        ViewBag.CourseTitle = course.Title;
+
+        if (file == null || file.Length == 0)
+        {
+            ModelState.AddModelError("file", "Please choose a CSV file.");
+            return View();
+        }
+        if (!string.Equals(Path.GetExtension(file.FileName), ".csv", StringComparison.OrdinalIgnoreCase))
+        {
+            ModelState.AddModelError("file", "Only .csv files are accepted.");
+            return View();
+        }
+        if (file.Length > ImportConstants.MaxUploadBytes)
+        {
+            ModelState.AddModelError("file", $"The file is larger than {ImportConstants.MaxUploadBytes / (1024 * 1024)} MB.");
+            return View();
+        }
+
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
+        await using var stream = file.OpenReadStream();
+        var result = await importService.ImportAsync(id, userId, User.IsInRole(AppRoles.Administrator), stream, cancellationToken);
+        return View(result);
     }
 }
