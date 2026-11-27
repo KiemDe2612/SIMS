@@ -4,6 +4,7 @@ using Microsoft.Extensions.Caching.Memory;
 using SIMS.Domain.Entities;
 using SIMS.Domain.Interfaces;
 using SIMS.Persistence.Data;
+using SIMS.Persistence.Queries;
 using SIMS.Persistence.Repositories;
 using SIMS.Application.Interfaces;
 using SIMS.Application.Services;
@@ -49,6 +50,8 @@ builder.Services.AddScoped<IGpaCalculationStrategy, TenPointStrategy>();
 builder.Services.AddScoped<ITranscriptService, TranscriptService>();
 builder.Services.AddScoped<IUserFactory, UserFactory>();
 builder.Services.AddScoped<IStudentImportService, StudentImportService>();
+builder.Services.AddScoped<IStudentQueryService, StudentQueryService>();
+builder.Services.AddScoped<ICourseQueryService, CourseQueryService>();
 
 // Add Observer Pattern for Enrollments
 builder.Services.AddScoped<IEnrollmentObserver, AuditLogEnrollmentObserver>();

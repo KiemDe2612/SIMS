@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using SIMS.Application.DTOs;
 using SIMS.Application.Interfaces;
 using SIMS.Domain.Constants;
+using SIMS.Web.Models;
 
 namespace SIMS.Web.Controllers;
 
@@ -61,10 +62,15 @@ public class CoursesController : Controller
         return File(result.FileContents, result.ContentType, result.FileName);
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(
+        [FromServices] ICourseQueryService queryService,
+        string? q, Guid? departmentId, string? sort, int page = 1, int pageSize = PageRequest.DefaultPageSize,
+        CancellationToken cancellationToken = default)
     {
-        var courses = await _courseService.GetAllCoursesAsync();
-        return View(courses);
+        var query = new CourseListQuery(q, departmentId, sort, page, pageSize);
+        var result = await queryService.GetPageAsync(query, cancellationToken);
+        var departments = (await _courseService.GetDepartmentsAsync()).OrderBy(d => d.Name).ToList();
+        return View(new CourseListViewModel(result, query, departments));
     }
 
     public async Task<IActionResult> Create()
