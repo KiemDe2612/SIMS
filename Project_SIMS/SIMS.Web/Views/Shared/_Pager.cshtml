@@ -1,0 +1,50 @@
+@using SIMS.Application.DTOs
+@* Reusable pager. Model: (page numbers) + route values of the current filters. Keeps every filter in the links. *@
+@model (int Page, int TotalPages, int PageSize, int TotalCount, int First, int Last, IDictionary<string, string?> Route)
+
+@functions {
+    private Dictionary<string, string?> RouteFor(int page)
+    {
+        var route = new Dictionary<string, string?>(Model.Route) { ["page"] = page.ToString() };
+        return route;
+    }
+
+    private IEnumerable<int> PagesToShow()
+    {
+        var start = Math.Max(1, Model.Page - 2);
+        var end = Math.Min(Model.TotalPages, Model.Page + 2);
+        for (var i = start; i <= end; i++) yield return i;
+    }
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 border-top">
+    <span class="text-muted small" id="pager-summary" aria-live="polite">
+        @if (Model.TotalCount == 0)
+        {
+            <text>Không có bản ghi</text>
+        }
+        else
+        {
+            <text>Hiển thị @Model.First–@Model.Last trong tổng số @Model.TotalCount</text>
+        }
+    </span>
+    @if (Model.TotalPages > 1)
+    {
+        <nav aria-label="Phân trang">
+            <ul class="pagination pagination-sm mb-0">
+                <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                    <a class="page-link" asp-all-route-data="RouteFor(Model.Page - 1)" aria-label="Trang trước" tabindex="@(Model.Page <= 1 ? -1 : 0)">&laquo;</a>
+                </li>
+                @foreach (var number in PagesToShow())
+                {
+                    <li class="page-item @(number == Model.Page ? "active" : "")">
+                        <a class="page-link" asp-all-route-data="RouteFor(number)" aria-current="@(number == Model.Page ? "page" : null)">@number</a>
+                    </li>
+                }
+                <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+                    <a class="page-link" asp-all-route-data="RouteFor(Model.Page + 1)" aria-label="Trang sau" tabindex="@(Model.Page >= Model.TotalPages ? -1 : 0)">&raquo;</a>
+                </li>
+            </ul>
+        </nav>
+    }
+</div>

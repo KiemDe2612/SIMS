@@ -29,6 +29,13 @@ public class ApplicationDbContext : IdentityDbContext<AppUser>
         builder.Entity<Course>().HasQueryFilter(e => !e.IsDeleted);
         builder.Entity<Department>().HasQueryFilter(e => !e.IsDeleted);
 
+        // Indexes for the list, search and report queries on large data sets.
+        builder.Entity<Student>().HasIndex(s => s.StudentId);
+        builder.Entity<Student>().HasIndex(s => s.DepartmentId);
+        builder.Entity<Course>().HasIndex(c => c.Code);
+        builder.Entity<Enrollment>().HasIndex(e => new { e.StudentId, e.SemesterId });
+        builder.Entity<Enrollment>().HasIndex(e => e.CourseId);
+
         // One-to-One User -> Student/Faculty
         builder.Entity<Student>()
             .HasOne(s => s.User)

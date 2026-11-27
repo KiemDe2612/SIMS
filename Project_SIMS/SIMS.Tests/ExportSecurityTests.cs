@@ -8,6 +8,7 @@ using SIMS.Infrastructure.Services;
 
 namespace SIMS.Tests;
 
+[Trait("Category", "Security")]
 public class ExportSecurityTests
 {
     private readonly Mock<IUnitOfWork> _mockUow;

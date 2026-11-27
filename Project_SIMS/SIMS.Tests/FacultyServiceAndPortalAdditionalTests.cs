@@ -9,6 +9,7 @@ using Xunit;
 
 namespace SIMS.Tests;
 
+[Trait("Category", "Unit")]
 public class FacultyServiceAndPortalAdditionalTests
 {
     private readonly Mock<IUnitOfWork> _mockUow;

@@ -6,6 +6,7 @@ using SIMS.Persistence.Data;
 
 namespace SIMS.Tests;
 
+[Trait("Category", "Integration")]
 public class ApplicationDbContextIntegrationTests : IDisposable
 {
     private readonly SqliteConnection _connection;

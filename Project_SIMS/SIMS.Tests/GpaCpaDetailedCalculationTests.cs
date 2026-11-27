@@ -7,6 +7,7 @@ using SIMS.Domain.Interfaces;
 
 namespace SIMS.Tests;
 
+[Trait("Category", "Unit")]
 public class GpaCpaDetailedCalculationTests
 {
     [Fact]
