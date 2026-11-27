@@ -68,6 +68,35 @@ public class StudentsController : Controller
         return View(students);
     }
 
+    [HttpGet]
+    public IActionResult Import() => View();
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(ImportConstants.MaxUploadBytes + 1024)]
+    public async Task<IActionResult> Import(IFormFile? file, [FromServices] IStudentImportService importService, CancellationToken cancellationToken)
+    {
+        if (file == null || file.Length == 0)
+        {
+            ModelState.AddModelError("file", "Please choose a CSV file.");
+            return View();
+        }
+        if (!string.Equals(Path.GetExtension(file.FileName), ".csv", StringComparison.OrdinalIgnoreCase))
+        {
+            ModelState.AddModelError("file", "Only .csv files are accepted.");
+            return View();
+        }
+        if (file.Length > ImportConstants.MaxUploadBytes)
+        {
+            ModelState.AddModelError("file", $"The file is larger than {ImportConstants.MaxUploadBytes / (1024 * 1024)} MB.");
+            return View();
+        }
+
+        await using var stream = file.OpenReadStream();
+        var result = await importService.ImportAsync(stream, cancellationToken);
+        return View(result);
+    }
+
     public async Task<IActionResult> Create()
     {
         ViewBag.Departments = new SelectList(await _studentService.GetDepartmentsAsync(), "Id", "Name");
