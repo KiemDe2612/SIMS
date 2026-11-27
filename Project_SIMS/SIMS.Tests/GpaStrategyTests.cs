@@ -9,6 +9,7 @@ using System.Linq.Expressions;
 
 namespace SIMS.Tests;
 
+[Trait("Category", "Unit")]
 public class GpaStrategyTests
 {
     [Fact]

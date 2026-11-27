@@ -46,20 +46,44 @@ Truy cập ứng dụng tại địa chỉ hiển thị trên console (mặc đ�
 ---
 
 ## 🧪 Kiểm thử Tự động (Automated Testing)
-Dự án được trang bị bộ kiểm thử toàn diện với **84 test cases** (Unit Tests & Integration Tests) sử dụng xUnit, Moq, FluentAssertions và SQLite In-Memory.
+
+[![SIMS .NET Test & Coverage](https://github.com/KiemDe2612/SIMS/actions/workflows/test.yml/badge.svg)](https://github.com/KiemDe2612/SIMS/actions/workflows/test.yml)
+
+Bộ kiểm thử dùng xUnit, Moq, FluentAssertions, SQLite In-Memory và `WebApplicationFactory` (chạy ứng dụng thật với tài khoản giả theo vai trò).
+Mỗi lớp test có `[Trait("Category", "...")]`: `Unit`, `Integration`, `Security`, `Performance`.
 
 ```bash
-# Chạy toàn bộ test suite
-dotnet test Project_SIMS/SIMS.sln
+# Chạy toàn bộ (từ thư mục Project_SIMS)
+dotnet test SIMS.sln
 
-# Chạy kèm thu thập độ bao phủ mã nguồn (Code Coverage)
-dotnet test Project_SIMS/SIMS.Tests/SIMS.Tests.csproj --collect:"XPlat Code Coverage"
+# Chạy theo loại
+dotnet test SIMS.sln --filter "Category=Unit"
+dotnet test SIMS.sln --filter "Category=Integration"
+dotnet test SIMS.sln --filter "Category=Security"
+dotnet test SIMS.sln --filter "Category=Performance"
+
+# Độ phủ mã nguồn + báo cáo HTML (cần PowerShell)
+./scripts/coverage.ps1
+
+# Chạy test, đo độ phủ và sinh bằng chứng cho báo cáo (cần Python 3)
+python scripts/run_tests_with_evidence.py
 ```
 
-| Project | Chỉ số Line Coverage | Đánh giá |
-| :--- | :---: | :---: |
-| **`SIMS.Domain`** | **100.00%** | Đạt chuẩn |
-| **`SIMS.Application`** | **97.05%** | Đạt chuẩn |
+Lệnh cuối ghi vào `Docs/Asm2/evidence/`: `test-cases.md` (bảng test case), `test-summary.md` (tổng số test, pass/fail theo loại, coverage theo assembly),
+`defects.md`, `git-history.md` và `performance.md` (thời gian đo thật). Số liệu luôn lấy từ lần chạy gần nhất, không nhập tay.
+
+---
+
+## 📦 Dữ liệu lớn: nhập CSV và sinh dữ liệu mẫu
+
+- **Nhập sinh viên từ CSV** (Administrator): `Sinh viên → Nhập từ CSV`. Cột: `StudentId, FirstName, LastName, Email, DateOfBirth (yyyy-MM-dd), Address, DepartmentCode`.
+  Dòng hợp lệ được lưu theo lô 1.000 dòng, dòng lỗi được bỏ qua và liệt kê kèm số dòng. Tệp mẫu 100 dòng: `Docs/Asm2/sample-data/students-100.csv`.
+  Tạo tệp 10.000 dòng: `./scripts/generate-sample-csv.ps1 -Rows 10000`. Sinh viên nhập qua CSV chưa có mật khẩu đăng nhập.
+- **Nhập điểm từ CSV** (Faculty, môn mình phụ trách): `Môn phụ trách → Nhập điểm → Nhập từ CSV`, cột `StudentId, Grade`.
+- **Sinh 10.000 sinh viên, 500 môn, 100.000 đăng ký học phần** (cố định seed 12345, chạy lại không nhân đôi dữ liệu): đặt `Seed:LargeDataset:Enabled` thành `true` trong
+  `SIMS.Web/appsettings.json` (hoặc biến môi trường `Seed__LargeDataset__Enabled=true`) rồi chạy ứng dụng. Mã sinh viên bắt đầu bằng `LD`, mã môn bắt đầu bằng `LC`.
+- Danh sách sinh viên/môn học phân trang, tìm kiếm và sắp xếp ngay trong cơ sở dữ liệu (chỉ số mới nằm trong migration `AddPerformanceIndexes`; chạy lại ứng dụng để tự áp dụng).
+- **Báo cáo điểm** (`Báo cáo điểm` trên menu): thống kê theo môn (trung bình, trung vị, min/max, tỷ lệ đạt, phân bố) cho Faculty/Administrator và xếp hạng GPA theo học kỳ với 3 thang điểm cho Administrator.
 
 ---
 
@@ -80,14 +104,15 @@ dotnet test Project_SIMS/SIMS.Tests/SIMS.Tests.csproj --collect:"XPlat Code Cove
 - **`SIMS.Infrastructure`**: Hiện thực các dịch vụ hạ tầng & kỹ thuật: `ExportService` hỗ trợ xuất file CSV (kèm chống CSV Injection), Excel (`ClosedXML`), PDF (`QuestPDF`), và Decorator `CachingStudentRepository` (`IMemoryCache`).
 - **`SIMS.Persistence`**: Cài đặt Entity Framework Core (`ApplicationDbContext`), `GenericRepository<T>`, `UnitOfWork`, Global Query Filters (xóa mềm), và Migration/Seed data.
 - **`SIMS.Web`**: Tầng Presentation ASP.NET Core MVC, Controllers, Razor Views, xác thực Identity và Composition Root (`Program.cs`).
-- **`SIMS.Tests`**: Bộ test suite tự động với 84 test cases, kiểm thử logic đăng ký môn học, tính GPA/CPA, xuất dữ liệu, bảo mật phân quyền và SQLite In-Memory.
+- **`SIMS.Tests`**: Bộ test tự động (unit, integration, security, performance): logic đăng ký môn học, tính GPA/CPA, xuất dữ liệu, import CSV, phân trang, báo cáo điểm, ma trận phân quyền, CSRF và CSV injection.
 
 ---
 
 ## 📐 Danh sách Design Patterns Triển khai
 
-1. **Strategy Pattern** (`IGpaCalculationStrategy`): Hoán đổi thuật toán tính GPA/CPA giữa thang điểm 10 (`TenPointStrategy`) và thang điểm 4.0 (`FourPointStrategy`).
+1. **Strategy Pattern** (`IGpaCalculationStrategy`): Hoán đổi thuật toán tính GPA/CPA giữa thang điểm 10 (`TenPointStrategy`), thang 4.0 (`FourPointStrategy`) và thang chữ A–F (`LetterGradeStrategy`, thêm mới mà không sửa lớp cũ).
 2. **Factory Method Pattern** (`IUserFactory`, `UserFactory`): Tách biệt logic khởi tạo `AppUser` theo từng Role khỏi Presentation Controllers.
 3. **Decorator Pattern** (`CachingStudentRepository`): Bọc ngoài repository cơ sở, bổ sung cơ chế caching trong bộ nhớ (`IMemoryCache`) mà không sửa đổi repository gốc.
 4. **Observer Pattern** (`IEnrollmentSubject`, `IEnrollmentObserver`): Phát sự kiện `EnrollmentCreatedEvent` khi sinh viên đăng ký môn học thành công để tự động ghi `AuditLog` và gửi thông báo.
-5. **Repository & Unit of Work**: Trừu tượng hóa truy cập CSDL và điều phối transaction nhất quán.
+5. **Observer cho điểm** (`IGradeObserver`, `AuditLogGradeObserver`): ghi AuditLog sau mỗi lần nhập điểm hàng loạt.
+6. **Repository & Unit of Work**: Trừu tượng hóa truy cập CSDL và điều phối transaction nhất quán.

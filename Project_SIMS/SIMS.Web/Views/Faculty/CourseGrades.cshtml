@@ -16,6 +16,9 @@
         <p class="page-subtitle">@ViewBag.CourseTitle · Nhập điểm tổng kết thang 10 (0 – 10, bước 0.1). Để trống nếu chưa có điểm.</p>
     </div>
     <div class="page-actions">
+        <a asp-action="ImportGrades" asp-route-id="@ViewBag.CourseId" class="btn btn-outline-primary">
+            <i class="bi bi-upload" aria-hidden="true"></i> Nhập từ CSV
+        </a>
         <div class="btn-group">
             <button type="button" class="btn btn-outline-success dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="bi bi-download" aria-hidden="true"></i> Xuất bảng điểm

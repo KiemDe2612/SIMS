@@ -9,6 +9,7 @@ using SIMS.Domain.Interfaces;
 
 namespace SIMS.Tests;
 
+[Trait("Category", "Unit")]
 public class EnrollmentObserverAndRulesTests
 {
     private readonly Mock<IUnitOfWork> _mockUow;

@@ -8,6 +8,7 @@ using SIMS.Domain.Interfaces;
 
 namespace SIMS.Tests;
 
+[Trait("Category", "Unit")]
 public class CourseServiceTests
 {
     private readonly Mock<IUnitOfWork> _mockUow;

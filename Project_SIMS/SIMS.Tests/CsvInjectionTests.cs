@@ -3,6 +3,7 @@ using SIMS.Infrastructure.Exporters;
 
 namespace SIMS.Tests;
 
+[Trait("Category", "Security")]
 public class CsvInjectionTests
 {
     [Theory]

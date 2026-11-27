@@ -7,6 +7,7 @@ using SIMS.Application.DTOs;
 using SIMS.Application.Interfaces;
 using SIMS.Domain.Constants;
 using SIMS.Domain.Entities;
+using SIMS.Web.Models;
 
 namespace SIMS.Web.Controllers;
 
@@ -45,27 +46,44 @@ public class StudentsController : Controller
         return File(result.FileContents, result.ContentType, result.FileName);
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(
+        [FromServices] IStudentQueryService queryService,
+        string? q, Guid? departmentId, string? sort, int page = 1, int pageSize = PageRequest.DefaultPageSize,
+        CancellationToken cancellationToken = default)
     {
-        var students = (await _studentService.GetAllStudentsAsync()).ToList();
-        var emails = students.Select(s => $"{s.StudentId.ToLower()}{AppConstants.DefaultEmailDomain}").ToHashSet();
+        var query = new StudentListQuery(q, departmentId, sort, page, pageSize);
+        var result = await queryService.GetPageAsync(query, cancellationToken);
+        var departments = (await _studentService.GetDepartmentsAsync()).OrderBy(d => d.Name).ToList();
+        return View(new StudentListViewModel(result, query, departments));
+    }
 
-        // Tối ưu loại bỏ N+1 query: lấy toàn bộ AppUser trong 1 lần truy vấn SQL duy nhất
-        var users = await _userManager.Users
-            .Where(u => emails.Contains(u.Email!.ToLower()))
-            .ToDictionaryAsync(u => u.Email!.ToLower());
+    [HttpGet]
+    public IActionResult Import() => View();
 
-        foreach (var student in students)
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(ImportConstants.MaxUploadBytes + 1024)]
+    public async Task<IActionResult> Import(IFormFile? file, [FromServices] IStudentImportService importService, CancellationToken cancellationToken)
+    {
+        if (file == null || file.Length == 0)
         {
-            string email = $"{student.StudentId.ToLower()}{AppConstants.DefaultEmailDomain}";
-            if (users.TryGetValue(email, out var appUser))
-            {
-                student.FirstName = appUser.FirstName;
-                student.LastName = appUser.LastName;
-                student.Email = appUser.Email ?? "";
-            }
+            ModelState.AddModelError("file", "Please choose a CSV file.");
+            return View();
         }
-        return View(students);
+        if (!string.Equals(Path.GetExtension(file.FileName), ".csv", StringComparison.OrdinalIgnoreCase))
+        {
+            ModelState.AddModelError("file", "Only .csv files are accepted.");
+            return View();
+        }
+        if (file.Length > ImportConstants.MaxUploadBytes)
+        {
+            ModelState.AddModelError("file", $"The file is larger than {ImportConstants.MaxUploadBytes / (1024 * 1024)} MB.");
+            return View();
+        }
+
+        await using var stream = file.OpenReadStream();
+        var result = await importService.ImportAsync(stream, cancellationToken);
+        return View(result);
     }
 
     public async Task<IActionResult> Create()

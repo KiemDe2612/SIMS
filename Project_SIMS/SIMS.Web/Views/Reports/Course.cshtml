@@ -1,0 +1,41 @@
+@model SIMS.Web.Models.CourseReportViewModel
+
+@{
+    ViewData["Title"] = "Thống kê: " + Model.Statistics.CourseCode;
+}
+
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index">Báo cáo điểm</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@Model.Statistics.CourseCode</li>
+            </ol>
+        </nav>
+        <h1 class="page-title"><i class="bi bi-graph-up" aria-hidden="true"></i> @ViewData["Title"]</h1>
+        <p class="page-subtitle">@Model.Statistics.CourseTitle</p>
+    </div>
+    <div class="page-actions">
+        <a asp-action="ExportCourse" asp-route-id="@Model.Statistics.CourseId" asp-route-semesterId="@Model.SelectedSemesterId" class="btn btn-outline-success">
+            <i class="bi bi-filetype-csv" aria-hidden="true"></i> Xuất CSV
+        </a>
+    </div>
+</div>
+
+<form method="get" asp-action="Course" asp-route-id="@Model.Statistics.CourseId" class="card mb-4">
+    <div class="card-body d-flex flex-wrap gap-3 align-items-end">
+        <div>
+            <label for="semesterId" class="form-label">Học kỳ</label>
+            <select id="semesterId" name="semesterId" class="form-select">
+                <option value="">Tất cả học kỳ</option>
+                @foreach (var semester in Model.Semesters)
+                {
+                    <option value="@semester.Id" selected="@(Model.SelectedSemesterId == semester.Id)">@semester.Name</option>
+                }
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-funnel" aria-hidden="true"></i> Xem</button>
+    </div>
+</form>
+
+<partial name="_SummaryCards" model="Model.Statistics.Summary" />

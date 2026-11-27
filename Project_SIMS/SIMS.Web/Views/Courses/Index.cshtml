@@ -1,7 +1,21 @@
-@model IEnumerable<SIMS.Application.DTOs.CourseDto>
+@model SIMS.Web.Models.CourseListViewModel
 
 @{
     ViewData["Title"] = "Quản lý Khóa học";
+    var result = Model.Result;
+    var query = Model.Query;
+    var route = new Dictionary<string, string?>
+    {
+        ["q"] = query.Search,
+        ["departmentId"] = query.DepartmentId?.ToString(),
+        ["sort"] = query.Sort,
+        ["pageSize"] = result.PageSize.ToString()
+    };
+    var sortOptions = new (string Value, string Label)[]
+    {
+        ("code", "Mã môn (A→Z)"), ("code_desc", "Mã môn (Z→A)"), ("title", "Tên môn (A→Z)"), ("title_desc", "Tên môn (Z→A)"),
+        ("credits", "Tín chỉ (thấp → cao)"), ("credits_desc", "Tín chỉ (cao → thấp)")
+    };
 }
 
 <div class="page-header">
@@ -37,15 +51,37 @@
 </div>
 
 <div class="card">
-    <div class="toolbar">
+    <form method="get" asp-action="Index" class="toolbar" role="search">
         <div class="search-box">
             <i class="bi bi-search" aria-hidden="true"></i>
             <label for="courseSearch" class="visually-hidden">Tìm môn học</label>
-            <input id="courseSearch" type="search" class="form-control" placeholder="Tìm theo mã môn, tên môn, khoa…"
-                   data-table-filter="#courseTable" data-count-target="#courseCount" autocomplete="off" />
+            <input id="courseSearch" name="q" value="@query.Search" type="search" class="form-control" placeholder="Tìm theo mã môn, tên môn…" autocomplete="off" />
         </div>
-        <span class="record-count" id="courseCount" aria-live="polite">@Model.Count() bản ghi</span>
-    </div>
+        <div>
+            <label for="departmentId" class="visually-hidden">Khoa</label>
+            <select id="departmentId" name="departmentId" class="form-select">
+                <option value="">Tất cả khoa</option>
+                @foreach (var department in Model.Departments)
+                {
+                    <option value="@department.Id" selected="@(query.DepartmentId == department.Id)">@department.Name</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label for="sort" class="visually-hidden">Sắp xếp</label>
+            <select id="sort" name="sort" class="form-select">
+                @foreach (var option in sortOptions)
+                {
+                    <option value="@option.Value" selected="@((query.Sort ?? "code") == option.Value)">@option.Label</option>
+                }
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-funnel" aria-hidden="true"></i> Lọc</button>
+        @if (!string.IsNullOrEmpty(query.Search) || query.DepartmentId.HasValue || !string.IsNullOrEmpty(query.Sort))
+        {
+            <a asp-action="Index" class="btn btn-outline-secondary">Xóa bộ lọc</a>
+        }
+    </form>
     <div class="table-responsive">
         <table class="table table-striped table-hover table-stack" id="courseTable">
             <caption class="visually-hidden">Danh sách các môn học</caption>
@@ -60,22 +96,22 @@
                 </tr>
             </thead>
             <tbody>
-                @if (!Model.Any())
+                @if (!result.Items.Any())
                 {
                     <tr>
                         <td colspan="6" class="empty-state-cell">
                             <div class="empty-state">
                                 <i class="bi bi-journal-x" aria-hidden="true"></i>
-                                <h3>Chưa có môn học nào</h3>
-                                <p>Thêm môn học để sinh viên có thể đăng ký.</p>
+                                <h3>Không có môn học phù hợp</h3>
+                                <p>Thử đổi bộ lọc hoặc thêm môn học mới.</p>
                                 <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg" aria-hidden="true"></i> Thêm Khóa học mới</a>
                             </div>
                         </td>
                     </tr>
                 }
-                @foreach (var item in Model)
+                @foreach (var item in result.Items)
                 {
-                    <tr data-filter-row>
+                    <tr>
                         <td data-label="Mã môn"><span class="code-badge">@item.Code</span></td>
                         <td data-label="Tên môn học" class="fw-semibold">@item.Title</td>
                         <td data-label="Tín chỉ" class="text-center">@item.Credits</td>
@@ -113,16 +149,8 @@
                         </td>
                     </tr>
                 }
-                <tr data-no-result hidden>
-                    <td colspan="6" class="empty-state-cell">
-                        <div class="empty-state">
-                            <i class="bi bi-search" aria-hidden="true"></i>
-                            <h3>Không tìm thấy môn học phù hợp</h3>
-                            <p>Hãy thử từ khóa khác.</p>
-                        </div>
-                    </td>
-                </tr>
             </tbody>
         </table>
     </div>
+    <partial name="_Pager" model="(result.Page, result.TotalPages, result.PageSize, result.TotalCount, result.FirstItemNumber, result.LastItemNumber, (IDictionary<string, string?>)route)" />
 </div>

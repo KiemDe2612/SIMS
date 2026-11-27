@@ -7,6 +7,7 @@ using SIMS.Infrastructure.Repositories;
 
 namespace SIMS.Tests;
 
+[Trait("Category", "Unit")]
 public class CachingStudentRepositoryTests
 {
     private readonly Mock<IGenericRepository<Student>> _mockInner;

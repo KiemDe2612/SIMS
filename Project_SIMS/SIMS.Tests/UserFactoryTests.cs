@@ -8,6 +8,7 @@ using SIMS.Domain.Entities;
 
 namespace SIMS.Tests;
 
+[Trait("Category", "Unit")]
 public class UserFactoryTests
 {
     private readonly Mock<UserManager<AppUser>> _mockUserManager;
