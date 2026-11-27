@@ -73,4 +73,11 @@ public class FacultyService : IFacultyService
         }
         await _unitOfWork.CompleteAsync();
     }
+
+    public async Task<bool> CanManageCourseAsync(string userId, bool isAdministrator, Guid courseId)
+    {
+        if (isAdministrator) return true;
+        var assignedCourses = await GetAssignedCoursesAsync(userId);
+        return assignedCourses.Any(c => c.Id == courseId);
+    }
 }
