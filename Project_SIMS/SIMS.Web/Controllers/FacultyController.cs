@@ -58,6 +58,8 @@ public class FacultyController : Controller
 
     public async Task<IActionResult> CourseGrades(Guid id)
     {
+        if (!await CanManageCourseAsync(id)) return Forbid();
+
         var course = await _facultyService.GetCourseByIdAsync(id);
         if (course == null) return NotFound();
 
@@ -74,6 +76,8 @@ public class FacultyController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> SaveGrades(Guid courseId, List<CourseGradeUpdateDto> updates)
     {
+        if (!await CanManageCourseAsync(courseId)) return Forbid();
+
         if (ModelState.IsValid)
         {
             await _facultyService.UpdateGradesAsync(updates);
@@ -85,5 +89,17 @@ public class FacultyController : Controller
         }
 
         return RedirectToAction(nameof(CourseGrades), new { id = courseId });
+    }
+
+    /// <summary>Administrators may manage any course; a faculty member only the courses assigned to them.</summary>
+    private async Task<bool> CanManageCourseAsync(Guid courseId)
+    {
+        if (User.IsInRole(AppRoles.Administrator)) return true;
+
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (userId == null) return false;
+
+        var assignedCourses = await _facultyService.GetAssignedCoursesAsync(userId);
+        return assignedCourses.Any(c => c.Id == courseId);
     }
 }
