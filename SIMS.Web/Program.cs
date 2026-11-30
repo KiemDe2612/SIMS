@@ -4,12 +4,13 @@ using SIMS.Domain.Entities;
 using SIMS.Domain.Interfaces;
 using SIMS.Persistence.Data;
 using SIMS.Persistence.Repositories;
+using SIMS.Infrastructure.Repositories;
 using SIMS.Application.Interfaces;
 using SIMS.Application.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add Database
+// Add Database (ASP.NET Core Identity always uses SQL Server)
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -19,9 +20,29 @@ builder.Services.AddIdentity<AppUser, IdentityRole>()
     .AddDefaultUI()
     .AddDefaultTokenProviders();
 
-// Add DI for Repositories and Unit of Work
+// Add DI for Repositories and Unit of Work.
+// Storage:Provider selects where the domain data (students, courses, enrolments...) lives:
+//   "SqlServer" (default) - EF Core repositories
+//   "Csv"                 - one CSV file per entity in Storage:CsvDirectory (Identity users stay in SQL Server)
+var storage = builder.Configuration.GetSection("Storage");
+var storageProvider = storage["Provider"] ?? "SqlServer";
+
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
-builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+if (string.Equals(storageProvider, "Csv", StringComparison.OrdinalIgnoreCase))
+{
+    var csvDirectory = Path.GetFullPath(storage["CsvDirectory"] ?? "App_Data/csv", builder.Environment.ContentRootPath);
+
+    // One factory (and therefore one repository per file) for the whole application.
+    builder.Services.AddSingleton<IRepositoryFactory>(new CsvRepositoryFactory(csvDirectory));
+    builder.Services.AddScoped<UnitOfWork>();
+    builder.Services.AddScoped<IUnitOfWork>(sp => new CsvUnitOfWork(
+        sp.GetRequiredService<IRepositoryFactory>(),
+        sp.GetRequiredService<UnitOfWork>()));
+}
+else
+{
+    builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+}
 
 // Add DI for Services
 builder.Services.AddScoped<IStudentService, StudentService>();
@@ -70,3 +91,6 @@ app.MapControllerRoute(
 app.MapRazorPages();
 
 app.Run();
+
+// Makes the entry point visible to WebApplicationFactory<Program> in the integration tests.
+public partial class Program { }
