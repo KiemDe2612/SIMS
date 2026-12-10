@@ -109,7 +109,7 @@ public class GradingIntegrationTests : IClassFixture<SimsWebApplicationFactory>
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         var html = WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync());
-        html.Should().Contain("top-students").And.Contain("Thang điểm chữ").And.Contain("Top 5 sinh viên");
+        html.Should().Contain("top-students").And.Contain("Letter Grade Scale").And.Contain("Top 5 students");
     }
 
     [Fact]

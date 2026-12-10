@@ -5,14 +5,14 @@
 }
 
 <div class="row g-3 mb-4" id="grade-summary">
-    <div class="col-6 col-lg-3"><div class="card stat-card"><div><p class="stat-label">Đăng ký / đã có điểm</p><p class="stat-value">@Model.EnrolledCount / @Model.GradedCount</p></div></div></div>
-    <div class="col-6 col-lg-3"><div class="card stat-card is-info"><div><p class="stat-label">Điểm trung bình</p><p class="stat-value">@Show(Model.Average)</p></div></div></div>
-    <div class="col-6 col-lg-3"><div class="card stat-card is-warning"><div><p class="stat-label">Trung vị · Min – Max</p><p class="stat-value fs-4">@Show(Model.Median) · @Show(Model.Min)–@Show(Model.Max)</p></div></div></div>
-    <div class="col-6 col-lg-3"><div class="card stat-card is-success"><div><p class="stat-label">Tỷ lệ đạt (≥ 5.0)</p><p class="stat-value">@(Model.PassRate.HasValue ? (Model.PassRate.Value * 100).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%" : "—")</p></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card"><div><p class="stat-label">Enrolled / graded</p><p class="stat-value">@Model.EnrolledCount / @Model.GradedCount</p></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card is-info"><div><p class="stat-label">Average grade</p><p class="stat-value">@Show(Model.Average)</p></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card is-warning"><div><p class="stat-label">Median · Min – Max</p><p class="stat-value fs-4">@Show(Model.Median) · @Show(Model.Min)–@Show(Model.Max)</p></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card is-success"><div><p class="stat-label">Pass rate (≥ 5.0)</p><p class="stat-value">@(Model.PassRate.HasValue ? (Model.PassRate.Value * 100).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%" : "—")</p></div></div></div>
 </div>
 
 <div class="card">
-    <div class="card-header"><h2 class="card-title"><i class="bi bi-distribute-vertical text-primary" aria-hidden="true"></i> Phân bố điểm</h2></div>
+    <div class="card-header"><h2 class="card-title"><i class="bi bi-distribute-vertical text-primary" aria-hidden="true"></i> Grade distribution</h2></div>
     <div class="card-body">
         @{ var max = Math.Max(1, Model.Distribution.Max(b => b.Count)); }
         @foreach (var bucket in Model.Distribution)

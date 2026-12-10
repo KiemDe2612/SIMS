@@ -79,7 +79,7 @@ public class CourseService : ICourseService
         var enrollments = await _unitOfWork.Repository<Enrollment>().FindAsync(e => e.CourseId == id);
         if (enrollments.Any())
         {
-            throw new InvalidOperationException("Không thể xóa môn học này vì đã có sinh viên đăng ký học phần.");
+            throw new InvalidOperationException("This course cannot be deleted because students have already enrolled in it.");
         }
 
         // Chuyển sang Soft Delete

@@ -90,7 +90,7 @@ public class StatisticsServiceTests
 
         ten!.TopStudents[0].Gpa.Should().Be(9.0);
         letter!.TopStudents[0].Gpa.Should().Be(4.0);
-        letter.ScaleName.Should().Contain("chữ");
+        letter.ScaleName.Should().Contain("Letter");
     }
 
     [Fact]

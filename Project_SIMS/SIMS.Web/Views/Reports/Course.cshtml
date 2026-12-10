@@ -1,14 +1,14 @@
 @model SIMS.Web.Models.CourseReportViewModel
 
 @{
-    ViewData["Title"] = "Thống kê: " + Model.Statistics.CourseCode;
+    ViewData["Title"] = "Statistics: " + Model.Statistics.CourseCode;
 }
 
 <div class="page-header">
     <div>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a asp-action="Index">Báo cáo điểm</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Grade Reports</a></li>
                 <li class="breadcrumb-item active" aria-current="page">@Model.Statistics.CourseCode</li>
             </ol>
         </nav>
@@ -17,7 +17,7 @@
     </div>
     <div class="page-actions">
         <a asp-action="ExportCourse" asp-route-id="@Model.Statistics.CourseId" asp-route-semesterId="@Model.SelectedSemesterId" class="btn btn-outline-success">
-            <i class="bi bi-filetype-csv" aria-hidden="true"></i> Xuất CSV
+            <i class="bi bi-filetype-csv" aria-hidden="true"></i> Export CSV
         </a>
     </div>
 </div>
@@ -25,16 +25,16 @@
 <form method="get" asp-action="Course" asp-route-id="@Model.Statistics.CourseId" class="card mb-4">
     <div class="card-body d-flex flex-wrap gap-3 align-items-end">
         <div>
-            <label for="semesterId" class="form-label">Học kỳ</label>
+            <label for="semesterId" class="form-label">Semester</label>
             <select id="semesterId" name="semesterId" class="form-select">
-                <option value="">Tất cả học kỳ</option>
+                <option value="">All semesters</option>
                 @foreach (var semester in Model.Semesters)
                 {
                     <option value="@semester.Id" selected="@(Model.SelectedSemesterId == semester.Id)">@semester.Name</option>
                 }
             </select>
         </div>
-        <button type="submit" class="btn btn-primary"><i class="bi bi-funnel" aria-hidden="true"></i> Xem</button>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-funnel" aria-hidden="true"></i> View</button>
     </div>
 </form>
 

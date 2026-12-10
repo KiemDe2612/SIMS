@@ -1,19 +1,19 @@
 @model SIMS.Application.DTOs.CreateStudentDto
 
 @{
-    ViewData["Title"] = "Thêm Sinh viên mới";
+    ViewData["Title"] = "Add New Student";
 }
 
 <div class="page-header">
     <div>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a asp-action="Index">Quản lý Sinh viên</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Thêm mới</li>
+                <li class="breadcrumb-item"><a asp-action="Index">Student Management</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Add New</li>
             </ol>
         </nav>
         <h1 class="page-title"><i class="bi bi-person-plus" aria-hidden="true"></i> @ViewData["Title"]</h1>
-        <p class="page-subtitle">Các trường có dấu <span class="text-danger fw-bold">*</span> là bắt buộc.</p>
+        <p class="page-subtitle">Fields marked <span class="text-danger fw-bold">*</span> are required.</p>
     </div>
 </div>
 
@@ -23,19 +23,19 @@
             <div asp-validation-summary="All" class="validation-summary" role="alert"></div>
 
             <fieldset class="form-section">
-                <legend><i class="bi bi-person-vcard" aria-hidden="true"></i> Tài khoản &amp; Khoa</legend>
-                <p class="form-section-hint">Mã sinh viên dùng để tạo tài khoản đăng nhập.</p>
+                <legend><i class="bi bi-person-vcard" aria-hidden="true"></i> Account &amp; Department</legend>
+                <p class="form-section-hint">The student ID is used to create the sign-in account.</p>
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label asp-for="StudentId" class="form-label">Mã Sinh viên<span class="required" aria-hidden="true">*</span></label>
-                        <input asp-for="StudentId" class="form-control" placeholder="VD: SE12345" aria-describedby="StudentIdHelp" />
-                        <div id="StudentIdHelp" class="form-text">Hệ thống sẽ tự động tạo tài khoản [MãSV]@@sims.com</div>
+                        <label asp-for="StudentId" class="form-label">Student ID<span class="required" aria-hidden="true">*</span></label>
+                        <input asp-for="StudentId" class="form-control" placeholder="e.g. SE12345" aria-describedby="StudentIdHelp" />
+                        <div id="StudentIdHelp" class="form-text">The system automatically creates the account [StudentID]@@sims.com</div>
                         <span asp-validation-for="StudentId" class="text-danger"></span>
                     </div>
                     <div class="col-md-6">
-                        <label asp-for="DepartmentId" class="form-label">Khoa</label>
+                        <label asp-for="DepartmentId" class="form-label">Department</label>
                         <select asp-for="DepartmentId" class="form-select" asp-items="ViewBag.Departments">
-                            <option value="">-- Chọn Khoa --</option>
+                            <option value="">-- Select department --</option>
                         </select>
                         <span asp-validation-for="DepartmentId" class="text-danger"></span>
                     </div>
@@ -43,25 +43,25 @@
             </fieldset>
 
             <fieldset class="form-section">
-                <legend><i class="bi bi-person" aria-hidden="true"></i> Thông tin cá nhân</legend>
+                <legend><i class="bi bi-person" aria-hidden="true"></i> Personal information</legend>
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label asp-for="LastName" class="form-label">Họ &amp; Tên đệm<span class="required" aria-hidden="true">*</span></label>
-                        <input asp-for="LastName" class="form-control" placeholder="VD: Nguyễn Văn" autocomplete="family-name" />
+                        <label asp-for="LastName" class="form-label">Last &amp; middle name<span class="required" aria-hidden="true">*</span></label>
+                        <input asp-for="LastName" class="form-control" placeholder="e.g. Nguyen Van" autocomplete="family-name" />
                         <span asp-validation-for="LastName" class="text-danger"></span>
                     </div>
                     <div class="col-md-6">
-                        <label asp-for="FirstName" class="form-label">Tên<span class="required" aria-hidden="true">*</span></label>
-                        <input asp-for="FirstName" class="form-control" placeholder="VD: An" autocomplete="given-name" />
+                        <label asp-for="FirstName" class="form-label">First name<span class="required" aria-hidden="true">*</span></label>
+                        <input asp-for="FirstName" class="form-control" placeholder="e.g. An" autocomplete="given-name" />
                         <span asp-validation-for="FirstName" class="text-danger"></span>
                     </div>
                     <div class="col-md-6">
-                        <label asp-for="DateOfBirth" class="form-label">Ngày sinh<span class="required" aria-hidden="true">*</span></label>
+                        <label asp-for="DateOfBirth" class="form-label">Date of birth<span class="required" aria-hidden="true">*</span></label>
                         <input asp-for="DateOfBirth" type="date" class="form-control" />
                         <span asp-validation-for="DateOfBirth" class="text-danger"></span>
                     </div>
                     <div class="col-md-6">
-                        <label asp-for="Address" class="form-label">Địa chỉ<span class="required" aria-hidden="true">*</span></label>
+                        <label asp-for="Address" class="form-label">Address<span class="required" aria-hidden="true">*</span></label>
                         <input asp-for="Address" class="form-control" autocomplete="street-address" />
                         <span asp-validation-for="Address" class="text-danger"></span>
                     </div>
@@ -69,8 +69,8 @@
             </fieldset>
 
             <div class="form-actions">
-                <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-x-lg" aria-hidden="true"></i> Hủy bỏ</a>
-                <button type="submit" class="btn btn-primary"><i class="bi bi-save" aria-hidden="true"></i> Lưu Sinh viên</button>
+                <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-x-lg" aria-hidden="true"></i> Cancel</a>
+                <button type="submit" class="btn btn-primary"><i class="bi bi-save" aria-hidden="true"></i> Save Student</button>
             </div>
         </form>
     </div>

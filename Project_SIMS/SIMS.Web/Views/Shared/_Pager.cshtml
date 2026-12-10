@@ -21,19 +21,19 @@
     <span class="text-muted small" id="pager-summary" aria-live="polite">
         @if (Model.TotalCount == 0)
         {
-            <text>Không có bản ghi</text>
+            <text>No records</text>
         }
         else
         {
-            <text>Hiển thị @Model.First–@Model.Last trong tổng số @Model.TotalCount</text>
+            <text>Showing @Model.First–@Model.Last of @Model.TotalCount</text>
         }
     </span>
     @if (Model.TotalPages > 1)
     {
-        <nav aria-label="Phân trang">
+        <nav aria-label="Pagination">
             <ul class="pagination pagination-sm mb-0">
                 <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
-                    <a class="page-link" asp-all-route-data="RouteFor(Model.Page - 1)" aria-label="Trang trước" tabindex="@(Model.Page <= 1 ? -1 : 0)">&laquo;</a>
+                    <a class="page-link" asp-all-route-data="RouteFor(Model.Page - 1)" aria-label="Previous page" tabindex="@(Model.Page <= 1 ? -1 : 0)">&laquo;</a>
                 </li>
                 @foreach (var number in PagesToShow())
                 {
@@ -42,7 +42,7 @@
                     </li>
                 }
                 <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
-                    <a class="page-link" asp-all-route-data="RouteFor(Model.Page + 1)" aria-label="Trang sau" tabindex="@(Model.Page >= Model.TotalPages ? -1 : 0)">&raquo;</a>
+                    <a class="page-link" asp-all-route-data="RouteFor(Model.Page + 1)" aria-label="Next page" tabindex="@(Model.Page >= Model.TotalPages ? -1 : 0)">&raquo;</a>
                 </li>
             </ul>
         </nav>

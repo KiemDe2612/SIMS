@@ -7,11 +7,11 @@
 
 :root {
   /* ---- Màu thương hiệu ---- */
-  --sims-primary: #4f46e5;          /* chữ trắng 6.3:1 · trên trắng 6.3:1 */
-  --sims-primary-hover: #4338ca;    /* 7.9:1 */
-  --sims-primary-active: #3730a3;
-  --sims-primary-subtle: #eef2ff;
-  --sims-primary-rgb: 79, 70, 229;
+  --sims-primary: #1d4ed8;          /* chữ trắng 6.3:1 · trên trắng 6.3:1 */
+  --sims-primary-hover: #1e40af;    /* 7.9:1 */
+  --sims-primary-active: #1e3a8a;
+  --sims-primary-subtle: #eff6ff;
+  --sims-primary-rgb: 29, 78, 216;
 
   /* ---- Màu trạng thái ---- */
   --sims-success: #15803d;          /* 5.0:1 */
@@ -69,7 +69,7 @@
   --bs-primary-rgb: var(--sims-primary-rgb);
   --bs-primary-text-emphasis: var(--sims-primary-active);
   --bs-primary-bg-subtle: var(--sims-primary-subtle);
-  --bs-primary-border-subtle: #c7d2fe;
+  --bs-primary-border-subtle: #bfdbfe;
   --bs-secondary: var(--sims-text-muted);
   --bs-secondary-rgb: 71, 85, 105;
   --bs-success: var(--sims-success);
@@ -99,7 +99,7 @@
   --bs-link-color: var(--sims-primary);
   --bs-link-color-rgb: var(--sims-primary-rgb);
   --bs-link-hover-color: var(--sims-primary-hover);
-  --bs-link-hover-color-rgb: 67, 56, 202;
+  --bs-link-hover-color-rgb: 30, 64, 175;
   --bs-border-radius: var(--radius-sm);
   --bs-border-radius-lg: var(--radius-md);
   --bs-focus-ring-color: rgb(var(--sims-primary-rgb) / 0.35);
@@ -704,7 +704,7 @@ a.stat-card:hover { box-shadow: var(--shadow-md); color: inherit; }
   color: var(--sims-danger-text) !important;
 }
 .validation-summary-errors::before {
-  content: "Vui lòng kiểm tra lại các thông tin sau:";
+  content: "Please check the following:";
   display: block;
   font-weight: 700;
   margin-bottom: var(--space-1);
@@ -794,3 +794,36 @@ a.stat-card:hover { box-shadow: var(--shadow-md); color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* =====================================================================
+   Giao diện "Navy Pro": thanh bên xanh navy, phân trang và biểu đồ theo màu chính
+   ===================================================================== */
+body { background: #f3f6fc; }
+.app-header { border-bottom: 3px solid var(--sims-primary); }
+.app-sidebar { background: #0f1f3d !important; border-right: 0 !important; }
+.app-sidebar .offcanvas-header { color: #fff; border-color: rgb(255 255 255 / 0.15) !important; }
+.app-sidebar .offcanvas-header h2 { color: #fff; }
+.app-sidebar .btn-close { filter: invert(1) grayscale(1) brightness(2); }
+.sidebar-user { background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.15); color: #fff; }
+.sidebar-link { color: #c7d5f2; }
+.sidebar-link:hover { background: rgb(255 255 255 / 0.09); color: #fff; }
+.sidebar-link.active { background: var(--sims-primary); color: #fff; }
+.nav-section-title { color: #8ea3cc; }
+.card { --bs-card-border-radius: 0.75rem; box-shadow: 0 6px 20px rgb(15 31 61 / 0.08); }
+.table > thead th { background: var(--sims-primary-subtle); color: var(--sims-primary-active); border-bottom: 2px solid var(--sims-primary); }
+@media (min-width: 1200px) { .table-responsive { overflow: visible; } }
+.pagination {
+  --bs-pagination-color: var(--sims-primary);
+  --bs-pagination-hover-color: var(--sims-primary-hover);
+  --bs-pagination-hover-bg: var(--sims-primary-subtle);
+  --bs-pagination-focus-color: var(--sims-primary);
+  --bs-pagination-active-bg: var(--sims-primary);
+  --bs-pagination-active-border-color: var(--sims-primary);
+  gap: 0.25rem;
+}
+.pagination .page-link { border-radius: var(--radius-sm); min-width: 2.25rem; text-align: center; }
+.progress-bar { background-color: var(--sims-primary); }
+.app-footer { background: #0f1f3d; color: #c7d5f2; border-top: 0; }
+/* Trang Identity (Access denied) dùng chung layout */
+.app-main main > header { background: var(--sims-surface); border-radius: 0.75rem; border-left: 6px solid var(--sims-primary); box-shadow: 0 6px 20px rgb(15 31 61 / 0.08); padding: 2rem 2.25rem; }
+.nav-pills { --bs-nav-pills-link-active-bg: var(--sims-primary); }

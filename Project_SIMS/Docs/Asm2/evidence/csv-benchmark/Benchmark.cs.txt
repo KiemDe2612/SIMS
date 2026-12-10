@@ -1,0 +1,154 @@
+using System.Diagnostics;
+using System.Linq.Expressions;
+using SIMS.Application.Interfaces;
+using SIMS.Application.Services.Queries;
+using SIMS.Domain.Entities;
+using SIMS.Domain.Interfaces;
+using SIMS.Infrastructure.Repositories;
+
+// usage: bench <entity: student|enrollment> <rows> [warmup]
+var entity = args[0];
+var n = int.Parse(args[1]);
+var warm = args.Length > 2;
+var dir = Path.Combine(Path.GetTempPath(), "sims-bench-" + Guid.NewGuid().ToString("N"));
+Directory.CreateDirectory(dir);
+
+double Ms(Action a) { var sw = Stopwatch.StartNew(); a(); return sw.Elapsed.TotalMilliseconds; }
+double MsAsync(Func<Task> a) { var sw = Stopwatch.StartNew(); a().GetAwaiter().GetResult(); return sw.Elapsed.TotalMilliseconds; }
+double Avg(int times, Func<Task> a) { var t = 0.0; for (var i = 0; i < times; i++) t += MsAsync(a); return t / times; }
+void P(string name, double ms) { if (!warm) Console.WriteLine($"| {name} | {ms:F1} ms |"); }
+double Mb(long b) => b / 1024.0 / 1024.0;
+
+var rnd = new Random(42);
+var deptIds = Enumerable.Range(0, 10).Select(_ => Guid.NewGuid()).ToArray();
+var semester = Guid.NewGuid();
+var courses = Enumerable.Range(0, 500).Select(_ => Guid.NewGuid()).ToArray();
+
+if (entity == "student") await RunStudent();
+else await RunEnrollment();
+
+if (!warm)
+{
+    var peak = Process.GetCurrentProcess().PeakWorkingSet64;
+    Console.WriteLine($"| Peak working set of the whole process | {Mb(peak):F0} MB |");
+}
+try { Directory.Delete(dir, true); } catch { }
+
+async Task RunStudent()
+{
+    var path = Path.Combine(dir, "Student.csv");
+    var userPath = Path.Combine(dir, "AppUser.csv");
+
+    List<Student> Make()
+    {
+        var list = new List<Student>(n);
+        for (var i = 0; i < n; i++)
+            list.Add(new Student
+            {
+                UserId = Guid.NewGuid().ToString(),
+                StudentId = "SE" + (100000 + i),
+                DateOfBirth = new DateTime(2000, 1, 1).AddDays(rnd.Next(0, 2500)),
+                Address = "12 Nguyen Trai, District " + rnd.Next(1, 13) + ", Ho Chi Minh City",
+                EnrollmentDate = new DateTime(2022, 9, 1),
+                DepartmentId = deptIds[i % deptIds.Length]
+            });
+        return list;
+    }
+
+    var data = Make();
+    var users = data.Select((s, i) => new AppUser { Id = s.UserId, FirstName = "First" + i, LastName = "Last" + (i % 997), Email = $"user{i}@sims.com" }).ToList();
+    var lastId = data[^1].Id;
+    var midId = data[n / 2].Id;
+
+    var repo = new CsvRepository<Student>(path);
+    P($"Student x{n}: bulk write (AddRange {n} rows, one call)", MsAsync(() => repo.AddRangeAsync(data)));
+    if (!warm) Console.WriteLine($"| CSV file size | {Mb(new FileInfo(path).Length):F1} MB |");
+    data = null!; repo = null!;
+    GC.Collect(); GC.WaitForPendingFinalizers(); GC.Collect();
+    var baseline = GC.GetTotalMemory(true);
+
+    var cold = new CsvRepository<Student>(path);
+    P("cold read (new instance, parse the whole file)", MsAsync(() => cold.GetAllAsync()));
+    if (!warm) Console.WriteLine($"| Managed heap held after loading (retained) | {Mb(GC.GetTotalMemory(true) - baseline):F0} MB |");
+    P("warm GetAllAsync (avg of 5)", Avg(5, () => cold.GetAllAsync()));
+    P("GetByIdAsync, row in the middle (avg of 20)", Avg(20, () => cold.GetByIdAsync(midId)));
+    P("GetByIdAsync, last row (avg of 20)", Avg(20, () => cold.GetByIdAsync(lastId)));
+    P("FindAsync StudentId contains \"SE1234\" (avg of 5)", Avg(5, () => cold.FindAsync(s => s.StudentId.Contains("SE1234"))));
+    P("GetPagedAsync page 1, size 20 (avg of 5)", Avg(5, () => cold.GetPagedAsync(1, 20)));
+    P("GetPagedAsync middle page, size 20 (avg of 5)", Avg(5, () => cold.GetPagedAsync(n / 40, 20)));
+
+    var rows = cold.GetAllAsync().Result.ToList();
+    P("single AddAsync on a file with N rows (avg of 5)", Avg(5, () => cold.AddAsync(new Student { UserId = "x", StudentId = "NEW" + Guid.NewGuid().ToString("N")[..6], DepartmentId = deptIds[0] })));
+    var upd = rows[n / 2];
+    P("single Update (avg of 5)", Avg(5, () => { upd.Address = "Changed " + Guid.NewGuid(); cold.Update(upd); return Task.CompletedTask; }));
+    var toRemove = rows.Skip(10).Take(5).ToList();
+    var removeTimes = new List<double>();
+    foreach (var r in toRemove) removeTimes.Add(Ms(() => cold.Remove(r)));
+    P("single Remove (avg of 5)", removeTimes.Average());
+
+    // The Students page: search + sort through RepositoryStudentQueryService (users held as a list, like the SQL fallback would return).
+    var factory = new CsvRepositoryFactory(dir);
+    var uow = new ListBackedUnitOfWork(factory, users, deptIds.Select((d, i) => new Department { Id = d, Name = "Dept" + i }).ToList());
+    var svc = new RepositoryStudentQueryService(uow);
+    P("Students page: page 1, no search (first call)", MsAsync(() => svc.GetPageAsync(new StudentListQuery())));
+    P("Students page: page 1, no search (avg of 5)", Avg(5, () => svc.GetPageAsync(new StudentListQuery())));
+    P("Students page: search \"First123\" (avg of 5)", Avg(5, () => svc.GetPageAsync(new StudentListQuery(Search: "First123"))));
+    P("Students page: sort by name, middle page (avg of 5)", Avg(5, () => svc.GetPageAsync(new StudentListQuery(Sort: ListSort.Name, Page: n / 40))));
+    GC.KeepAlive(cold);
+}
+
+async Task RunEnrollment()
+{
+    var path = Path.Combine(dir, "Enrollment.csv");
+    var data = new List<Enrollment>(n);
+    var students = Enumerable.Range(0, Math.Max(1, n / 10)).Select(_ => Guid.NewGuid()).ToArray();
+    for (var i = 0; i < n; i++)
+        data.Add(new Enrollment { StudentId = students[i % students.Length], CourseId = courses[rnd.Next(courses.Length)], SemesterId = semester, EnrollmentDate = new DateTime(2024, 9, 1), Grade = rnd.Next(0, 101) / 10.0 });
+    var target = data[n / 2].CourseId;
+
+    var repo = new CsvRepository<Enrollment>(path);
+    P($"Enrollment x{n}: bulk write (AddRange {n} rows, one call)", MsAsync(() => repo.AddRangeAsync(data)));
+    if (!warm) Console.WriteLine($"| CSV file size | {Mb(new FileInfo(path).Length):F1} MB |");
+    data = null!; repo = null!;
+    GC.Collect(); GC.WaitForPendingFinalizers(); GC.Collect();
+    var baseline = GC.GetTotalMemory(true);
+
+    var cold = new CsvRepository<Enrollment>(path);
+    P("cold read (new instance, parse the whole file)", MsAsync(() => cold.GetAllAsync()));
+    if (!warm) Console.WriteLine($"| Managed heap held after loading (retained) | {Mb(GC.GetTotalMemory(true) - baseline):F0} MB |");
+    P("FindAsync CourseId == x (avg of 5)", Avg(5, () => cold.FindAsync(e => e.CourseId == target)));
+    P("GetPagedAsync page 1 with SemesterId filter (avg of 5)", Avg(5, () => cold.GetPagedAsync(1, 20, e => e.SemesterId == semester)));
+    P("single AddAsync on a file with N rows (avg of 3)", Avg(3, () => cold.AddAsync(new Enrollment { StudentId = students[0], CourseId = target, SemesterId = semester })));
+    GC.KeepAlive(cold);
+}
+
+sealed class ListRepo<T> : IGenericRepository<T> where T : class
+{
+    private readonly List<T> _items;
+    public ListRepo(List<T> items) => _items = items;
+    public Task<T?> GetByIdAsync(Guid id) => Task.FromResult<T?>(null);
+    public Task<IEnumerable<T>> GetAllAsync() => Task.FromResult<IEnumerable<T>>(_items.ToList());
+    public Task<IEnumerable<T>> FindAsync(Expression<Func<T, bool>> e) => Task.FromResult<IEnumerable<T>>(_items.Where(e.Compile()).ToList());
+    public Task<(IEnumerable<T> Items, int TotalCount)> GetPagedAsync(int p, int s, Expression<Func<T, bool>>? pr = null) => throw new NotSupportedException();
+    public Task AddAsync(T e) => throw new NotSupportedException();
+    public Task AddRangeAsync(IEnumerable<T> e) => throw new NotSupportedException();
+    public void Update(T e) => throw new NotSupportedException();
+    public void Remove(T e) => throw new NotSupportedException();
+    public void RemoveRange(IEnumerable<T> e) => throw new NotSupportedException();
+}
+
+sealed class ListBackedUnitOfWork : IUnitOfWork
+{
+    private readonly IRepositoryFactory _factory;
+    private readonly List<AppUser> _users;
+    private readonly List<Department> _departments;
+    public ListBackedUnitOfWork(IRepositoryFactory f, List<AppUser> u, List<Department> d) { _factory = f; _users = u; _departments = d; }
+    public IGenericRepository<T> Repository<T>() where T : class
+    {
+        if (typeof(T) == typeof(AppUser)) return (IGenericRepository<T>)(object)new ListRepo<AppUser>(_users);
+        if (typeof(T) == typeof(Department)) return (IGenericRepository<T>)(object)new ListRepo<Department>(_departments);
+        return _factory.Create<T>();
+    }
+    public Task<int> CompleteAsync() => Task.FromResult(0);
+    public void Dispose() { }
+}

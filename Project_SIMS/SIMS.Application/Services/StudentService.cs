@@ -85,7 +85,7 @@ public class StudentService : IStudentService
         var enrollments = await _unitOfWork.Repository<Enrollment>().FindAsync(e => e.StudentId == id);
         if (enrollments.Any())
         {
-            throw new InvalidOperationException("Không thể xóa sinh viên này vì đã có lịch sử đăng ký học phần trong hệ thống.");
+            throw new InvalidOperationException("This student cannot be deleted because they already have enrollment history in the system.");
         }
 
         // Chuyển sang Soft Delete

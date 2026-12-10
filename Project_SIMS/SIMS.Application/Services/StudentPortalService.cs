@@ -32,7 +32,7 @@ public class StudentPortalService : IStudentPortalService
         var appUsers = await _unitOfWork.Repository<AppUser>().FindAsync(u => u.Id == userId);
         var appUser = appUsers.FirstOrDefault();
 
-        string realName = appUser != null ? $"{appUser.FirstName} {appUser.LastName}".Trim() : $"Sinh viên {student.StudentId}";
+        string realName = appUser != null ? $"{appUser.FirstName} {appUser.LastName}".Trim() : $"Student {student.StudentId}";
         string realEmail = appUser?.Email ?? $"{student.StudentId.ToLower()}{AppConstants.DefaultEmailDomain}";
 
         return new MyProfileDto

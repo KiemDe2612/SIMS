@@ -16,7 +16,7 @@ public class NotificationEnrollmentObserver : IEnrollmentObserver
     {
         // Gửi thông báo xác nhận đăng ký môn học cho sinh viên
         _logger?.LogInformation(
-            "[NotificationObserver] Sinh viên {StudentCode} đã đăng ký thành công môn học {CourseCode} vào {Date}.",
+            "[NotificationObserver] Student {StudentCode} successfully enrolled in course {CourseCode} on {Date}.",
             eventData.StudentCode,
             eventData.CourseCode,
             eventData.EnrollmentDate);

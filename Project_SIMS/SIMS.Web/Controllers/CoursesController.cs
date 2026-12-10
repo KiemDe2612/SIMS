@@ -153,7 +153,7 @@ public class CoursesController : Controller
         try
         {
             await _courseService.DeleteCourseAsync(id);
-            TempData["SuccessMessage"] = "Môn học đã được xóa (Soft Delete) thành công!";
+            TempData["SuccessMessage"] = "Course deleted successfully (soft delete)!";
         }
         catch (InvalidOperationException ex)
         {

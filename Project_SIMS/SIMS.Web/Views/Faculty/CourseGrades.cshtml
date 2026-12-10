@@ -1,31 +1,31 @@
 @model IEnumerable<SIMS.Application.DTOs.CourseGradeDto>
 
 @{
-    ViewData["Title"] = "Nhập điểm: " + ViewBag.CourseCode;
+    ViewData["Title"] = "Enter grades: " + ViewBag.CourseCode;
 }
 
 <div class="page-header">
     <div>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a asp-action="Index">Môn phụ trách</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">My Courses</a></li>
                 <li class="breadcrumb-item active" aria-current="page">@ViewBag.CourseTitle</li>
             </ol>
         </nav>
         <h1 class="page-title"><i class="bi bi-journal-check" aria-hidden="true"></i> @ViewData["Title"]</h1>
-        <p class="page-subtitle">@ViewBag.CourseTitle · Nhập điểm tổng kết thang 10 (0 – 10, bước 0.1). Để trống nếu chưa có điểm.</p>
+        <p class="page-subtitle">@ViewBag.CourseTitle · Enter final grades on the 10-point scale (0 – 10, step 0.1). Leave blank if not graded yet.</p>
     </div>
     <div class="page-actions">
         <a asp-action="ImportGrades" asp-route-id="@ViewBag.CourseId" class="btn btn-outline-primary">
-            <i class="bi bi-upload" aria-hidden="true"></i> Nhập từ CSV
+            <i class="bi bi-upload" aria-hidden="true"></i> Import from CSV
         </a>
         <div class="btn-group">
             <button type="button" class="btn btn-outline-success dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="bi bi-download" aria-hidden="true"></i> Xuất bảng điểm
+                <i class="bi bi-download" aria-hidden="true"></i> Export grades
             </button>
             <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" asp-action="ExportGrades" asp-route-id="@ViewBag.CourseId" asp-route-format="csv"><i class="bi bi-filetype-csv text-primary" aria-hidden="true"></i> Xuất file CSV</a></li>
-                <li><a class="dropdown-item" asp-action="ExportGrades" asp-route-id="@ViewBag.CourseId" asp-route-format="excel"><i class="bi bi-file-earmark-excel text-success" aria-hidden="true"></i> Xuất file Excel (.xlsx)</a></li>
+                <li><a class="dropdown-item" asp-action="ExportGrades" asp-route-id="@ViewBag.CourseId" asp-route-format="csv"><i class="bi bi-filetype-csv text-primary" aria-hidden="true"></i> Export CSV file</a></li>
+                <li><a class="dropdown-item" asp-action="ExportGrades" asp-route-id="@ViewBag.CourseId" asp-route-format="excel"><i class="bi bi-file-earmark-excel text-success" aria-hidden="true"></i> Export Excel file (.xlsx)</a></li>
             </ul>
         </div>
     </div>
@@ -33,19 +33,19 @@
 
 <div class="card">
     <div class="card-header">
-        <h2 class="card-title"><i class="bi bi-people text-primary" aria-hidden="true"></i> Danh sách sinh viên lớp @ViewBag.CourseCode</h2>
-        <span class="text-muted small">@Model.Count() sinh viên</span>
+        <h2 class="card-title"><i class="bi bi-people text-primary" aria-hidden="true"></i> Students in class @ViewBag.CourseCode</h2>
+        <span class="text-muted small">@Model.Count() student(s)</span>
     </div>
     <form asp-action="SaveGrades" method="post">
         <input type="hidden" name="courseId" value="@ViewBag.CourseId" />
         <div class="table-responsive">
             <table class="table table-striped table-hover table-stack">
-                <caption class="visually-hidden">Bảng nhập điểm lớp @ViewBag.CourseCode</caption>
+                <caption class="visually-hidden">Grade entry table for class @ViewBag.CourseCode</caption>
                 <thead>
                     <tr>
-                        <th scope="col">Mã SV</th>
-                        <th scope="col">Họ tên</th>
-                        <th scope="col" style="width: 12rem;">Điểm tổng kết</th>
+                        <th scope="col">Student ID</th>
+                        <th scope="col">Full Name</th>
+                        <th scope="col" style="width: 12rem;">Final Grade</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -55,8 +55,8 @@
                             <td colspan="3" class="empty-state-cell">
                                 <div class="empty-state">
                                     <i class="bi bi-person-x" aria-hidden="true"></i>
-                                    <h3>Chưa có sinh viên đăng ký</h3>
-                                    <p>Lớp này hiện chưa có sinh viên nào để nhập điểm.</p>
+                                    <h3>No students enrolled yet</h3>
+                                    <p>This class has no students to grade yet.</p>
                                 </div>
                             </td>
                         </tr>
@@ -67,10 +67,10 @@
                     @foreach (var item in Model)
                     {
                         <tr>
-                            <td data-label="Mã SV"><span class="code-badge">@item.StudentCode</span></td>
-                            <td data-label="Họ tên" class="fw-semibold">@item.StudentName</td>
-                            <td data-label="Điểm">
-                                <label for="grade-@index" class="visually-hidden">Điểm tổng kết của @item.StudentName</label>
+                            <td data-label="Student ID"><span class="code-badge">@item.StudentCode</span></td>
+                            <td data-label="Full Name" class="fw-semibold">@item.StudentName</td>
+                            <td data-label="Grade">
+                                <label for="grade-@index" class="visually-hidden">Final grade for @item.StudentName</label>
                                 <input type="hidden" name="updates[@index].EnrollmentId" value="@item.EnrollmentId" />
                                 <input type="number" id="grade-@index" step="0.1" min="0" max="10" inputmode="decimal" name="updates[@index].Grade" value="@item.Grade" class="form-control grade-input" placeholder="0 – 10" />
                             </td>
@@ -82,8 +82,8 @@
         </div>
         <div class="card-body">
             <div class="form-actions">
-                <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left" aria-hidden="true"></i> Quay lại</a>
-                <button type="submit" class="btn btn-success"><i class="bi bi-save" aria-hidden="true"></i> Lưu điểm số</button>
+                <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back</a>
+                <button type="submit" class="btn btn-success"><i class="bi bi-save" aria-hidden="true"></i> Save grades</button>
             </div>
         </div>
     </form>

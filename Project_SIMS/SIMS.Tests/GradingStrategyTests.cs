@@ -94,11 +94,11 @@ public class GradingStrategyTests
     }
 
     [Theory]
-    [InlineData(3.6, "Xuất sắc (Excellent)")]
-    [InlineData(3.2, "Giỏi (Good)")]
-    [InlineData(2.5, "Khá (Fairly Good)")]
-    [InlineData(2.0, "Trung bình (Average)")]
-    [InlineData(1.99, "Yếu (Poor/Probation)")]
+    [InlineData(3.6, "Excellent")]
+    [InlineData(3.2, "Good")]
+    [InlineData(2.5, "Fairly Good")]
+    [InlineData(2.0, "Average")]
+    [InlineData(1.99, "Poor/Probation")]
     public void LetterGradeStrategy_DetermineAcademicStatus_UsesFourPointThresholds(double cpa, string expected)
     {
         new LetterGradeStrategy().DetermineAcademicStatus(cpa).Should().Be(expected);

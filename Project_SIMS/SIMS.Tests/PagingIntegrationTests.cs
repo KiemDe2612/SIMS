@@ -45,7 +45,7 @@ public class PagingIntegrationTests : IClassFixture<SimsWebApplicationFactory>
 
         html.Should().Contain("PG00021").And.Contain("PG00040");
         html.Should().NotContain("PG00020").And.NotContain("PG00041");
-        html.Should().Contain("21–40 trong tổng số 45");
+        html.Should().Contain("21–40 of 45");
     }
 
     [Fact]
@@ -61,7 +61,7 @@ public class PagingIntegrationTests : IClassFixture<SimsWebApplicationFactory>
     {
         var html = await GetAsAdminAsync("/Students?q=zzzzzz-no-match");
 
-        html.Should().Contain("Không có sinh viên phù hợp").And.Contain("Không có bản ghi");
+        html.Should().Contain("No matching students").And.Contain("No records");
     }
 
     [Fact]
@@ -69,7 +69,7 @@ public class PagingIntegrationTests : IClassFixture<SimsWebApplicationFactory>
     {
         var html = await GetAsAdminAsync("/Students?page=-4&pageSize=100000");
 
-        html.Should().Contain("Quản lý Sinh viên");
+        html.Should().Contain("Student Management");
     }
 
     [Fact]

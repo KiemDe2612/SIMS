@@ -84,7 +84,7 @@ public class ExportSecurityTests
         var act = async () => await _exportService.ExportFacultyCourseGradesAsync(loggedInFacultyUserId, courseId, ExportFormat.Csv);
 
         await act.Should().ThrowAsync<UnauthorizedAccessException>()
-            .WithMessage("*không có quyền xuất điểm*");
+            .WithMessage("*not allowed to export grades*");
     }
 
     [Fact]
@@ -102,7 +102,7 @@ public class ExportSecurityTests
         var act = async () => await _exportService.ExportFacultyCourseGradesAsync(invalidUserId, courseId, ExportFormat.Csv);
 
         await act.Should().ThrowAsync<UnauthorizedAccessException>()
-            .WithMessage("*không phải là Giảng viên*");
+            .WithMessage("*not a faculty member*");
     }
 
     [Fact]
@@ -162,7 +162,7 @@ public class ExportSecurityTests
         // Assert
         result.Should().NotBeNull();
         result.ContentType.Should().Be("text/csv; charset=utf-8");
-        result.FileName.Should().Contain("BangDiem_GiangVien_PRN211");
+        result.FileName.Should().Contain("FacultyGrades_PRN211");
     }
 
     [Fact]
@@ -179,7 +179,7 @@ public class ExportSecurityTests
         var act = async () => await _exportService.ExportStudentGradesAsync(nonExistentStudentUserId, ExportFormat.Csv);
 
         await act.Should().ThrowAsync<UnauthorizedAccessException>()
-            .WithMessage("*không phải là Sinh viên*");
+            .WithMessage("*not a student*");
     }
 
     [Fact]
@@ -196,7 +196,7 @@ public class ExportSecurityTests
         var act = async () => await _exportService.ExportStudentEnrollmentsAsync(nonExistentStudentUserId, ExportFormat.Csv);
 
         await act.Should().ThrowAsync<UnauthorizedAccessException>()
-            .WithMessage("*không phải là Sinh viên*");
+            .WithMessage("*not a student*");
     }
 
     [Fact]
@@ -239,7 +239,7 @@ public class ExportSecurityTests
         // Assert
         result.Should().NotBeNull();
         result.ContentType.Should().Be("text/csv; charset=utf-8");
-        result.FileName.Should().Contain("BangDiem_SE12345");
+        result.FileName.Should().Contain("Transcript_SE12345");
     }
 }
 

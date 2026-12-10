@@ -201,7 +201,7 @@ public class StudentsController : Controller
                     await _userManager.UpdateAsync(appUser);
                 }
 
-                TempData["SuccessMessage"] = "Sinh viên đã được xóa (Soft Delete) thành công!";
+                TempData["SuccessMessage"] = "Student deleted successfully (soft delete)!";
             }
         }
         catch (InvalidOperationException ex)

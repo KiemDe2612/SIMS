@@ -34,7 +34,7 @@ public class GpaCpaDetailedCalculationTests
         // -> Tổng tín chỉ tích lũy = 10 + 6 = 16
         // -> Tổng điểm tích lũy = 79.5 + 46.5 = 126.0
         // -> CPA = 126.0 / 16 = 7.875 => Làm tròn 2 chữ số: 7.88
-        // -> Xếp loại học lực với CPA 7.88: "Khá (Fairly Good)"
+        // -> Xếp loại học lực với CPA 7.88: "Fairly Good"
         // =========================================================================
 
         var strategy = new TenPointStrategy();
@@ -66,7 +66,7 @@ public class GpaCpaDetailedCalculationTests
         gpaSem1.Should().Be(7.95, "GPA kỳ 1 phải đúng 7.95 theo tính tay");
         gpaSem2.Should().Be(7.75, "GPA kỳ 2 phải đúng 7.75 theo tính tay");
         cpaTotal.Should().Be(7.88, "CPA tích lũy 126.0 / 16 làm tròn phải là 7.88");
-        status.Should().Be("Khá (Fairly Good)", "CPA trong khoảng [7.0, 8.0) xếp loại Khá");
+        status.Should().Be("Fairly Good", "CPA trong khoảng [7.0, 8.0) xếp loại Khá");
     }
 
     [Fact]
@@ -100,7 +100,7 @@ public class GpaCpaDetailedCalculationTests
         // -> Tổng tín chỉ tích lũy = 10 + 6 = 16
         // -> Tổng điểm trọng số tích lũy = 31.0 + 21.0 = 52.0
         // -> CPA (thang 4) = 52.0 / 16 = 3.25
-        // -> Xếp loại học lực với CPA 3.25: "Giỏi (Good)" (>= 3.2 và < 3.6)
+        // -> Xếp loại học lực với CPA 3.25: "Good" (>= 3.2 và < 3.6)
         // =========================================================================
 
         var strategy = new FourPointStrategy();
@@ -132,7 +132,7 @@ public class GpaCpaDetailedCalculationTests
         gpaSem1.Should().Be(3.10, "GPA kỳ 1 thang 4 = 31.0 / 10 = 3.10");
         gpaSem2.Should().Be(3.50, "GPA kỳ 2 thang 4 = 21.0 / 6 = 3.50");
         cpaTotal.Should().Be(3.25, "CPA tích lũy thang 4 = 52.0 / 16 = 3.25");
-        status.Should().Be("Giỏi (Good)", "CPA 3.25 trên thang 4 thuộc diện Giỏi");
+        status.Should().Be("Good", "CPA 3.25 trên thang 4 thuộc diện Giỏi");
     }
 
     [Fact]
@@ -161,7 +161,7 @@ public class GpaCpaDetailedCalculationTests
         transcript.SemesterCredits.Should().Be(3);
         transcript.TotalCumulativeCredits.Should().Be(3);
         transcript.ScaleName.Should().Contain("10");
-        transcript.AcademicStatus.Should().Contain("Trung bình");
+        transcript.AcademicStatus.Should().Contain("Average");
     }
 }
 

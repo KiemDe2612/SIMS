@@ -4,7 +4,7 @@ namespace SIMS.Application.Services.Strategies;
 
 public class TenPointStrategy : IGpaCalculationStrategy
 {
-    public string ScaleName => "Thang điểm 10 (10-Point Scale)";
+    public string ScaleName => "10-Point Scale";
 
     public double ConvertGrade(double gradeOn10Scale)
     {
@@ -31,11 +31,11 @@ public class TenPointStrategy : IGpaCalculationStrategy
     {
         return cpa switch
         {
-            >= 9.0 => "Xuất sắc (Excellent)",
-            >= 8.0 => "Giỏi (Good)",
-            >= 7.0 => "Khá (Fairly Good)",
-            >= 5.0 => "Trung bình (Average)",
-            _ => "Yếu (Poor/Probation)"
+            >= 9.0 => "Excellent",
+            >= 8.0 => "Good",
+            >= 7.0 => "Fairly Good",
+            >= 5.0 => "Average",
+            _ => "Poor/Probation"
         };
     }
 }

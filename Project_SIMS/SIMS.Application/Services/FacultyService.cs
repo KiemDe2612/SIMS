@@ -44,7 +44,7 @@ public class FacultyService : IFacultyService
             if (allStudents.TryGetValue(enrollment.StudentId, out var student))
             {
                 allUsers.TryGetValue(student.UserId, out var appUser);
-                string realName = appUser != null ? $"{appUser.FirstName} {appUser.LastName}".Trim() : $"Sinh viên {student.StudentId}";
+                string realName = appUser != null ? $"{appUser.FirstName} {appUser.LastName}".Trim() : $"Student {student.StudentId}";
 
                 result.Add(new CourseGradeDto
                 {

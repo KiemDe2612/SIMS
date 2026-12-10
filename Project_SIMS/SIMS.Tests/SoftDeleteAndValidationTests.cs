@@ -48,7 +48,7 @@ public class SoftDeleteAndValidationTests
         var act = async () => await _studentService.DeleteStudentAsync(studentId);
 
         await act.Should().ThrowAsync<InvalidOperationException>()
-            .WithMessage("*không thể xóa*lịch sử đăng ký*");
+            .WithMessage("*cannot be deleted*enrollment history*");
         _mockStudentRepo.Verify(r => r.Remove(It.IsAny<Student>()), Times.Never);
     }
 
@@ -89,7 +89,7 @@ public class SoftDeleteAndValidationTests
         var act = async () => await _courseService.DeleteCourseAsync(courseId);
 
         await act.Should().ThrowAsync<InvalidOperationException>()
-            .WithMessage("*không thể xóa*đăng ký học phần*");
+            .WithMessage("*cannot be deleted*already enrolled*");
         _mockCourseRepo.Verify(r => r.Remove(It.IsAny<Course>()), Times.Never);
     }
 

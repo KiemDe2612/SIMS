@@ -39,9 +39,9 @@ public static class DbInitializer
         // 2. Create Departments
         var depts = new List<Department>
         {
-            new Department { Code = "SE", Name = "Software Engineering", Description = "Khoa Kỹ thuật Phần mềm" },
-            new Department { Code = "BA", Name = "Business Administration", Description = "Khoa Quản trị Kinh doanh" },
-            new Department { Code = "GD", Name = "Graphic Design", Description = "Khoa Thiết kế Đồ họa" }
+            new Department { Code = "SE", Name = "Software Engineering", Description = "Department of Software Engineering" },
+            new Department { Code = "BA", Name = "Business Administration", Description = "Department of Business Administration" },
+            new Department { Code = "GD", Name = "Graphic Design", Description = "Department of Graphic Design" }
         };
 
         foreach (var d in depts)

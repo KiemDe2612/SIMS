@@ -1,33 +1,33 @@
 ﻿@model ErrorViewModel
 @{
-    ViewData["Title"] = "Đã xảy ra lỗi";
+    ViewData["Title"] = "An error occurred";
 }
 
 <div class="card error-page">
     <div class="card-body">
         <i class="bi bi-exclamation-octagon error-icon" aria-hidden="true"></i>
-        <h1 class="h3 mt-2">Đã xảy ra lỗi</h1>
-        <p class="text-muted">Hệ thống gặp sự cố khi xử lý yêu cầu của bạn. Vui lòng thử lại sau hoặc liên hệ quản trị viên nếu lỗi tiếp diễn.</p>
+        <h1 class="h3 mt-2">An error occurred</h1>
+        <p class="text-muted">Something went wrong while processing your request. Please try again later, or contact an administrator if the problem continues.</p>
 
         @if (Model?.ShowRequestId == true)
         {
             <p class="small">
-                <strong>Mã yêu cầu (Request ID):</strong> <code>@Model.RequestId</code>
+                <strong>Request ID:</strong> <code>@Model.RequestId</code>
             </p>
         }
 
         <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
-            <a href="javascript:history.back()" class="btn btn-outline-secondary"><i class="bi bi-arrow-left" aria-hidden="true"></i> Quay lại</a>
-            <a asp-controller="Home" asp-action="Index" class="btn btn-primary"><i class="bi bi-house" aria-hidden="true"></i> Về trang Tổng quan</a>
+            <a href="javascript:history.back()" class="btn btn-outline-secondary"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back</a>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary"><i class="bi bi-house" aria-hidden="true"></i> Go to Dashboard</a>
         </div>
     </div>
 </div>
 
 <details class="text-muted small mx-auto mt-3" style="max-width: 36rem;">
-    <summary>Thông tin dành cho nhà phát triển</summary>
+    <summary>Information for developers</summary>
     <p class="mt-2">
-        Chuyển sang môi trường <strong>Development</strong> sẽ hiển thị chi tiết lỗi. Không bật môi trường Development cho ứng dụng
-        đã triển khai vì có thể làm lộ thông tin nhạy cảm. Để gỡ lỗi cục bộ, đặt biến môi trường
-        <strong>ASPNETCORE_ENVIRONMENT</strong> thành <strong>Development</strong> rồi khởi động lại ứng dụng.
+        Switching to the <strong>Development</strong> environment shows detailed error information. Do not enable the Development environment for a
+        deployed application, as it can expose sensitive information. For local debugging, set the environment variable
+        <strong>ASPNETCORE_ENVIRONMENT</strong> to <strong>Development</strong> and restart the application.
     </p>
 </details>

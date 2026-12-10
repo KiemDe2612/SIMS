@@ -1,19 +1,19 @@
 @model SIMS.Application.DTOs.UpdateCourseDto
 
 @{
-    ViewData["Title"] = "Chỉnh sửa Môn học";
+    ViewData["Title"] = "Edit Course";
 }
 
 <div class="page-header">
     <div>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a asp-action="Index">Quản lý Khóa học</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Chỉnh sửa</li>
+                <li class="breadcrumb-item"><a asp-action="Index">Course Management</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Edit</li>
             </ol>
         </nav>
         <h1 class="page-title"><i class="bi bi-pencil-square" aria-hidden="true"></i> @ViewData["Title"]</h1>
-        <p class="page-subtitle">Các trường có dấu <span class="text-danger fw-bold">*</span> là bắt buộc.</p>
+        <p class="page-subtitle">Fields marked <span class="text-danger fw-bold">*</span> are required.</p>
     </div>
 </div>
 
@@ -24,21 +24,21 @@
             <input type="hidden" asp-for="Id" />
 
             <fieldset class="form-section">
-                <legend><i class="bi bi-journal-text" aria-hidden="true"></i> Thông tin môn học</legend>
+                <legend><i class="bi bi-journal-text" aria-hidden="true"></i> Course information</legend>
                 <div class="row g-3">
                     <div class="col-lg-9">
-                        <label asp-for="Title" class="form-label">Tên môn học<span class="required" aria-hidden="true">*</span></label>
+                        <label asp-for="Title" class="form-label">Course title<span class="required" aria-hidden="true">*</span></label>
                         <input asp-for="Title" class="form-control" />
                         <span asp-validation-for="Title" class="text-danger"></span>
                     </div>
                     <div class="col-sm-6 col-lg-3">
-                        <label asp-for="Credits" class="form-label">Số tín chỉ<span class="required" aria-hidden="true">*</span></label>
+                        <label asp-for="Credits" class="form-label">Credits<span class="required" aria-hidden="true">*</span></label>
                         <input asp-for="Credits" type="number" class="form-control" aria-describedby="CreditsHelp" />
-                        <div id="CreditsHelp" class="form-text">Từ 1 đến 10.</div>
+                        <div id="CreditsHelp" class="form-text">From 1 to 10.</div>
                         <span asp-validation-for="Credits" class="text-danger"></span>
                     </div>
                     <div class="col-12">
-                        <label asp-for="Description" class="form-label">Mô tả môn học<span class="required" aria-hidden="true">*</span></label>
+                        <label asp-for="Description" class="form-label">Course description<span class="required" aria-hidden="true">*</span></label>
                         <textarea asp-for="Description" class="form-control" rows="3"></textarea>
                         <span asp-validation-for="Description" class="text-danger"></span>
                     </div>
@@ -46,24 +46,24 @@
             </fieldset>
 
             <fieldset class="form-section">
-                <legend><i class="bi bi-diagram-3" aria-hidden="true"></i> Khoa &amp; Phân công</legend>
+                <legend><i class="bi bi-diagram-3" aria-hidden="true"></i> Department &amp; Assignment</legend>
                 <div class="row g-3">
                     <div class="col-md-4">
-                        <label asp-for="DepartmentId" class="form-label">Khoa<span class="required" aria-hidden="true">*</span></label>
+                        <label asp-for="DepartmentId" class="form-label">Department<span class="required" aria-hidden="true">*</span></label>
                         <select asp-for="DepartmentId" class="form-select" asp-items="ViewBag.Departments"></select>
                         <span asp-validation-for="DepartmentId" class="text-danger"></span>
                     </div>
                     <div class="col-md-4">
-                        <label asp-for="AssignedFacultyId" class="form-label">Phân công Giảng viên <span class="fw-normal text-muted">(tùy chọn)</span></label>
+                        <label asp-for="AssignedFacultyId" class="form-label">Assigned faculty <span class="fw-normal text-muted">(optional)</span></label>
                         <select asp-for="AssignedFacultyId" class="form-select" asp-items="ViewBag.Faculties">
-                            <option value="">-- Chưa phân công --</option>
+                            <option value="">-- Unassigned --</option>
                         </select>
                         <span asp-validation-for="AssignedFacultyId" class="text-danger"></span>
                     </div>
                     <div class="col-md-4">
-                        <label asp-for="PrerequisiteCourseId" class="form-label">Môn học tiên quyết <span class="fw-normal text-muted">(tùy chọn)</span></label>
+                        <label asp-for="PrerequisiteCourseId" class="form-label">Prerequisite course <span class="fw-normal text-muted">(optional)</span></label>
                         <select asp-for="PrerequisiteCourseId" class="form-select" asp-items="ViewBag.Prerequisites">
-                            <option value="">-- Không có --</option>
+                            <option value="">-- None --</option>
                         </select>
                         <span asp-validation-for="PrerequisiteCourseId" class="text-danger"></span>
                     </div>
@@ -71,8 +71,8 @@
             </fieldset>
 
             <div class="form-actions">
-                <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-x-lg" aria-hidden="true"></i> Hủy bỏ</a>
-                <button type="submit" class="btn btn-primary"><i class="bi bi-save" aria-hidden="true"></i> Cập nhật</button>
+                <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-x-lg" aria-hidden="true"></i> Cancel</a>
+                <button type="submit" class="btn btn-primary"><i class="bi bi-save" aria-hidden="true"></i> Update</button>
             </div>
         </form>
     </div>

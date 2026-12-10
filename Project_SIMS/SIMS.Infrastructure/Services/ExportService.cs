@@ -56,7 +56,7 @@ public class ExportService : IExportService
     {
         await LogAuditAsync(userId, "Student", new { action = "ExportStudents", format = format.ToString() });
 
-        var headers = new[] { "Mã sinh viên", "Họ tên", "Email", "Ngày sinh", "Địa chỉ", "Khoa / Ngành", "Ngày nhập học" };
+        var headers = new[] { "Student ID", "Full Name", "Email", "Date of Birth", "Address", "Department", "Enrollment Date" };
         var meta = GetMeta(format);
 
         // Pre-cache lookups for performance
@@ -96,14 +96,14 @@ public class ExportService : IExportService
         }
 
         byte[] bytes = format == ExportFormat.Excel
-            ? await ExcelExporter.ExportAsync("SinhVien", headers, GetRowsAsync())
+            ? await ExcelExporter.ExportAsync("Students", headers, GetRowsAsync())
             : await CsvExporter.ExportAsync(headers, GetRowsAsync());
 
         return new ExportResult
         {
             FileContents = bytes,
             ContentType = meta.ContentType,
-            FileName = $"DanhSach_SinhVien_{DateTime.Now:yyyyMMdd_HHmmss}{meta.Extension}"
+            FileName = $"Students_{DateTime.Now:yyyyMMdd_HHmmss}{meta.Extension}"
         };
     }
 
@@ -111,7 +111,7 @@ public class ExportService : IExportService
     {
         await LogAuditAsync(userId, "Course", new { action = "ExportCourses", format = format.ToString() });
 
-        var headers = new[] { "Mã môn học", "Tên môn học", "Mô tả", "Số tín chỉ", "Khoa phụ trách", "Giảng viên phụ trách", "Môn tiên quyết" };
+        var headers = new[] { "Course Code", "Course Title", "Description", "Credits", "Department", "Assigned Faculty", "Prerequisite" };
         var meta = GetMeta(format);
 
         var departments = (await _unitOfWork.Repository<Department>().GetAllAsync()).ToDictionary(d => d.Id, d => d.Name);
@@ -133,11 +133,11 @@ public class ExportService : IExportService
                     departments.TryGetValue(c.DepartmentId, out var deptName);
                     string facultyName = c.AssignedFacultyId.HasValue && faculties.TryGetValue(c.AssignedFacultyId.Value, out var facCode)
                         ? facCode
-                        : "Chưa phân công";
+                        : "Unassigned";
 
                     string prereq = c.PrerequisiteCourseId.HasValue && allCourses.TryGetValue(c.PrerequisiteCourseId.Value, out var pCode)
                         ? pCode
-                        : "Không có";
+                        : "None";
 
                     yield return new object?[]
                     {
@@ -157,14 +157,14 @@ public class ExportService : IExportService
         }
 
         byte[] bytes = format == ExportFormat.Excel
-            ? await ExcelExporter.ExportAsync("MonHoc", headers, GetRowsAsync())
+            ? await ExcelExporter.ExportAsync("Courses", headers, GetRowsAsync())
             : await CsvExporter.ExportAsync(headers, GetRowsAsync());
 
         return new ExportResult
         {
             FileContents = bytes,
             ContentType = meta.ContentType,
-            FileName = $"DanhSach_MonHoc_{DateTime.Now:yyyyMMdd_HHmmss}{meta.Extension}"
+            FileName = $"Courses_{DateTime.Now:yyyyMMdd_HHmmss}{meta.Extension}"
         };
     }
 
@@ -172,14 +172,14 @@ public class ExportService : IExportService
     {
         await LogAuditAsync(userId, "Enrollment", new { action = "ExportEnrollmentsBySemester", semesterId, format = format.ToString() });
 
-        var headers = new[] { "Mã SV", "Mã môn học", "Tên môn học", "Số tín chỉ", "Học kỳ", "Ngày đăng ký", "Điểm số" };
+        var headers = new[] { "Student ID", "Course Code", "Course Title", "Credits", "Semester", "Enrollment Date", "Grade" };
         var meta = GetMeta(format);
 
         var students = (await _unitOfWork.Repository<Student>().GetAllAsync()).ToDictionary(s => s.Id, s => s.StudentId);
         var courses = (await _unitOfWork.Repository<Course>().GetAllAsync()).ToDictionary(c => c.Id, c => c);
         var semesters = (await _unitOfWork.Repository<Semester>().GetAllAsync()).ToDictionary(s => s.Id, s => s.Name);
 
-        string semesterName = "TatCa";
+        string semesterName = "All";
         if (semesterId.HasValue && semesters.TryGetValue(semesterId.Value, out var semName))
         {
             semesterName = semName.Replace(" ", "_");
@@ -212,7 +212,7 @@ public class ExportService : IExportService
                         course?.Credits ?? 0,
                         sName ?? "N/A",
                         e.EnrollmentDate.ToString("dd/MM/yyyy"),
-                        e.Grade.HasValue ? e.Grade.Value.ToString("0.0") : "Chưa có điểm"
+                        e.Grade.HasValue ? e.Grade.Value.ToString("0.0") : "Not graded"
                     };
                 }
 
@@ -222,14 +222,14 @@ public class ExportService : IExportService
         }
 
         byte[] bytes = format == ExportFormat.Excel
-            ? await ExcelExporter.ExportAsync("DangKyHocPhan", headers, GetRowsAsync())
+            ? await ExcelExporter.ExportAsync("Enrollments", headers, GetRowsAsync())
             : await CsvExporter.ExportAsync(headers, GetRowsAsync());
 
         return new ExportResult
         {
             FileContents = bytes,
             ContentType = meta.ContentType,
-            FileName = $"DanhSach_DangKy_{semesterName}_{DateTime.Now:yyyyMMdd_HHmmss}{meta.Extension}"
+            FileName = $"Enrollments_{semesterName}_{DateTime.Now:yyyyMMdd_HHmmss}{meta.Extension}"
         };
     }
 
@@ -240,10 +240,10 @@ public class ExportService : IExportService
         var course = await _unitOfWork.Repository<Course>().GetByIdAsync(courseId);
         if (course == null)
         {
-            throw new KeyNotFoundException($"Không tìm thấy môn học với ID {courseId}");
+            throw new KeyNotFoundException($"No course was found with ID {courseId}");
         }
 
-        var headers = new[] { "Mã môn", "Tên môn học", "Học kỳ", "Mã SV", "Họ tên sinh viên", "Điểm số", "Đánh giá" };
+        var headers = new[] { "Course Code", "Course Title", "Semester", "Student ID", "Student Name", "Grade", "Evaluation" };
         var meta = GetMeta(format);
 
         var students = (await _unitOfWork.Repository<Student>().GetAllAsync()).ToDictionary(s => s.Id, s => s);
@@ -271,7 +271,7 @@ public class ExportService : IExportService
 
                     semesters.TryGetValue(e.SemesterId, out var sName);
 
-                    string eval = !e.Grade.HasValue ? "Chưa có điểm" : (e.Grade.Value >= 5.0 ? "Đạt (Pass)" : "Không đạt");
+                    string eval = !e.Grade.HasValue ? "Not graded" : (e.Grade.Value >= 5.0 ? "Pass" : "Fail");
 
                     yield return new object?[]
                     {
@@ -279,8 +279,8 @@ public class ExportService : IExportService
                         course.Title,
                         sName ?? "N/A",
                         student?.StudentId ?? "N/A",
-                        user != null ? $"{user.FirstName} {user.LastName}".Trim() : (student != null ? $"SV {student.StudentId}" : "N/A"),
-                        e.Grade.HasValue ? e.Grade.Value.ToString("0.0") : "Chưa có",
+                        user != null ? $"{user.FirstName} {user.LastName}".Trim() : (student != null ? $"Student {student.StudentId}" : "N/A"),
+                        e.Grade.HasValue ? e.Grade.Value.ToString("0.0") : "N/A",
                         eval
                     };
                 }
@@ -291,14 +291,14 @@ public class ExportService : IExportService
         }
 
         byte[] bytes = format == ExportFormat.Excel
-            ? await ExcelExporter.ExportAsync("BangDiem", headers, GetRowsAsync())
+            ? await ExcelExporter.ExportAsync("CourseGrades", headers, GetRowsAsync())
             : await CsvExporter.ExportAsync(headers, GetRowsAsync());
 
         return new ExportResult
         {
             FileContents = bytes,
             ContentType = meta.ContentType,
-            FileName = $"BangDiem_{course.Code}_{DateTime.Now:yyyyMMdd_HHmmss}{meta.Extension}"
+            FileName = $"CourseGrades_{course.Code}_{DateTime.Now:yyyyMMdd_HHmmss}{meta.Extension}"
         };
     }
 
@@ -313,24 +313,24 @@ public class ExportService : IExportService
         var faculty = faculties.FirstOrDefault();
         if (faculty == null)
         {
-            throw new UnauthorizedAccessException("Tài khoản không phải là Giảng viên hoặc không có quyền truy cập.");
+            throw new UnauthorizedAccessException("This account is not a faculty member or does not have access.");
         }
 
         var course = await _unitOfWork.Repository<Course>().GetByIdAsync(courseId);
         if (course == null)
         {
-            throw new KeyNotFoundException($"Không tìm thấy môn học với ID {courseId}");
+            throw new KeyNotFoundException($"No course was found with ID {courseId}");
         }
 
         // Strict Check: Course AssignedFacultyId must match current faculty.Id
         if (course.AssignedFacultyId != faculty.Id)
         {
-            throw new UnauthorizedAccessException($"Bạn không có quyền xuất điểm cho môn {course.Code} vì không được phân công giảng dạy môn này.");
+            throw new UnauthorizedAccessException($"You are not allowed to export grades for {course.Code} because you are not assigned to teach this course.");
         }
 
         await LogAuditAsync(facultyUserId, "FacultyCourseGrade", new { facultyUserId, courseId, courseCode = course.Code, format = format.ToString() });
 
-        var headers = new[] { "Mã môn", "Tên môn học", "Học kỳ", "Mã SV", "Họ tên sinh viên", "Điểm số", "Đánh giá" };
+        var headers = new[] { "Course Code", "Course Title", "Semester", "Student ID", "Student Name", "Grade", "Evaluation" };
         var meta = GetMeta(format);
 
         var students = (await _unitOfWork.Repository<Student>().GetAllAsync()).ToDictionary(s => s.Id, s => s);
@@ -357,7 +357,7 @@ public class ExportService : IExportService
                     }
                     semesters.TryGetValue(e.SemesterId, out var sName);
 
-                    string eval = !e.Grade.HasValue ? "Chưa có điểm" : (e.Grade.Value >= 5.0 ? "Đạt (Pass)" : "Không đạt");
+                    string eval = !e.Grade.HasValue ? "Not graded" : (e.Grade.Value >= 5.0 ? "Pass" : "Fail");
 
                     yield return new object?[]
                     {
@@ -365,8 +365,8 @@ public class ExportService : IExportService
                         course.Title,
                         sName ?? "N/A",
                         student?.StudentId ?? "N/A",
-                        user != null ? $"{user.FirstName} {user.LastName}".Trim() : (student != null ? $"SV {student.StudentId}" : "N/A"),
-                        e.Grade.HasValue ? e.Grade.Value.ToString("0.0") : "Chưa có",
+                        user != null ? $"{user.FirstName} {user.LastName}".Trim() : (student != null ? $"Student {student.StudentId}" : "N/A"),
+                        e.Grade.HasValue ? e.Grade.Value.ToString("0.0") : "N/A",
                         eval
                     };
                 }
@@ -377,14 +377,14 @@ public class ExportService : IExportService
         }
 
         byte[] bytes = format == ExportFormat.Excel
-            ? await ExcelExporter.ExportAsync("BangDiemLopHoc", headers, GetRowsAsync())
+            ? await ExcelExporter.ExportAsync("ClassGrades", headers, GetRowsAsync())
             : await CsvExporter.ExportAsync(headers, GetRowsAsync());
 
         return new ExportResult
         {
             FileContents = bytes,
             ContentType = meta.ContentType,
-            FileName = $"BangDiem_GiangVien_{course.Code}_{DateTime.Now:yyyyMMdd_HHmmss}{meta.Extension}"
+            FileName = $"FacultyGrades_{course.Code}_{DateTime.Now:yyyyMMdd_HHmmss}{meta.Extension}"
         };
     }
 
@@ -399,7 +399,7 @@ public class ExportService : IExportService
         var student = students.FirstOrDefault();
         if (student == null)
         {
-            throw new UnauthorizedAccessException("Tài khoản không phải là Sinh viên hoặc không tìm thấy hồ sơ sinh viên tương ứng.");
+            throw new UnauthorizedAccessException("This account is not a student, or no matching student profile was found.");
         }
 
         await LogAuditAsync(studentUserId, "StudentGrade", new { studentUserId, studentId = student.StudentId, format = format.ToString() });
@@ -410,8 +410,8 @@ public class ExportService : IExportService
         var dept = await _unitOfWork.Repository<Department>().GetByIdAsync(student.DepartmentId);
         var user = (await _unitOfWork.Repository<AppUser>().FindAsync(u => u.Id == studentUserId)).FirstOrDefault();
 
-        string studentName = user != null ? $"{user.FirstName} {user.LastName}".Trim() : $"Sinh viên {student.StudentId}";
-        string deptName = dept?.Name ?? "Chung";
+        string studentName = user != null ? $"{user.FirstName} {user.LastName}".Trim() : $"Student {student.StudentId}";
+        string deptName = dept?.Name ?? "General";
 
         // If PDF requested
         if (format == ExportFormat.Pdf)
@@ -435,12 +435,12 @@ public class ExportService : IExportService
             {
                 FileContents = pdfBytes,
                 ContentType = "application/pdf",
-                FileName = $"BangDiem_{student.StudentId}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf"
+                FileName = $"Transcript_{student.StudentId}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf"
             };
         }
 
         // CSV or Excel
-        var headers = new[] { "Mã môn", "Tên môn học", "Số tín chỉ", "Học kỳ", "Điểm số", "Kết quả" };
+        var headers = new[] { "Course Code", "Course Title", "Credits", "Semester", "Grade", "Result" };
         var meta = GetMeta(format);
 
         async IAsyncEnumerable<IEnumerable<object?>> GetRowsAsync()
@@ -450,7 +450,7 @@ public class ExportService : IExportService
                 courses.TryGetValue(e.CourseId, out var c);
                 semesters.TryGetValue(e.SemesterId, out var sName);
 
-                string eval = !e.Grade.HasValue ? "Đang học" : (e.Grade.Value >= 5.0 ? "Đạt (Pass)" : "Không đạt");
+                string eval = !e.Grade.HasValue ? "In Progress" : (e.Grade.Value >= 5.0 ? "Pass" : "Fail");
 
                 yield return new object?[]
                 {
@@ -458,7 +458,7 @@ public class ExportService : IExportService
                     c?.Title ?? "N/A",
                     c?.Credits ?? 0,
                     sName ?? "N/A",
-                    e.Grade.HasValue ? e.Grade.Value.ToString("0.0") : "Chưa có",
+                    e.Grade.HasValue ? e.Grade.Value.ToString("0.0") : "N/A",
                     eval
                 };
             }
@@ -466,14 +466,14 @@ public class ExportService : IExportService
         }
 
         byte[] bytes = format == ExportFormat.Excel
-            ? await ExcelExporter.ExportAsync("BangDiemCaNhan", headers, GetRowsAsync())
+            ? await ExcelExporter.ExportAsync("MyGrades", headers, GetRowsAsync())
             : await CsvExporter.ExportAsync(headers, GetRowsAsync());
 
         return new ExportResult
         {
             FileContents = bytes,
             ContentType = meta.ContentType,
-            FileName = $"BangDiem_{student.StudentId}_{DateTime.Now:yyyyMMdd_HHmmss}{meta.Extension}"
+            FileName = $"Transcript_{student.StudentId}_{DateTime.Now:yyyyMMdd_HHmmss}{meta.Extension}"
         };
     }
 
@@ -483,7 +483,7 @@ public class ExportService : IExportService
         var student = students.FirstOrDefault();
         if (student == null)
         {
-            throw new UnauthorizedAccessException("Tài khoản không phải là Sinh viên hoặc không tìm thấy hồ sơ sinh viên tương ứng.");
+            throw new UnauthorizedAccessException("This account is not a student, or no matching student profile was found.");
         }
 
         await LogAuditAsync(studentUserId, "StudentEnrollment", new { studentUserId, studentId = student.StudentId, format = format.ToString() });
@@ -492,7 +492,7 @@ public class ExportService : IExportService
         var courses = (await _unitOfWork.Repository<Course>().GetAllAsync()).ToDictionary(c => c.Id, c => c);
         var semesters = (await _unitOfWork.Repository<Semester>().GetAllAsync()).ToDictionary(s => s.Id, s => s.Name);
 
-        var headers = new[] { "Mã môn học", "Tên môn học", "Số tín chỉ", "Học kỳ", "Ngày đăng ký" };
+        var headers = new[] { "Course Code", "Course Title", "Credits", "Semester", "Enrollment Date" };
         var meta = GetMeta(format);
 
         async IAsyncEnumerable<IEnumerable<object?>> GetRowsAsync()
@@ -515,14 +515,14 @@ public class ExportService : IExportService
         }
 
         byte[] bytes = format == ExportFormat.Excel
-            ? await ExcelExporter.ExportAsync("MonHocDaDangKy", headers, GetRowsAsync())
+            ? await ExcelExporter.ExportAsync("MyEnrollments", headers, GetRowsAsync())
             : await CsvExporter.ExportAsync(headers, GetRowsAsync());
 
         return new ExportResult
         {
             FileContents = bytes,
             ContentType = meta.ContentType,
-            FileName = $"MonDaDangKy_{student.StudentId}_{DateTime.Now:yyyyMMdd_HHmmss}{meta.Extension}"
+            FileName = $"MyEnrollments_{student.StudentId}_{DateTime.Now:yyyyMMdd_HHmmss}{meta.Extension}"
         };
     }
 }

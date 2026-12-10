@@ -36,7 +36,7 @@ public static class PdfExporter
                         {
                             titleCol.Item().Text("SIMS - STUDENT INFORMATION MANAGEMENT SYSTEM")
                                 .Bold().FontSize(14).FontColor(Colors.Blue.Darken2);
-                            titleCol.Item().Text("BẢNG ĐIỂM HỌC TẬP SINH VIÊN (OFFICIAL TRANSCRIPT)")
+                            titleCol.Item().Text("OFFICIAL ACADEMIC TRANSCRIPT")
                                 .Bold().FontSize(12).FontColor(Colors.Grey.Darken3);
                         });
                         row.ConstantItem(100).AlignRight().Text(DateTime.Now.ToString("dd/MM/yyyy"))
@@ -49,13 +49,13 @@ public static class PdfExporter
                     {
                         row.RelativeItem().Column(c =>
                         {
-                            c.Item().Text($"Mã sinh viên: {studentId}").Bold();
-                            c.Item().Text($"Họ và tên: {fullName}");
+                            c.Item().Text($"Student ID: {studentId}").Bold();
+                            c.Item().Text($"Full name: {fullName}");
                         });
                         row.RelativeItem().Column(c =>
                         {
-                            c.Item().Text($"Chuyên ngành: {department}").Bold();
-                            c.Item().Text($"Ngày xuất: {DateTime.Now:dd/MM/yyyy HH:mm}");
+                            c.Item().Text($"Department: {department}").Bold();
+                            c.Item().Text($"Export date: {DateTime.Now:dd/MM/yyyy HH:mm}");
                         });
                     });
 
@@ -77,20 +77,20 @@ public static class PdfExporter
 
                     table.Header(header =>
                     {
-                        header.Cell().Background(Colors.Blue.Darken2).Padding(5).Text("STT").Bold().FontColor(Colors.White);
-                        header.Cell().Background(Colors.Blue.Darken2).Padding(5).Text("Mã môn").Bold().FontColor(Colors.White);
-                        header.Cell().Background(Colors.Blue.Darken2).Padding(5).Text("Tên môn học").Bold().FontColor(Colors.White);
-                        header.Cell().Background(Colors.Blue.Darken2).Padding(5).Text("Tín chỉ").Bold().FontColor(Colors.White);
-                        header.Cell().Background(Colors.Blue.Darken2).Padding(5).Text("Học kỳ").Bold().FontColor(Colors.White);
-                        header.Cell().Background(Colors.Blue.Darken2).Padding(5).Text("Điểm").Bold().FontColor(Colors.White);
-                        header.Cell().Background(Colors.Blue.Darken2).Padding(5).Text("Kết quả").Bold().FontColor(Colors.White);
+                        header.Cell().Background(Colors.Blue.Darken2).Padding(5).Text("No.").Bold().FontColor(Colors.White);
+                        header.Cell().Background(Colors.Blue.Darken2).Padding(5).Text("Code").Bold().FontColor(Colors.White);
+                        header.Cell().Background(Colors.Blue.Darken2).Padding(5).Text("Course Title").Bold().FontColor(Colors.White);
+                        header.Cell().Background(Colors.Blue.Darken2).Padding(5).Text("Credits").Bold().FontColor(Colors.White);
+                        header.Cell().Background(Colors.Blue.Darken2).Padding(5).Text("Semester").Bold().FontColor(Colors.White);
+                        header.Cell().Background(Colors.Blue.Darken2).Padding(5).Text("Grade").Bold().FontColor(Colors.White);
+                        header.Cell().Background(Colors.Blue.Darken2).Padding(5).Text("Result").Bold().FontColor(Colors.White);
                     });
 
                     int stt = 1;
                     foreach (var item in items)
                     {
                         var bgColor = stt % 2 == 0 ? Colors.Grey.Lighten4 : Colors.White;
-                        var resultText = !item.Grade.HasValue ? "Đang học" : (item.Grade.Value >= 5.0 ? "Đạt (Pass)" : "Không đạt");
+                        var resultText = !item.Grade.HasValue ? "In Progress" : (item.Grade.Value >= 5.0 ? "Pass" : "Fail");
                         var resultColor = !item.Grade.HasValue ? Colors.Grey.Darken2 : (item.Grade.Value >= 5.0 ? Colors.Green.Darken2 : Colors.Red.Darken2);
 
                         table.Cell().Background(bgColor).Padding(5).Text(stt.ToString());
@@ -109,10 +109,10 @@ public static class PdfExporter
                     col.Item().PaddingTop(10).LineHorizontal(0.5f).LineColor(Colors.Grey.Lighten2);
                     col.Item().PaddingTop(5).Row(row =>
                     {
-                        row.RelativeItem().Text("Hệ thống Quản lý Sinh viên SIMS").FontSize(9).FontColor(Colors.Grey.Medium);
+                        row.RelativeItem().Text("SIMS Student Information Management System").FontSize(9).FontColor(Colors.Grey.Medium);
                         row.RelativeItem().AlignRight().Text(x =>
                         {
-                            x.Span("Trang ");
+                            x.Span("Page ");
                             x.CurrentPageNumber();
                             x.Span(" / ");
                             x.TotalPages();

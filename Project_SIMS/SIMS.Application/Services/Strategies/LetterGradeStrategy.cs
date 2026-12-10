@@ -19,7 +19,7 @@ public class LetterGradeStrategy : IGpaCalculationStrategy
         (4.0, "D", 1.0)
     };
 
-    public string ScaleName => "Thang điểm chữ (A–F, quy đổi thang 4)";
+    public string ScaleName => "Letter Grade Scale (A–F, 4.0 equivalent)";
 
     /// <summary>Returns the letter for a grade on the 10-point scale; grades below 4.0 are "F".</summary>
     public string ToLetter(double gradeOn10Scale)
@@ -54,10 +54,10 @@ public class LetterGradeStrategy : IGpaCalculationStrategy
 
     public string DetermineAcademicStatus(double cpa) => cpa switch
     {
-        >= 3.6 => "Xuất sắc (Excellent)",
-        >= 3.2 => "Giỏi (Good)",
-        >= 2.5 => "Khá (Fairly Good)",
-        >= 2.0 => "Trung bình (Average)",
-        _ => "Yếu (Poor/Probation)"
+        >= 3.6 => "Excellent",
+        >= 3.2 => "Good",
+        >= 2.5 => "Fairly Good",
+        >= 2.0 => "Average",
+        _ => "Poor/Probation"
     };
 }

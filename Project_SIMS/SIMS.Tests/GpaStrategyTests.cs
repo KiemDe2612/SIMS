@@ -32,7 +32,7 @@ public class GpaStrategyTests
 
         // Assert
         gpa.Should().Be(7.2);
-        status.Should().Contain("Khá");
+        status.Should().Contain("Fairly Good");
     }
 
     [Fact]
@@ -58,7 +58,7 @@ public class GpaStrategyTests
 
         // Assert
         gpa.Should().Be(2.9);
-        status.Should().Contain("Khá");
+        status.Should().Contain("Fairly Good");
     }
 
     [Fact]

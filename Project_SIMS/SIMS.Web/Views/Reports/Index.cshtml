@@ -1,24 +1,24 @@
 @model IReadOnlyList<SIMS.Web.Models.ReportCourseItem>
 
 @{
-    ViewData["Title"] = "Báo cáo điểm";
+    ViewData["Title"] = "Grade Reports";
 }
 
 <div class="page-header">
     <div>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Tổng quan</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Báo cáo điểm</li>
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Grade Reports</li>
             </ol>
         </nav>
         <h1 class="page-title"><i class="bi bi-bar-chart-line" aria-hidden="true"></i> @ViewData["Title"]</h1>
-        <p class="page-subtitle">Thống kê điểm theo môn học@(User.IsInRole("Administrator") ? " và xếp hạng theo học kỳ" : "").</p>
+        <p class="page-subtitle">Grade statistics by course@(User.IsInRole("Administrator") ? " and semester rankings" : "").</p>
     </div>
     @if (User.IsInRole("Administrator"))
     {
         <div class="page-actions">
-            <a asp-action="Semester" class="btn btn-primary"><i class="bi bi-trophy" aria-hidden="true"></i> Xếp hạng theo học kỳ</a>
+            <a asp-action="Semester" class="btn btn-primary"><i class="bi bi-trophy" aria-hidden="true"></i> Semester rankings</a>
         </div>
     }
 </div>
@@ -28,27 +28,27 @@
     {
         <div class="empty-state">
             <i class="bi bi-inbox" aria-hidden="true"></i>
-            <h3>Chưa có môn học để báo cáo</h3>
-            <p>Bạn chưa được phân công môn học nào.</p>
+            <h3>No courses to report on yet</h3>
+            <p>You have not been assigned any courses yet.</p>
         </div>
     }
     else
     {
         <div class="table-responsive">
             <table class="table table-striped table-hover table-stack">
-                <caption class="visually-hidden">Danh sách môn học có thể xem báo cáo</caption>
+                <caption class="visually-hidden">Courses with available reports</caption>
                 <thead>
-                    <tr><th scope="col">Mã môn</th><th scope="col">Tên môn</th><th scope="col" class="text-end">Hành động</th></tr>
+                    <tr><th scope="col">Course Code</th><th scope="col">Course Title</th><th scope="col" class="text-end">Actions</th></tr>
                 </thead>
                 <tbody>
                     @foreach (var course in Model)
                     {
                         <tr>
-                            <td data-label="Mã môn"><span class="code-badge">@course.Code</span></td>
-                            <td data-label="Tên môn" class="fw-semibold">@course.Title</td>
+                            <td data-label="Course Code"><span class="code-badge">@course.Code</span></td>
+                            <td data-label="Course Title" class="fw-semibold">@course.Title</td>
                             <td class="text-end cell-actions">
                                 <div class="row-actions">
-                                    <a asp-action="Course" asp-route-id="@course.Id" class="btn btn-sm btn-primary"><i class="bi bi-graph-up" aria-hidden="true"></i> Xem thống kê</a>
+                                    <a asp-action="Course" asp-route-id="@course.Id" class="btn btn-sm btn-primary"><i class="bi bi-graph-up" aria-hidden="true"></i> View statistics</a>
                                 </div>
                             </td>
                         </tr>

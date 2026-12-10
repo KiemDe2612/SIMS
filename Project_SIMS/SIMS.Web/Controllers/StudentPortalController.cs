@@ -94,8 +94,8 @@ public class StudentPortalController : Controller
     public async Task<IActionResult> Enroll(Guid courseId)
     {
         var success = await _studentPortalService.EnrollInCourseAsync(GetUserId(), courseId);
-        if (success) TempData["SuccessMessage"] = "Đăng ký học phần thành công!";
-        else TempData["ErrorMessage"] = "Đăng ký thất bại. Bạn có thể đã đăng ký môn này rồi.";
+        if (success) TempData["SuccessMessage"] = "Course registration successful!";
+        else TempData["ErrorMessage"] = "Registration failed. You may already be registered for this course.";
         
         return RedirectToAction(nameof(Registration));
     }
@@ -105,8 +105,8 @@ public class StudentPortalController : Controller
     public async Task<IActionResult> Drop(Guid courseId)
     {
         var success = await _studentPortalService.DropCourseAsync(GetUserId(), courseId);
-        if (success) TempData["SuccessMessage"] = "Hủy đăng ký học phần thành công!";
-        else TempData["ErrorMessage"] = "Hủy thất bại. Không tìm thấy thông tin đăng ký.";
+        if (success) TempData["SuccessMessage"] = "Course dropped successfully!";
+        else TempData["ErrorMessage"] = "Could not drop the course. No registration record was found.";
         
         return RedirectToAction(nameof(Registration));
     }

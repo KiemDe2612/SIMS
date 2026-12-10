@@ -1,19 +1,19 @@
 @model SIMS.Application.DTOs.UpdateStudentDto
 
 @{
-    ViewData["Title"] = "Chỉnh sửa thông tin Sinh viên";
+    ViewData["Title"] = "Edit Student";
 }
 
 <div class="page-header">
     <div>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a asp-action="Index">Quản lý Sinh viên</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Chỉnh sửa</li>
+                <li class="breadcrumb-item"><a asp-action="Index">Student Management</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Edit</li>
             </ol>
         </nav>
         <h1 class="page-title"><i class="bi bi-person-lines-fill" aria-hidden="true"></i> @ViewData["Title"]</h1>
-        <p class="page-subtitle">Các trường có dấu <span class="text-danger fw-bold">*</span> là bắt buộc.</p>
+        <p class="page-subtitle">Fields marked <span class="text-danger fw-bold">*</span> are required.</p>
     </div>
 </div>
 
@@ -24,10 +24,10 @@
             <input type="hidden" asp-for="Id" />
 
             <fieldset class="form-section">
-                <legend><i class="bi bi-building" aria-hidden="true"></i> Khoa</legend>
+                <legend><i class="bi bi-building" aria-hidden="true"></i> Department</legend>
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label asp-for="DepartmentId" class="form-label">Khoa</label>
+                        <label asp-for="DepartmentId" class="form-label">Department</label>
                         <select asp-for="DepartmentId" class="form-select" asp-items="ViewBag.Departments"></select>
                         <span asp-validation-for="DepartmentId" class="text-danger"></span>
                     </div>
@@ -35,25 +35,25 @@
             </fieldset>
 
             <fieldset class="form-section">
-                <legend><i class="bi bi-person" aria-hidden="true"></i> Thông tin cá nhân</legend>
+                <legend><i class="bi bi-person" aria-hidden="true"></i> Personal information</legend>
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label asp-for="LastName" class="form-label">Họ &amp; Tên đệm<span class="required" aria-hidden="true">*</span></label>
+                        <label asp-for="LastName" class="form-label">Last &amp; middle name<span class="required" aria-hidden="true">*</span></label>
                         <input asp-for="LastName" class="form-control" autocomplete="family-name" />
                         <span asp-validation-for="LastName" class="text-danger"></span>
                     </div>
                     <div class="col-md-6">
-                        <label asp-for="FirstName" class="form-label">Tên<span class="required" aria-hidden="true">*</span></label>
+                        <label asp-for="FirstName" class="form-label">First name<span class="required" aria-hidden="true">*</span></label>
                         <input asp-for="FirstName" class="form-control" autocomplete="given-name" />
                         <span asp-validation-for="FirstName" class="text-danger"></span>
                     </div>
                     <div class="col-md-6">
-                        <label asp-for="DateOfBirth" class="form-label">Ngày sinh<span class="required" aria-hidden="true">*</span></label>
+                        <label asp-for="DateOfBirth" class="form-label">Date of birth<span class="required" aria-hidden="true">*</span></label>
                         <input asp-for="DateOfBirth" type="date" class="form-control" />
                         <span asp-validation-for="DateOfBirth" class="text-danger"></span>
                     </div>
                     <div class="col-md-6">
-                        <label asp-for="Address" class="form-label">Địa chỉ<span class="required" aria-hidden="true">*</span></label>
+                        <label asp-for="Address" class="form-label">Address<span class="required" aria-hidden="true">*</span></label>
                         <input asp-for="Address" class="form-control" autocomplete="street-address" />
                         <span asp-validation-for="Address" class="text-danger"></span>
                     </div>
@@ -61,8 +61,8 @@
             </fieldset>
 
             <div class="form-actions">
-                <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-x-lg" aria-hidden="true"></i> Hủy bỏ</a>
-                <button type="submit" class="btn btn-primary"><i class="bi bi-save" aria-hidden="true"></i> Cập nhật</button>
+                <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-x-lg" aria-hidden="true"></i> Cancel</a>
+                <button type="submit" class="btn btn-primary"><i class="bi bi-save" aria-hidden="true"></i> Update</button>
             </div>
         </form>
     </div>

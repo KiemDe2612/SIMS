@@ -1,4 +1,6 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using SIMS.Domain.Entities;
@@ -11,6 +13,7 @@ using SIMS.Application.Services;
 using SIMS.Application.Services.Grading;
 using SIMS.Application.Services.Import;
 using SIMS.Application.Services.Observers;
+using SIMS.Application.Services.Queries;
 using SIMS.Application.Services.Strategies;
 using SIMS.Infrastructure.Repositories;
 using SIMS.Infrastructure.Services;
@@ -39,7 +42,28 @@ builder.Services.AddScoped<IGenericRepository<Student>>(sp =>
     var cache = sp.GetRequiredService<IMemoryCache>();
     return new CachingStudentRepository(inner, cache);
 });
-builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+// Storage:Provider selects where the domain data (students, courses, enrolments...) lives:
+//   "SqlServer" (default) - EF Core repositories
+//   "Csv"                 - one CSV file per entity in Storage:CsvDirectory (Identity users stay in SQL Server)
+var storage = builder.Configuration.GetSection("Storage");
+var useCsvStorage = string.Equals(storage["Provider"] ?? "SqlServer", "Csv", StringComparison.OrdinalIgnoreCase);
+
+if (useCsvStorage)
+{
+    var csvDirectory = Path.GetFullPath(storage["CsvDirectory"] ?? "App_Data/csv", builder.Environment.ContentRootPath);
+
+    // One factory (and therefore one repository per file) for the whole application.
+    builder.Services.AddSingleton<IRepositoryFactory>(new CsvRepositoryFactory(csvDirectory));
+    builder.Services.AddScoped<UnitOfWork>();
+    builder.Services.AddScoped<IUnitOfWork>(sp => new CsvUnitOfWork(
+        sp.GetRequiredService<IRepositoryFactory>(),
+        sp.GetRequiredService<UnitOfWork>()));
+}
+else
+{
+    builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+}
 
 // Add DI for Services
 builder.Services.AddScoped<IStudentService, StudentService>();
@@ -58,8 +82,17 @@ builder.Services.AddScoped<IStudentImportService, StudentImportService>();
 builder.Services.AddScoped<IAcademicStatisticsService, AcademicStatisticsService>();
 builder.Services.AddScoped<IGradeImportService, GradeImportService>();
 builder.Services.AddScoped<IGradeObserver, AuditLogGradeObserver>();
-builder.Services.AddScoped<IStudentQueryService, StudentQueryService>();
-builder.Services.AddScoped<ICourseQueryService, CourseQueryService>();
+if (useCsvStorage)
+{
+    // The SQL query services read ApplicationDbContext directly, so CSV mode needs versions that use the repositories.
+    builder.Services.AddScoped<IStudentQueryService, RepositoryStudentQueryService>();
+    builder.Services.AddScoped<ICourseQueryService, RepositoryCourseQueryService>();
+}
+else
+{
+    builder.Services.AddScoped<IStudentQueryService, StudentQueryService>();
+    builder.Services.AddScoped<ICourseQueryService, CourseQueryService>();
+}
 
 // Add Observer Pattern for Enrollments
 builder.Services.AddScoped<IEnrollmentObserver, AuditLogEnrollmentObserver>();
@@ -89,6 +122,17 @@ using (var scope = app.Services.CreateScope())
                 builder.Configuration.GetValue("Seed:LargeDataset:EnrollmentsPerStudent", 10));
             await LargeDatasetSeeder.SeedAsync(services.GetRequiredService<ApplicationDbContext>(), seedOptions);
         }
+
+        // CSV mode: the seed above went to SQL Server, so copy it into the (still empty) CSV files.
+        if (useCsvStorage)
+        {
+            var copied = await CsvDataSeeder.CopyFromSqlAsync(
+                services.GetRequiredService<ApplicationDbContext>(),
+                services.GetRequiredService<IRepositoryFactory>());
+            services.GetRequiredService<ILogger<Program>>().LogInformation(
+                "CSV storage ready. Copied from SQL: {Copied}",
+                copied.Count == 0 ? "nothing (CSV files already had data)" : string.Join(", ", copied.Select(kv => $"{kv.Key}={kv.Value}")));
+        }
     }
     catch (Exception ex)
     {
@@ -105,6 +149,15 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+// The UI is English only. Dates and numbers always use en-GB (dd/MM/yyyy, decimal point),
+// whatever the server's or the browser's language is.
+var uiCulture = CultureInfo.GetCultureInfo("en-GB");
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(uiCulture),
+    SupportedCultures = [uiCulture],
+    SupportedUICultures = [uiCulture]
+});
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
