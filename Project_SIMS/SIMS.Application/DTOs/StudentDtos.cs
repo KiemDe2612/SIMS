@@ -23,8 +23,9 @@ public class CreateStudentDto
     public string FirstName { get; set; } = string.Empty;
     [Required]
     public string LastName { get; set; } = string.Empty;
-    [Required, EmailAddress]
-    public string Email { get; set; } = string.Empty;
+    // Not on the Create form: UserFactory builds [StudentId]@sims.com when it is empty.
+    [EmailAddress]
+    public string? Email { get; set; }
     public DateTime DateOfBirth { get; set; }
     public string Address { get; set; } = string.Empty;
     public Guid DepartmentId { get; set; }

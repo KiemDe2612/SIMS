@@ -89,8 +89,11 @@ public class CsvRepository<T> : IGenericRepository<T> where T : BaseEntity
                 if (!ids.Add(entity.Id))
                     throw new InvalidOperationException($"An entity with Id {entity.Id} already exists.");
             }
-            items.AddRange(list);
-            Save(items);
+            // Replace the cached list only after the file is written, so a failed save leaves no rows behind.
+            var updated = new List<T>(items);
+            updated.AddRange(list);
+            Save(updated);
+            _items = updated;
         }
         return Task.CompletedTask;
     }

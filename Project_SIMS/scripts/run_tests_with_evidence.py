@@ -91,15 +91,17 @@ def parse_coverage() -> tuple:
     classes = []
     for package in root.iter("package"):
         assemblies[package.get("name")] = (float(package.get("line-rate")) * 100, float(package.get("branch-rate")) * 100)
+        # async methods and lambdas are reported as nested "Owner/<Method>d__N" classes: count them with their owner.
+        owners = defaultdict(dict)
         for cls in package.iter("class"):
-            name = cls.get("name")
-            if "<" in name:
+            owner = cls.get("name").split("/")[0]
+            if "<" in owner:
                 continue
-            lines = cls.findall("./lines/line")
-            if not lines:
-                continue
-            covered = sum(1 for line in lines if int(line.get("hits")) > 0)
-            classes.append((name, covered / len(lines) * 100, len(lines)))
+            for line in cls.findall("./lines/line"):
+                key = (cls.get("filename"), line.get("number"))
+                owners[owner][key] = owners[owner].get(key, False) or int(line.get("hits")) > 0
+        for name, lines in owners.items():
+            classes.append((name, sum(lines.values()) / len(lines) * 100, len(lines)))
     total = (float(root.get("line-rate")) * 100, float(root.get("branch-rate")) * 100)
     classes.sort(key=lambda c: (c[1], -c[2]))
     return assemblies, classes[:10], total

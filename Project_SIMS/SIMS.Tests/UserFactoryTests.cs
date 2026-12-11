@@ -72,7 +72,7 @@ public class UserFactoryTests
         // Assert
         result.Succeeded.Should().BeTrue();
         user.Should().NotBeNull();
-        _mockUserManager.Verify(m => m.CreateAsync(It.IsAny<AppUser>(), "SE12345@123"), Times.Once);
+        _mockUserManager.Verify(m => m.CreateAsync(It.IsAny<AppUser>(), "SE12345@Sims123"), Times.Once);
         _mockUserManager.Verify(m => m.AddToRoleAsync(It.IsAny<AppUser>(), AppRoles.Student), Times.Once);
     }
 }

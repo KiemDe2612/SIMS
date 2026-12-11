@@ -10,7 +10,7 @@ public static class AppRoles
 public static class AppConstants
 {
     public const string DefaultEmailDomain = "@sims.com";
-    public const string DefaultPasswordSuffix = "@123";
+    public const string DefaultPasswordSuffix = "@Sims123";
     public const int MaxCreditsPerSemester = 24; // Giới hạn tín chỉ tối đa mỗi học kỳ
     public const double MinimumPassingGrade = 5.0; // Điểm đạt (thang 10)
     public const double MaxGrade = 10.0;

@@ -7,8 +7,9 @@
           <Format>cobertura</Format>
           <!-- Skip generated code: EF migrations, the Program entry point, and the test project itself. -->
           <Exclude>[SIMS.Tests]*</Exclude>
-          <ExcludeByFile>**/Migrations/*.cs</ExcludeByFile>
-          <ExcludeByAttribute>GeneratedCodeAttribute,CompilerGeneratedAttribute,ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
+          <ExcludeByFile>**/Migrations/*.cs,**/Program.cs</ExcludeByFile>
+          <!-- Do not add CompilerGeneratedAttribute here: it also drops the bodies of async methods. -->
+          <ExcludeByAttribute>GeneratedCodeAttribute,ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
         </Configuration>
       </DataCollector>
     </DataCollectors>
