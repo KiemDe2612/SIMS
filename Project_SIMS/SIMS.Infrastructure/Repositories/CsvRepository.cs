@@ -106,8 +106,9 @@ public class CsvRepository<T> : IGenericRepository<T> where T : BaseEntity
             var index = items.FindIndex(e => e.Id == entity.Id);
             if (index < 0)
                 throw new InvalidOperationException($"No entity with Id {entity.Id} exists.");
-            items[index] = entity;
-            Save(items);
+            var updated = new List<T>(items) { [index] = entity };
+            Save(updated);
+            _items = updated;
         }
     }
 
@@ -119,8 +120,12 @@ public class CsvRepository<T> : IGenericRepository<T> where T : BaseEntity
         lock (_gate)
         {
             var items = Load();
-            if (items.RemoveAll(e => ids.Contains(e.Id)) > 0)
-                Save(items);
+            var updated = items.Where(e => !ids.Contains(e.Id)).ToList();
+            if (updated.Count < items.Count)
+            {
+                Save(updated);
+                _items = updated;
+            }
         }
     }
 

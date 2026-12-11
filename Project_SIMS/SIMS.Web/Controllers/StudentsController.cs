@@ -134,7 +134,7 @@ public class StudentsController : Controller
         if (student == null) return NotFound();
 
         // Get AppUser for name
-        var appUser = _userManager.Users.FirstOrDefault(u => u.Email == $"{student.StudentId.ToLower()}{AppConstants.DefaultEmailDomain}");
+        var appUser = await _userManager.FindByIdAsync(student.UserId);
         
         var model = new UpdateStudentDto
         {
@@ -164,7 +164,7 @@ public class StudentsController : Controller
             var student = await _studentService.GetStudentByIdAsync(id);
             if (student != null)
             {
-                var appUser = _userManager.Users.FirstOrDefault(u => u.Email == $"{student.StudentId.ToLower()}{AppConstants.DefaultEmailDomain}");
+                var appUser = await _userManager.FindByIdAsync(student.UserId);
                 if (appUser != null)
                 {
                     appUser.FirstName = model.FirstName;
@@ -194,7 +194,7 @@ public class StudentsController : Controller
                 await _studentService.DeleteStudentAsync(id);
 
                 // Deactivate Identity user
-                var appUser = _userManager.Users.FirstOrDefault(u => u.Email == $"{student.StudentId.ToLower()}{AppConstants.DefaultEmailDomain}");
+                var appUser = await _userManager.FindByIdAsync(student.UserId);
                 if (appUser != null)
                 {
                     appUser.IsActive = false;

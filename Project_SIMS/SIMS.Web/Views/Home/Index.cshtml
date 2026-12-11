@@ -1,6 +1,7 @@
 @{
     ViewData["Title"] = "Dashboard";
     var isAdmin = User.IsInRole("Administrator");
+    var recent = ViewBag.RecentEnrollments as List<SIMS.Web.Models.RecentEnrollment>;
 }
 
 <div class="page-header">
@@ -75,45 +76,59 @@
         <div class="card h-100 mb-0">
             <div class="card-header">
                 <h2 class="card-title"><i class="bi bi-pie-chart text-primary" aria-hidden="true"></i> Students by Department</h2>
-                <span class="status-badge is-neutral">Sample data</span>
             </div>
             <div class="card-body">
                 <div class="chart-box">
-                    <canvas id="departmentChart" role="img" aria-label="Doughnut chart: share of students by department (sample data)"></canvas>
+                    <canvas id="departmentChart" role="img" aria-label="Doughnut chart: share of students by department"></canvas>
                 </div>
             </div>
         </div>
     </div>
-    <div class="col-lg-6">
-        <div class="card h-100 mb-0">
-            <div class="card-header">
-                <h2 class="card-title"><i class="bi bi-clock-history text-primary" aria-hidden="true"></i> Recent Enrollments</h2>
-            </div>
-            <div class="table-responsive">
-                <table class="table table-striped table-hover table-stack">
-                    <caption class="visually-hidden">Recent course enrollments</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Student</th>
-                            <th scope="col">Course</th>
-                            <th scope="col">Date</th>
-                            <th scope="col">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td colspan="4" class="empty-state-cell">
-                                <div class="empty-state">
-                                    <i class="bi bi-inbox" aria-hidden="true"></i>
-                                    <h3>No recent enrollments</h3>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+    @if (recent != null)
+    {
+        <div class="col-lg-6">
+            <div class="card h-100 mb-0">
+                <div class="card-header">
+                    <h2 class="card-title"><i class="bi bi-clock-history text-primary" aria-hidden="true"></i> Recent Enrollments</h2>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-stack">
+                        <caption class="visually-hidden">Recent course enrollments</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Student</th>
+                                <th scope="col">Course</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (recent!.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="4" class="empty-state-cell">
+                                        <div class="empty-state">
+                                            <i class="bi bi-inbox" aria-hidden="true"></i>
+                                            <h3>No recent enrollments</h3>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                            @foreach (var item in recent)
+                            {
+                                <tr>
+                                    <td data-label="Student">@item.StudentId</td>
+                                    <td data-label="Course">@item.CourseCode</td>
+                                    <td data-label="Date">@item.Date.ToString("dd/MM/yyyy")</td>
+                                    <td data-label="Status">@(item.Graded ? "Graded" : "Enrolled")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
-    </div>
+    }
 </div>
 
 @section Scripts {
@@ -127,9 +142,9 @@
         new Chart(canvas.getContext('2d'), {
             type: 'doughnut',
             data: {
-                labels: ['Software Engineering', 'Artificial Intelligence', 'Information Security'],
+                labels: @Json.Serialize((string[])ViewBag.DepartmentNames),
                 datasets: [{
-                    data: [45, 25, 30],
+                    data: @Json.Serialize((int[])ViewBag.DepartmentCounts),
                     backgroundColor: [color('--sims-primary'), color('--sims-success'), color('--sims-warning')],
                     borderColor: '#ffffff',
                     borderWidth: 2

@@ -27,8 +27,13 @@ public class CachingStudentRepository : IGenericRepository<Student>
     public async Task<Student?> GetByIdAsync(Guid id)
     {
         string key = GetCacheKey(id);
-        if (_cache.TryGetValue(key, out Student? cachedStudent))
+        if (_cache.TryGetValue(key, out Student? cachedStudent) && cachedStudent != null)
         {
+            // The cached instance outlives the request that loaded it. Related objects attached to it there
+            // are stale and would be written back by Update, so they are dropped.
+            cachedStudent.User = null;
+            cachedStudent.Department = null;
+            cachedStudent.Enrollments = new List<Enrollment>();
             return cachedStudent;
         }
 

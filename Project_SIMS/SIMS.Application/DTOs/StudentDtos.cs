@@ -5,6 +5,8 @@ namespace SIMS.Application.DTOs;
 public class StudentDto
 {
     public Guid Id { get; set; }
+    /// <summary>The sign-in account of this student.</summary>
+    public string UserId { get; set; } = string.Empty;
     public string StudentId { get; set; } = string.Empty;
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;

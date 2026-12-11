@@ -38,6 +38,7 @@ public class StudentService : IStudentService
         return new StudentDto
         {
             Id = student.Id,
+            UserId = student.UserId,
             StudentId = student.StudentId,
             DateOfBirth = student.DateOfBirth,
             Address = student.Address,

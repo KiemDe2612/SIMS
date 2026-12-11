@@ -82,6 +82,38 @@ public class CsvRepositoryInterruptedWriteTests : IDisposable
             .Should().BeNull("the cancelled write must not reach the file later");
     }
 
+    [Fact]
+    public async Task FailedUpdate_KeepsTheOldRecordInMemoryAndInTheFile()
+    {
+        var repository = await RepositoryWithDataAsync();
+        var original = (await repository.GetAllAsync()).First();
+        using var cancellation = new CancellationTokenSource();
+        var replacement = CancellingRecord(cancellation);
+        replacement.Id = original.Id;
+
+        Action act = () => repository.Update(replacement);
+
+        act.Should().Throw<TargetInvocationException>();
+        (await repository.GetByIdAsync(original.Id)).Should().BeSameAs(original);
+        (await new CsvRepository<Record>(FilePath).GetByIdAsync(original.Id))!.Name.Should().Be(original.Name);
+    }
+
+    [Fact]
+    public async Task FailedRemove_KeepsTheRecordInMemoryAndInTheFile()
+    {
+        var repository = await RepositoryWithDataAsync();
+        var records = (await repository.GetAllAsync()).ToList();
+        // Another stored record fails while the file is being rewritten.
+        records[1].OnRead = () => throw new OperationCanceledException();
+
+        Action act = () => repository.Remove(records[0]);
+
+        act.Should().Throw<TargetInvocationException>();
+        (await repository.GetByIdAsync(records[0].Id)).Should().NotBeNull();
+        records[1].OnRead = null;
+        (await new CsvRepository<Record>(FilePath).GetByIdAsync(records[0].Id)).Should().NotBeNull();
+    }
+
     private async Task<CsvRepository<Record>> RepositoryWithDataAsync()
     {
         var repository = new CsvRepository<Record>(FilePath);
