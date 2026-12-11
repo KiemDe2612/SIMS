@@ -296,7 +296,7 @@ var assemblies = [
       { "name": "SIMS.Application.DTOs.CourseGradeUpdateDto", "rp": "SIMS.Application_CourseGradeUpdateDto.html", "cl": 2, "ucl": 0, "cal": 2, "tl": 16, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.DTOs.CourseStatistics", "rp": "SIMS.Application_CourseStatistics.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 32, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.DTOs.CreateCourseDto", "rp": "SIMS.Application_CreateCourseDto.html", "cl": 7, "ucl": 0, "cal": 7, "tl": 42, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SIMS.Application.DTOs.CreateStudentDto", "rp": "SIMS.Application_CreateStudentDto.html", "cl": 8, "ucl": 0, "cal": 8, "tl": 45, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SIMS.Application.DTOs.CreateStudentDto", "rp": "SIMS.Application_CreateStudentDto.html", "cl": 8, "ucl": 0, "cal": 8, "tl": 47, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.DTOs.ExportResult", "rp": "SIMS.Application_ExportResult.html", "cl": 3, "ucl": 0, "cal": 3, "tl": 16, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.DTOs.GradeBucket", "rp": "SIMS.Application_GradeBucket.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 32, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.DTOs.GradesImportedEvent", "rp": "SIMS.Application_GradesImportedEvent.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 32, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
@@ -310,10 +310,10 @@ var assemblies = [
       { "name": "SIMS.Application.DTOs.RankedStudent", "rp": "SIMS.Application_RankedStudent.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 32, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.DTOs.SemesterOption", "rp": "SIMS.Application_SemesterOption.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 32, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.DTOs.SemesterStatistics", "rp": "SIMS.Application_SemesterStatistics.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 32, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SIMS.Application.DTOs.StudentDto", "rp": "SIMS.Application_StudentDto.html", "cl": 9, "ucl": 0, "cal": 9, "tl": 45, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SIMS.Application.DTOs.StudentDto", "rp": "SIMS.Application_StudentDto.html", "cl": 10, "ucl": 0, "cal": 10, "tl": 47, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.DTOs.StudentImportRow", "rp": "SIMS.Application_StudentImportRow.html", "cl": 8, "ucl": 1, "cal": 9, "tl": 18, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.DTOs.UpdateCourseDto", "rp": "SIMS.Application_UpdateCourseDto.html", "cl": 7, "ucl": 0, "cal": 7, "tl": 42, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SIMS.Application.DTOs.UpdateStudentDto", "rp": "SIMS.Application_UpdateStudentDto.html", "cl": 6, "ucl": 0, "cal": 6, "tl": 45, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SIMS.Application.DTOs.UpdateStudentDto", "rp": "SIMS.Application_UpdateStudentDto.html", "cl": 6, "ucl": 0, "cal": 6, "tl": 47, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.Interfaces.CourseListQuery", "rp": "SIMS.Application_CourseListQuery.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 38, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.Interfaces.CreateUserRequest", "rp": "SIMS.Application_CreateUserRequest.html", "cl": 6, "ucl": 0, "cal": 6, "tl": 21, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.Interfaces.EnrollmentCreatedEvent", "rp": "SIMS.Application_EnrollmentCreatedEvent.html", "cl": 7, "ucl": 2, "cal": 9, "tl": 24, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
@@ -337,7 +337,7 @@ var assemblies = [
       { "name": "SIMS.Application.Services.Strategies.LetterGradeStrategy", "rp": "SIMS.Application_LetterGradeStrategy.html", "cl": 40, "ucl": 1, "cal": 41, "tl": 63, "cb": 20, "tb": 20, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.Services.Strategies.TenPointStrategy", "rp": "SIMS.Application_TenPointStrategy.html", "cl": 22, "ucl": 2, "cal": 24, "tl": 42, "cb": 11, "tb": 14, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.Services.StudentPortalService", "rp": "SIMS.Application_StudentPortalService.html", "cl": 133, "ucl": 1, "cal": 134, "tl": 192, "cb": 41, "tb": 62, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SIMS.Application.Services.StudentService", "rp": "SIMS.Application_StudentService.html", "cl": 69, "ucl": 0, "cal": 69, "tl": 104, "cb": 11, "tb": 12, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SIMS.Application.Services.StudentService", "rp": "SIMS.Application_StudentService.html", "cl": 70, "ucl": 0, "cal": 70, "tl": 105, "cb": 11, "tb": 12, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.Services.TranscriptService", "rp": "SIMS.Application_TranscriptService.html", "cl": 40, "ucl": 0, "cal": 40, "tl": 68, "cb": 13, "tb": 22, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Application.Services.UserFactory", "rp": "SIMS.Application_UserFactory.html", "cl": 31, "ucl": 4, "cal": 35, "tl": 58, "cb": 9, "tb": 18, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
@@ -362,11 +362,11 @@ var assemblies = [
       { "name": "SIMS.Infrastructure.Exporters.ExcelExporter", "rp": "SIMS.Infrastructure_ExcelExporter.html", "cl": 36, "ucl": 15, "cal": 51, "tl": 67, "cb": 16, "tb": 26, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Infrastructure.Exporters.PdfExporter", "rp": "SIMS.Infrastructure_PdfExporter.html", "cl": 95, "ucl": 13, "cal": 108, "tl": 128, "cb": 13, "tb": 26, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Infrastructure.Exporters.StudentTranscriptItem", "rp": "SIMS.Infrastructure_StudentTranscriptItem.html", "cl": 0, "ucl": 1, "cal": 1, "tl": 128, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SIMS.Infrastructure.Repositories.CachingStudentRepository", "rp": "SIMS.Infrastructure_CachingStudentRepository.html", "cl": 47, "ucl": 8, "cal": 55, "tl": 95, "cb": 6, "tb": 8, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SIMS.Infrastructure.Repositories.CsvRepository\u003CT\u003E", "rp": "SIMS.Infrastructure_CsvRepository_1.html", "cl": 173, "ucl": 2, "cal": 175, "tl": 253, "cb": 113, "tb": 130, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SIMS.Infrastructure.Repositories.CachingStudentRepository", "rp": "SIMS.Infrastructure_CachingStudentRepository.html", "cl": 50, "ucl": 8, "cal": 58, "tl": 100, "cb": 8, "tb": 10, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SIMS.Infrastructure.Repositories.CsvRepository\u003CT\u003E", "rp": "SIMS.Infrastructure_CsvRepository_1.html", "cl": 178, "ucl": 2, "cal": 180, "tl": 258, "cb": 113, "tb": 130, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Infrastructure.Repositories.CsvRepositoryFactory", "rp": "SIMS.Infrastructure_CsvRepositoryFactory.html", "cl": 16, "ucl": 2, "cal": 18, "tl": 41, "cb": 1, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Infrastructure.Repositories.CsvUnitOfWork", "rp": "SIMS.Infrastructure_CsvUnitOfWork.html", "cl": 50, "ucl": 11, "cal": 61, "tl": 121, "cb": 9, "tb": 10, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SIMS.Infrastructure.Repositories.SoftDeleteRepository\u003CT\u003E", "rp": "SIMS.Infrastructure_SoftDeleteRepository_1.html", "cl": 40, "ucl": 2, "cal": 42, "tl": 93, "cb": 14, "tb": 18, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SIMS.Infrastructure.Repositories.SoftDeleteRepository\u003CT\u003E", "rp": "SIMS.Infrastructure_SoftDeleteRepository_1.html", "cl": 40, "ucl": 2, "cal": 42, "tl": 93, "cb": 15, "tb": 18, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Infrastructure.Services.ExportService", "rp": "SIMS.Infrastructure_ExportService.html", "cl": 150, "ucl": 243, "cal": 393, "tl": 529, "cb": 42, "tb": 236, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
   {
@@ -394,13 +394,13 @@ var assemblies = [
       { "name": "AspNetCoreGeneratedDocument.Views_Faculty_CourseGrades", "rp": "SIMS.Web_Views_Faculty_CourseGrades.html", "cl": 21, "ucl": 0, "cal": 21, "tl": 90, "cb": 57, "tb": 62, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AspNetCoreGeneratedDocument.Views_Faculty_ImportGrades", "rp": "SIMS.Web_Views_Faculty_ImportGrades.html", "cl": 21, "ucl": 0, "cal": 21, "tl": 71, "cb": 37, "tb": 40, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AspNetCoreGeneratedDocument.Views_Faculty_Index", "rp": "SIMS.Web_Views_Faculty_Index.html", "cl": 17, "ucl": 0, "cal": 17, "tl": 89, "cb": 17, "tb": 22, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "AspNetCoreGeneratedDocument.Views_Home_Index", "rp": "SIMS.Web_Views_Home_Index.html", "cl": 17, "ucl": 0, "cal": 17, "tl": 148, "cb": 28, "tb": 28, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "AspNetCoreGeneratedDocument.Views_Home_Index", "rp": "SIMS.Web_Views_Home_Index.html", "cl": 31, "ucl": 2, "cal": 33, "tl": 163, "cb": 44, "tb": 46, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AspNetCoreGeneratedDocument.Views_Home_Privacy", "rp": "SIMS.Web_Views_Home_Privacy.html", "cl": 0, "ucl": 2, "cal": 2, "tl": 15, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AspNetCoreGeneratedDocument.Views_Reports__SummaryCards", "rp": "SIMS.Web_Views_Reports__SummaryCards.html", "cl": 12, "ucl": 0, "cal": 12, "tl": 30, "cb": 4, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AspNetCoreGeneratedDocument.Views_Reports_Course", "rp": "SIMS.Web_Views_Reports_Course.html", "cl": 10, "ucl": 0, "cal": 10, "tl": 41, "cb": 16, "tb": 20, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AspNetCoreGeneratedDocument.Views_Reports_Index", "rp": "SIMS.Web_Views_Reports_Index.html", "cl": 0, "ucl": 17, "cal": 17, "tl": 60, "cb": 0, "tb": 16, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AspNetCoreGeneratedDocument.Views_Reports_Semester", "rp": "SIMS.Web_Views_Reports_Semester.html", "cl": 26, "ucl": 4, "cal": 30, "tl": 87, "cb": 20, "tb": 24, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "AspNetCoreGeneratedDocument.Views_Shared__Layout", "rp": "SIMS.Web_Views_Shared__Layout.html", "cl": 38, "ucl": 10, "cal": 48, "tl": 178, "cb": 77, "tb": 88, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "AspNetCoreGeneratedDocument.Views_Shared__Layout", "rp": "SIMS.Web_Views_Shared__Layout.html", "cl": 48, "ucl": 0, "cal": 48, "tl": 178, "cb": 82, "tb": 88, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AspNetCoreGeneratedDocument.Views_Shared__LoginPartial", "rp": "SIMS.Web_Views_Shared__LoginPartial.html", "cl": 16, "ucl": 0, "cal": 16, "tl": 38, "cb": 15, "tb": 16, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AspNetCoreGeneratedDocument.Views_Shared__Pager", "rp": "SIMS.Web_Views_Shared__Pager.html", "cl": 22, "ucl": 0, "cal": 22, "tl": 50, "cb": 24, "tb": 26, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AspNetCoreGeneratedDocument.Views_Shared_Error", "rp": "SIMS.Web_Views_Shared_Error.html", "cl": 0, "ucl": 5, "cal": 5, "tl": 33, "cb": 0, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
@@ -408,18 +408,19 @@ var assemblies = [
       { "name": "AspNetCoreGeneratedDocument.Views_StudentPortal_Profile", "rp": "SIMS.Web_Views_StudentPortal_Profile.html", "cl": 15, "ucl": 2, "cal": 17, "tl": 70, "cb": 6, "tb": 10, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AspNetCoreGeneratedDocument.Views_StudentPortal_Registration", "rp": "SIMS.Web_Views_StudentPortal_Registration.html", "cl": 21, "ucl": 2, "cal": 23, "tl": 106, "cb": 19, "tb": 22, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AspNetCoreGeneratedDocument.Views_Students_Create", "rp": "SIMS.Web_Views_Students_Create.html", "cl": 3, "ucl": 0, "cal": 3, "tl": 81, "cb": 4, "tb": 4, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "AspNetCoreGeneratedDocument.Views_Students_Edit", "rp": "SIMS.Web_Views_Students_Edit.html", "cl": 0, "ucl": 3, "cal": 3, "tl": 73, "cb": 0, "tb": 4, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "AspNetCoreGeneratedDocument.Views_Students_Edit", "rp": "SIMS.Web_Views_Students_Edit.html", "cl": 3, "ucl": 0, "cal": 3, "tl": 73, "cb": 4, "tb": 4, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AspNetCoreGeneratedDocument.Views_Students_Import", "rp": "SIMS.Web_Views_Students_Import.html", "cl": 17, "ucl": 0, "cal": 17, "tl": 71, "cb": 10, "tb": 10, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AspNetCoreGeneratedDocument.Views_Students_Index", "rp": "SIMS.Web_Views_Students_Index.html", "cl": 40, "ucl": 0, "cal": 40, "tl": 136, "cb": 55, "tb": 62, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Web.Controllers.CoursesController", "rp": "SIMS.Web_CoursesController.html", "cl": 19, "ucl": 82, "cal": 101, "tl": 164, "cb": 6, "tb": 62, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Web.Controllers.FacultyController", "rp": "SIMS.Web_FacultyController.html", "cl": 53, "ucl": 37, "cal": 90, "tl": 148, "cb": 36, "tb": 58, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SIMS.Web.Controllers.HomeController", "rp": "SIMS.Web_HomeController.html", "cl": 13, "ucl": 0, "cal": 13, "tl": 28, "cb": 6, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SIMS.Web.Controllers.HomeController", "rp": "SIMS.Web_HomeController.html", "cl": 36, "ucl": 0, "cal": 36, "tl": 59, "cb": 11, "tb": 12, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Web.Controllers.ReportsController", "rp": "SIMS.Web_ReportsController.html", "cl": 53, "ucl": 10, "cal": 63, "tl": 107, "cb": 11, "tb": 18, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Web.Controllers.StudentPortalController", "rp": "SIMS.Web_StudentPortalController.html", "cl": 26, "ucl": 41, "cal": 67, "tl": 119, "cb": 5, "tb": 26, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SIMS.Web.Controllers.StudentsController", "rp": "SIMS.Web_StudentsController.html", "cl": 62, "ucl": 72, "cal": 134, "tl": 213, "cb": 20, "tb": 60, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SIMS.Web.Controllers.StudentsController", "rp": "SIMS.Web_StudentsController.html", "cl": 114, "ucl": 20, "cal": 134, "tl": 213, "cb": 37, "tb": 60, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Web.Models.CourseListViewModel", "rp": "SIMS.Web_CourseListViewModel.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 11, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Web.Models.CourseReportViewModel", "rp": "SIMS.Web_CourseReportViewModel.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 17, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Web.Models.ErrorViewModel", "rp": "SIMS.Web_ErrorViewModel.html", "cl": 0, "ucl": 2, "cal": 2, "tl": 8, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SIMS.Web.Models.RecentEnrollment", "rp": "SIMS.Web_RecentEnrollment.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 4, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Web.Models.ReportCourseItem", "rp": "SIMS.Web_ReportCourseItem.html", "cl": 0, "ucl": 1, "cal": 1, "tl": 17, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Web.Models.ScaleOption", "rp": "SIMS.Web_ScaleOption.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 17, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SIMS.Web.Models.SemesterReportViewModel", "rp": "SIMS.Web_SemesterReportViewModel.html", "cl": 7, "ucl": 0, "cal": 7, "tl": 17, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
@@ -480,18 +481,6 @@ var riskHotspots = [
       { "value": 16, "exceeded": true },
     ]},
   {
-    "assembly": "SIMS.Web", "class": "AspNetCoreGeneratedDocument.Views_Shared__Layout", "reportPath": "SIMS.Web_Views_Shared__Layout.html", "methodName": "\u003CExecuteAsync()", "methodShortName": "\u003CExecuteAsync()", "fileIndex": 0, "line": 60,
-    "metrics": [
-      { "value": 227, "exceeded": true },
-      { "value": 66, "exceeded": true },
-    ]},
-  {
-    "assembly": "SIMS.Web", "class": "SIMS.Web.Controllers.StudentsController", "reportPath": "SIMS.Web_StudentsController.html", "methodName": "Edit()", "methodShortName": "Edit()", "fileIndex": 0, "line": 132,
-    "metrics": [
-      { "value": 156, "exceeded": true },
-      { "value": 12, "exceeded": false },
-    ]},
-  {
     "assembly": "SIMS.Web", "class": "SIMS.Web.Controllers.CoursesController", "reportPath": "SIMS.Web_CoursesController.html", "methodName": "Edit()", "methodShortName": "Edit()", "fileIndex": 0, "line": 132,
     "metrics": [
       { "value": 110, "exceeded": true },
@@ -511,12 +500,6 @@ var riskHotspots = [
     ]},
   {
     "assembly": "SIMS.Web", "class": "SIMS.Web.Controllers.CoursesController", "reportPath": "SIMS.Web_CoursesController.html", "methodName": "ExportEnrollments()", "methodShortName": "ExportEnrollments()", "fileIndex": 0, "line": 53,
-    "metrics": [
-      { "value": 110, "exceeded": true },
-      { "value": 10, "exceeded": false },
-    ]},
-  {
-    "assembly": "SIMS.Web", "class": "SIMS.Web.Controllers.StudentsController", "reportPath": "SIMS.Web_StudentsController.html", "methodName": "Edit()", "methodShortName": "Edit()", "fileIndex": 0, "line": 156,
     "metrics": [
       { "value": 110, "exceeded": true },
       { "value": 10, "exceeded": false },
@@ -544,6 +527,12 @@ var riskHotspots = [
     "metrics": [
       { "value": 72, "exceeded": true },
       { "value": 8, "exceeded": false },
+    ]},
+  {
+    "assembly": "SIMS.Web", "class": "AspNetCoreGeneratedDocument.Views_Shared__Layout", "reportPath": "SIMS.Web_Views_Shared__Layout.html", "methodName": "\u003CExecuteAsync()", "methodShortName": "\u003CExecuteAsync()", "fileIndex": 0, "line": 60,
+    "metrics": [
+      { "value": 66, "exceeded": true },
+      { "value": 66, "exceeded": true },
     ]},
   {
     "assembly": "SIMS.Web", "class": "AspNetCoreGeneratedDocument.Views_Courses_Index", "reportPath": "SIMS.Web_Views_Courses_Index.html", "methodName": "ExecuteAsync()", "methodShortName": "ExecuteAsync()", "fileIndex": 0, "line": 4,
@@ -618,7 +607,7 @@ var riskHotspots = [
       { "value": 32, "exceeded": true },
     ]},
   {
-    "assembly": "SIMS.Infrastructure", "class": "SIMS.Infrastructure.Repositories.CsvRepository\u003CT\u003E", "reportPath": "SIMS.Infrastructure_CsvRepository_1.html", "methodName": "ParseCsv(System.String)", "methodShortName": "ParseCsv(...)", "fileIndex": 0, "line": 180,
+    "assembly": "SIMS.Infrastructure", "class": "SIMS.Infrastructure.Repositories.CsvRepository\u003CT\u003E", "reportPath": "SIMS.Infrastructure_CsvRepository_1.html", "methodName": "ParseCsv(System.String)", "methodShortName": "ParseCsv(...)", "fileIndex": 0, "line": 185,
     "metrics": [
       { "value": 32, "exceeded": true },
       { "value": 32, "exceeded": true },
@@ -631,6 +620,12 @@ var riskHotspots = [
     ]},
   {
     "assembly": "SIMS.Application", "class": "SIMS.Application.Services.Import.CsvParser", "reportPath": "SIMS.Application_CsvParser.html", "methodName": "Parse(System.String)", "methodShortName": "Parse(...)", "fileIndex": 0, "line": 20,
+    "metrics": [
+      { "value": 30, "exceeded": false },
+      { "value": 30, "exceeded": true },
+    ]},
+  {
+    "assembly": "SIMS.Web", "class": "AspNetCoreGeneratedDocument.Views_Home_Index", "reportPath": "SIMS.Web_Views_Home_Index.html", "methodName": "ExecuteAsync()", "methodShortName": "ExecuteAsync()", "fileIndex": 0, "line": 2,
     "metrics": [
       { "value": 30, "exceeded": false },
       { "value": 30, "exceeded": true },
@@ -684,12 +679,6 @@ var riskHotspots = [
       { "value": 20, "exceeded": true },
     ]},
   {
-    "assembly": "SIMS.Web", "class": "AspNetCoreGeneratedDocument.Views_Home_Index", "reportPath": "SIMS.Web_Views_Home_Index.html", "methodName": "ExecuteAsync()", "methodShortName": "ExecuteAsync()", "fileIndex": 0, "line": 2,
-    "metrics": [
-      { "value": 20, "exceeded": false },
-      { "value": 20, "exceeded": true },
-    ]},
-  {
     "assembly": "SIMS.Application", "class": "SIMS.Application.Services.Queries.RepositoryCourseQueryService", "reportPath": "SIMS.Application_RepositoryCourseQueryService.html", "methodName": "GetPageAsync()", "methodShortName": "GetPageAsync()", "fileIndex": 0, "line": 102,
     "metrics": [
       { "value": 18, "exceeded": false },
@@ -708,7 +697,7 @@ var riskHotspots = [
       { "value": 18, "exceeded": true },
     ]},
   {
-    "assembly": "SIMS.Infrastructure", "class": "SIMS.Infrastructure.Repositories.CsvRepository\u003CT\u003E", "reportPath": "SIMS.Infrastructure_CsvRepository_1.html", "methodName": "ConvertFromText(System.String,System.Type)", "methodShortName": "ConvertFromText(...)", "fileIndex": 0, "line": 240,
+    "assembly": "SIMS.Infrastructure", "class": "SIMS.Infrastructure.Repositories.CsvRepository\u003CT\u003E", "reportPath": "SIMS.Infrastructure_CsvRepository_1.html", "methodName": "ConvertFromText(System.String,System.Type)", "methodShortName": "ConvertFromText(...)", "fileIndex": 0, "line": 245,
     "metrics": [
       { "value": 18, "exceeded": false },
       { "value": 18, "exceeded": true },
@@ -732,7 +721,7 @@ var riskHotspots = [
       { "value": 16, "exceeded": true },
     ]},
   {
-    "assembly": "SIMS.Infrastructure", "class": "SIMS.Infrastructure.Repositories.CsvRepository\u003CT\u003E", "reportPath": "SIMS.Infrastructure_CsvRepository_1.html", "methodName": "IsSimple(System.Type)", "methodShortName": "IsSimple(...)", "fileIndex": 0, "line": 223,
+    "assembly": "SIMS.Infrastructure", "class": "SIMS.Infrastructure.Repositories.CsvRepository\u003CT\u003E", "reportPath": "SIMS.Infrastructure_CsvRepository_1.html", "methodName": "IsSimple(System.Type)", "methodShortName": "IsSimple(...)", "fileIndex": 0, "line": 228,
     "metrics": [
       { "value": 16, "exceeded": false },
       { "value": 16, "exceeded": true },

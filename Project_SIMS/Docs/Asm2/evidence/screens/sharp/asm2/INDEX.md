@@ -39,19 +39,6 @@ No new BC00698 image: the invalid-grade check (GradeImportService.cs lines 70-84
 
 | File | What it shows | Signed in as | Taken at |
 |---|---|---|---|
-| BC00333-login.png | Login page | not signed in | 2026-12-11 10:29 |
-| BC00333-login-wrong-password.png | Wrong password message | admin e-mail, wrong password | 2026-12-11 10:29 |
-| BC00333-dashboard-admin.png | Dashboard | Administrator | 2026-12-11 10:31 |
-| BC00333-dashboard-student.png | Dashboard | Student | 2026-12-11 10:31 |
-| BC00333-dashboard-faculty.png | Dashboard | Faculty | 2026-12-11 10:31 |
-| BC00333-admin-student-create-form.png | Add student, filled form | Administrator | 2026-12-11 10:29 |
-| BC00333-admin-student-create-result.png | Add student succeeded (after the DEF-003 fix) | Administrator | 2026-12-11 (retaken) |
 | BC00333-admin-student-create-result-before-fix.png | Before the fix: Email field is required (DEF-003) | Administrator | 2026-12-11 |
-| BC00333-admin-student-edit-form.png | Edit student, filled form | Administrator | 2026-12-11 10:30 |
-| BC00333-admin-student-edit-result.png | Edit student succeeded | Administrator | 2026-12-11 10:30 |
-| BC00333-admin-courses.png | Course management list | Administrator | 2026-12-11 10:30 |
-| BC00333-admin-course-create-form.png | Add course, filled form | Administrator | 2026-12-11 10:30 |
-| BC00333-admin-course-create-result.png | Add course succeeded | Administrator | 2026-12-11 10:30 |
-| BC00333-student-registration.png | Course registration before enrolling | Student | 2026-12-11 10:30 |
-| BC00333-student-registration-after-enrol.png | Enrolment succeeded | Student | 2026-12-11 10:30 |
-| BC00333-access-denied-student-opens-admin-page.png | Access denied on /Students | Student | 2026-12-11 10:30 |
+
+Ảnh giao diện BC00333 đã được chụp lại trong `screens/final/` (xem INDEX.md ở đó).

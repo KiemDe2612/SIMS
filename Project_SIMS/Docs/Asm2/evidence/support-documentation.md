@@ -61,4 +61,4 @@ A student added on the Add New Student page gets the account `<studentid>@sims.c
 ## 6. What was checked
 
 On 11/12/2026 restore, build and the manual migration command ran successfully against a new LocalDB database
-(build: 0 errors, 2 warnings, one of them NU1903 for the `AutoMapper` package). Tests: 410 passed of 410.
+(build: 0 errors, 2 warnings, one of them NU1903 for the `AutoMapper` package). Tests: 417 passed of 417.

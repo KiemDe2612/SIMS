@@ -66,12 +66,12 @@
 <div class="card">
 <div class="card-header">Branch coverage</div>
 <div class="card-body">
-<div class="large cardpercentagebar cardpercentagebar22">77%</div>
+<div class="large cardpercentagebar cardpercentagebar17">83%</div>
 <div class="table">
 <table>
 <tr>
 <th>Covered branches:</th>
-<td class="limit-width right" title="14">14</td>
+<td class="limit-width right" title="15">15</td>
 </tr>
 <tr>
 <th>Total branches:</th>
@@ -79,7 +79,7 @@
 </tr>
 <tr>
 <th>Branch coverage:</th>
-<td class="limit-width right" title="14 of 18">77.7%</td>
+<td class="limit-width right" title="15 of 18">83.3%</td>
 </tr>
 </table>
 </div>
@@ -112,7 +112,7 @@
 <tr><td title="IsVisible(T)"><a href="#file0_line32" class="navigatetohash">IsVisible(...)</a></td><td>50%</td><td>2</td><td>2</td><td>100%</td></tr>
 <tr><td title="GetByIdAsync()"><a href="#file0_line35" class="navigatetohash">GetByIdAsync()</a></td><td>100%</td><td>4</td><td>4</td><td>100%</td></tr>
 <tr><td title="GetAllAsync()"><a href="#file0_line41" class="navigatetohash">GetAllAsync()</a></td><td>100%</td><td>2</td><td>2</td><td>100%</td></tr>
-<tr><td title="FindAsync()"><a href="#file0_line47" class="navigatetohash">FindAsync()</a></td><td>50%</td><td>2</td><td>2</td><td>100%</td></tr>
+<tr><td title="FindAsync()"><a href="#file0_line47" class="navigatetohash">FindAsync()</a></td><td>100%</td><td>2</td><td>2</td><td>100%</td></tr>
 <tr><td title="GetPagedAsync()"><a href="#file0_line53" class="navigatetohash">GetPagedAsync()</a></td><td>75%</td><td>4</td><td>4</td><td>85.71%</td></tr>
 <tr><td title="AddAsync(T)"><a href="#file0_line63" class="navigatetohash">AddAsync(...)</a></td><td>100%</td><td>1</td><td>1</td><td>100%</td></tr>
 <tr><td title="AddRangeAsync(System.Collections.Generic.IEnumerable`1&lt;T&gt;)"><a href="#file0_line65" class="navigatetohash">AddRangeAsync(...)</a></td><td>100%</td><td>1</td><td>1</td><td>100%</td></tr>
@@ -179,7 +179,7 @@
 <tr class="" title="Not coverable" data-coverage="{'AllTestMethods': {'VC': '', 'LVS': 'gray'}}"><td class="gray">&nbsp;</td><td class="leftmargin rightmargin right"></td><td class="rightmargin right"><a id="file0_line46"></a><code>46</code></td><td></td><td class="lightgray"><code>&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;async&nbsp;Task&lt;IEnumerable&lt;T&gt;&gt;&nbsp;FindAsync(Expression&lt;Func&lt;T,&nbsp;bool&gt;&gt;&nbsp;expression)</code></td></tr>
 <tr class="coverableline" title="Covered (3 visits)" data-coverage="{'AllTestMethods': {'VC': '3', 'LVS': 'green'}}"><td class="green">&nbsp;</td><td class="leftmargin rightmargin right">3</td><td class="rightmargin right"><a id="file0_line47"></a><code>47</code></td><td></td><td class="lightgreen"><code>&nbsp;&nbsp;&nbsp;&nbsp;{</code></td></tr>
 <tr class="coverableline" title="Covered (3 visits)" data-coverage="{'AllTestMethods': {'VC': '3', 'LVS': 'green'}}"><td class="green">&nbsp;</td><td class="leftmargin rightmargin right">3</td><td class="rightmargin right"><a id="file0_line48"></a><code>48</code></td><td></td><td class="lightgreen"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;var&nbsp;found&nbsp;=&nbsp;await&nbsp;_inner.FindAsync(expression);</code></td></tr>
-<tr class="coverableline" title="Partially covered (3 visits, 1 of 2 branches are covered)" data-coverage="{'AllTestMethods': {'VC': '3', 'LVS': 'orange'}}"><td class="orange">&nbsp;</td><td class="leftmargin rightmargin right">3</td><td class="rightmargin right"><a id="file0_line49"></a><code>49</code></td><td class="percentagebar percentagebar50"><i class="icon-fork"></i></td><td class="lightorange"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;found.Where(IsVisible).ToList();</code></td></tr>
+<tr class="coverableline" title="Covered (3 visits, 2 of 2 branches are covered)" data-coverage="{'AllTestMethods': {'VC': '3', 'LVS': 'green'}}"><td class="green">&nbsp;</td><td class="leftmargin rightmargin right">3</td><td class="rightmargin right"><a id="file0_line49"></a><code>49</code></td><td class="percentagebar percentagebar100"><i class="icon-fork"></i></td><td class="lightgreen"><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;found.Where(IsVisible).ToList();</code></td></tr>
 <tr class="coverableline" title="Covered (3 visits)" data-coverage="{'AllTestMethods': {'VC': '3', 'LVS': 'green'}}"><td class="green">&nbsp;</td><td class="leftmargin rightmargin right">3</td><td class="rightmargin right"><a id="file0_line50"></a><code>50</code></td><td></td><td class="lightgreen"><code>&nbsp;&nbsp;&nbsp;&nbsp;}</code></td></tr>
 <tr class="" title="Not coverable" data-coverage="{'AllTestMethods': {'VC': '', 'LVS': 'gray'}}"><td class="gray">&nbsp;</td><td class="leftmargin rightmargin right"></td><td class="rightmargin right"><a id="file0_line51"></a><code>51</code></td><td></td><td class="lightgray"><code></code></td></tr>
 <tr class="" title="Not coverable" data-coverage="{'AllTestMethods': {'VC': '', 'LVS': 'gray'}}"><td class="gray">&nbsp;</td><td class="leftmargin rightmargin right"></td><td class="rightmargin right"><a id="file0_line52"></a><code>52</code></td><td></td><td class="lightgray"><code>&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;async&nbsp;Task&lt;(IEnumerable&lt;T&gt;&nbsp;Items,&nbsp;int&nbsp;TotalCount)&gt;&nbsp;GetPagedAsync(int&nbsp;pageIndex,&nbsp;int&nbsp;pageSize,&nbsp;Expression&lt;Func</code></td></tr>
@@ -227,7 +227,7 @@
 </tbody>
 </table>
 </div>
-<div class="footer">Generated by: ReportGenerator 5.6.3.0<br />12/11/2026 - 1:13:55 PM<br /><a href="https://github.com/danielpalme/ReportGenerator">GitHub</a> | <a href="https://reportgenerator.io">reportgenerator.io</a></div></div>
+<div class="footer">Generated by: ReportGenerator 5.6.3.0<br />12/11/2026 - 2:16:39 PM<br /><a href="https://github.com/danielpalme/ReportGenerator">GitHub</a> | <a href="https://reportgenerator.io">reportgenerator.io</a></div></div>
 <div class="containerright">
 <div class="containerrightfixed">
 <h1>Methods/Properties</h1>

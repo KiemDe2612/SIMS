@@ -1,0 +1,149 @@
+Summary
+  Generated on: 12/11/2026 - 2:49:54 PM
+  Coverage date: 12/11/2026 - 2:49:52 PM
+  Parser: Cobertura
+  Assemblies: 5
+  Classes: 119
+  Files: 94
+  Line coverage: 84.1%
+  Covered lines: 3031
+  Uncovered lines: 570
+  Coverable lines: 3601
+  Total lines: 6990
+  Branch coverage: 71% (1366 of 1922)
+  Covered branches: 1366
+  Total branches: 1922
+  Method coverage: 91.9% (489 of 532)
+  Full method coverage: 84.7% (451 of 532)
+  Covered methods: 489
+  Fully covered methods: 451
+  Total methods: 532
+
+SIMS.Application                                                       98.3%
+  SIMS.Application.DTOs.AvailableCourseDto                              100%
+  SIMS.Application.DTOs.CourseDto                                       100%
+  SIMS.Application.DTOs.CourseGradeDto                                  100%
+  SIMS.Application.DTOs.CourseGradeUpdateDto                            100%
+  SIMS.Application.DTOs.CourseStatistics                                100%
+  SIMS.Application.DTOs.CreateCourseDto                                 100%
+  SIMS.Application.DTOs.CreateStudentDto                                100%
+  SIMS.Application.DTOs.ExportResult                                    100%
+  SIMS.Application.DTOs.GradeBucket                                     100%
+  SIMS.Application.DTOs.GradesImportedEvent                             100%
+  SIMS.Application.DTOs.GradeSummary                                    100%
+  SIMS.Application.DTOs.ImportError                                     100%
+  SIMS.Application.DTOs.ImportResult                                    100%
+  SIMS.Application.DTOs.MyGradeDto                                      100%
+  SIMS.Application.DTOs.MyProfileDto                                    100%
+  SIMS.Application.DTOs.PagedResult<T>                                  100%
+  SIMS.Application.DTOs.PageRequest                                     100%
+  SIMS.Application.DTOs.RankedStudent                                   100%
+  SIMS.Application.DTOs.SemesterOption                                  100%
+  SIMS.Application.DTOs.SemesterStatistics                              100%
+  SIMS.Application.DTOs.StudentDto                                      100%
+  SIMS.Application.DTOs.StudentImportRow                               88.8%
+  SIMS.Application.DTOs.UpdateCourseDto                                 100%
+  SIMS.Application.DTOs.UpdateStudentDto                                100%
+  SIMS.Application.Interfaces.CourseListQuery                           100%
+  SIMS.Application.Interfaces.CreateUserRequest                         100%
+  SIMS.Application.Interfaces.EnrollmentCreatedEvent                   77.7%
+  SIMS.Application.Interfaces.GpaCalculationResult                      100%
+  SIMS.Application.Interfaces.GradeItem                                 100%
+  SIMS.Application.Interfaces.StudentListQuery                          100%
+  SIMS.Application.Services.CourseService                               100%
+  SIMS.Application.Services.FacultyService                              100%
+  SIMS.Application.Services.Grading.AcademicStatisticsService           100%
+  SIMS.Application.Services.Grading.GradeImportService                 97.2%
+  SIMS.Application.Services.Grading.GradeSummaryCalculator              100%
+  SIMS.Application.Services.Import.CsvParser                            100%
+  SIMS.Application.Services.Import.StudentImportService                 100%
+  SIMS.Application.Services.Observers.AuditLogEnrollmentObserver        100%
+  SIMS.Application.Services.Observers.AuditLogGradeObserver             100%
+  SIMS.Application.Services.Observers.EnrollmentSubject                87.5%
+  SIMS.Application.Services.Observers.NotificationEnrollmentObserver    100%
+  SIMS.Application.Services.Queries.RepositoryCourseQueryService        100%
+  SIMS.Application.Services.Queries.RepositoryStudentQueryService       100%
+  SIMS.Application.Services.Strategies.FourPointStrategy               93.5%
+  SIMS.Application.Services.Strategies.LetterGradeStrategy             97.5%
+  SIMS.Application.Services.Strategies.TenPointStrategy                91.6%
+  SIMS.Application.Services.StudentPortalService                       99.2%
+  SIMS.Application.Services.StudentService                              100%
+  SIMS.Application.Services.TranscriptService                           100%
+  SIMS.Application.Services.UserFactory                                88.5%
+
+SIMS.Domain                                                             100%
+  SIMS.Domain.Entities.AcademicRecord                                   100%
+  SIMS.Domain.Entities.AppUser                                          100%
+  SIMS.Domain.Entities.AuditLog                                         100%
+  SIMS.Domain.Entities.BaseEntity                                       100%
+  SIMS.Domain.Entities.Course                                           100%
+  SIMS.Domain.Entities.Department                                       100%
+  SIMS.Domain.Entities.Enrollment                                       100%
+  SIMS.Domain.Entities.Faculty                                          100%
+  SIMS.Domain.Entities.Semester                                         100%
+  SIMS.Domain.Entities.Student                                          100%
+
+SIMS.Infrastructure                                                    68.4%
+  SIMS.Infrastructure.Exporters.CsvExporter                             100%
+  SIMS.Infrastructure.Exporters.ExcelExporter                          70.5%
+  SIMS.Infrastructure.Exporters.PdfExporter                            87.9%
+  SIMS.Infrastructure.Exporters.StudentTranscriptItem                     0%
+  SIMS.Infrastructure.Repositories.CachingStudentRepository            86.2%
+  SIMS.Infrastructure.Repositories.CsvRepository<T>                    98.8%
+  SIMS.Infrastructure.Repositories.CsvRepositoryFactory                88.8%
+  SIMS.Infrastructure.Repositories.CsvUnitOfWork                       81.9%
+  SIMS.Infrastructure.Repositories.SoftDeleteRepository<T>             95.2%
+  SIMS.Infrastructure.Services.ExportService                           38.1%
+
+SIMS.Persistence                                                       97.2%
+  SIMS.Persistence.Data.ApplicationDbContext                            100%
+  SIMS.Persistence.Data.CsvDataSeeder                                   100%
+  SIMS.Persistence.Data.DbInitializer                                   100%
+  SIMS.Persistence.Data.LargeDatasetOptions                             100%
+  SIMS.Persistence.Data.LargeDatasetSeeder                             97.8%
+  SIMS.Persistence.Queries.CourseQueryService                          90.6%
+  SIMS.Persistence.Queries.LikePattern                                  100%
+  SIMS.Persistence.Queries.StudentQueryService                          100%
+  SIMS.Persistence.Repositories.GenericRepository<T>                   92.3%
+  SIMS.Persistence.Repositories.UnitOfWork                             85.1%
+
+SIMS.Web                                                               74.6%
+  AspNetCoreGeneratedDocument.Areas_Identity_Pages__ViewStart             0%
+  AspNetCoreGeneratedDocument.Views__ViewStart                          100%
+  AspNetCoreGeneratedDocument.Views_Courses_Create                      100%
+  AspNetCoreGeneratedDocument.Views_Courses_Edit                          0%
+  AspNetCoreGeneratedDocument.Views_Courses_Index                      91.3%
+  AspNetCoreGeneratedDocument.Views_Faculty_CourseGrades                100%
+  AspNetCoreGeneratedDocument.Views_Faculty_ImportGrades                100%
+  AspNetCoreGeneratedDocument.Views_Faculty_Index                       100%
+  AspNetCoreGeneratedDocument.Views_Home_Index                         93.9%
+  AspNetCoreGeneratedDocument.Views_Home_Privacy                          0%
+  AspNetCoreGeneratedDocument.Views_Reports__SummaryCards               100%
+  AspNetCoreGeneratedDocument.Views_Reports_Course                      100%
+  AspNetCoreGeneratedDocument.Views_Reports_Index                         0%
+  AspNetCoreGeneratedDocument.Views_Reports_Semester                   86.6%
+  AspNetCoreGeneratedDocument.Views_Shared__Layout                      100%
+  AspNetCoreGeneratedDocument.Views_Shared__LoginPartial                100%
+  AspNetCoreGeneratedDocument.Views_Shared__Pager                       100%
+  AspNetCoreGeneratedDocument.Views_Shared_Error                          0%
+  AspNetCoreGeneratedDocument.Views_StudentPortal_MyGrades             82.8%
+  AspNetCoreGeneratedDocument.Views_StudentPortal_Profile              88.2%
+  AspNetCoreGeneratedDocument.Views_StudentPortal_Registration         91.3%
+  AspNetCoreGeneratedDocument.Views_Students_Create                     100%
+  AspNetCoreGeneratedDocument.Views_Students_Edit                       100%
+  AspNetCoreGeneratedDocument.Views_Students_Import                     100%
+  AspNetCoreGeneratedDocument.Views_Students_Index                      100%
+  SIMS.Web.Controllers.CoursesController                               18.8%
+  SIMS.Web.Controllers.FacultyController                               58.8%
+  SIMS.Web.Controllers.HomeController                                   100%
+  SIMS.Web.Controllers.ReportsController                               84.1%
+  SIMS.Web.Controllers.StudentPortalController                         38.8%
+  SIMS.Web.Controllers.StudentsController                                85%
+  SIMS.Web.Models.CourseListViewModel                                   100%
+  SIMS.Web.Models.CourseReportViewModel                                 100%
+  SIMS.Web.Models.ErrorViewModel                                          0%
+  SIMS.Web.Models.RecentEnrollment                                      100%
+  SIMS.Web.Models.ReportCourseItem                                        0%
+  SIMS.Web.Models.ScaleOption                                           100%
+  SIMS.Web.Models.SemesterReportViewModel                               100%
+  SIMS.Web.Models.StudentListViewModel                                  100%

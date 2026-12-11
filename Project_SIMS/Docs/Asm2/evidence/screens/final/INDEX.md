@@ -54,19 +54,24 @@ The `test-370-terminal.png` / `coverage-370-html.png` images are the earlier run
 
 ## BC00333: ảnh bổ sung (11/12/2026)
 
-Chụp bằng Microsoft Edge headless, viewport 1366x768, từ app chạy local (http://localhost:5187) trên database LocalDB mới `SIMS_Shots_Final`. Ảnh web là toàn trang nên có ảnh cao hơn 768 px; không có thanh địa chỉ. Ảnh không chỉnh sửa. Code lúc chụp: commit 441d33f cộng bản sửa DEF-002, DEF-003 chưa commit.
+Chụp bằng Microsoft Edge headless, viewport 1366x768, từ app chạy local (http://localhost:5187) trên database LocalDB mới `SIMS_Shots_Final2`. Ảnh web là toàn trang nên có ảnh cao hơn 768 px; không có thanh địa chỉ. Ảnh không chỉnh sửa. Code lúc chụp: commit bd2e944 cộng bản sửa DEF-004 đến DEF-007 chưa commit (chụp 13:54-14:18; ảnh GitHub Actions là của commit bd2e944).
 
 | Tên file | Mô tả | URL / cửa sổ | Vai trò | Ngày giờ | Trạng thái |
 |---|---|---|---|---|---|
-| BC00333-login-wrong-password.png | Đăng nhập admin@sims.com với mật khẩu cố ý sai | /Identity/Account/Login | Chưa đăng nhập | 2026-12-11 13:21 | Báo "Invalid login attempt." |
-| BC00333-student-create-form.png | Form thêm sinh viên đã điền | /Students/Create | Administrator | 2026-12-11 13:21 | Đạt |
-| BC00333-student-create-result.png | Kết quả thêm sinh viên SE90001 | /Students | Administrator | 2026-12-11 13:21 | "Student created successfully!" |
-| BC00333-student-edit-form.png | Form sửa sinh viên SE11111 | /Students/Edit/{id} | Administrator | 2026-12-11 13:21 | Đạt |
-| BC00333-student-edit-result.png | Kết quả sửa sinh viên | /Students | Administrator | 2026-12-11 13:21 | "Student updated successfully!" |
-| BC00333-course-list.png | Danh sách môn học | /Courses | Administrator | 2026-12-11 13:21 | Đạt |
-| BC00333-course-create-form.png | Form thêm môn SWE301 | /Courses/Create | Administrator | 2026-12-11 13:22 | Đạt |
-| BC00333-course-create-result.png | Kết quả thêm môn | /Courses | Administrator | 2026-12-11 13:22 | "Course created successfully!" |
-| BC00333-student-registration-before.png | Trước khi đăng ký môn | /StudentPortal/Registration | Student | 2026-12-11 13:22 | Đạt |
-| BC00333-student-registration-after.png | Sau khi đăng ký môn | /StudentPortal/Registration | Student | 2026-12-11 13:22 | "Course registration successful!" |
-| BC00333-access-denied.png | Student mở trang của Admin (/Students) | /Identity/Account/AccessDenied | Student | 2026-12-11 13:22 | Bị chặn: Access denied |
-| BC00333-coverage-html.png | Trang đầu ReportGenerator: line 82.1% (2918/3551), branch 69.4% (1316/1896) | Evidence/final/coverage-report/index.html (mở file) | Không | 2026-12-11 13:22 | Đạt |
+| BC00333-login-wrong-password.png | Đăng nhập admin@sims.com với mật khẩu cố ý sai | /Identity/Account/Login | Chưa đăng nhập | 2026-12-11 13:55 | Báo "Invalid login attempt." |
+| BC00333-student-create-form.png | Form thêm sinh viên đã điền | /Students/Create | Administrator | 2026-12-11 13:55 | Đạt |
+| BC00333-student-create-result.png | Kết quả thêm sinh viên SE90001 | /Students | Administrator | 2026-12-11 13:55 | "Student created successfully!" |
+| BC00333-student-edit-form.png | Form sửa sinh viên SE11111 | /Students/Edit/{id} | Administrator | 2026-12-11 13:55 | Đạt |
+| BC00333-student-edit-result.png | Kết quả sửa sinh viên | /Students | Administrator | 2026-12-11 13:55 | "Student updated successfully!" |
+| BC00333-course-list.png | Danh sách môn học | /Courses | Administrator | 2026-12-11 13:55 | Đạt |
+| BC00333-course-create-form.png | Form thêm môn SWE301 | /Courses/Create | Administrator | 2026-12-11 13:55 | Đạt |
+| BC00333-course-create-result.png | Kết quả thêm môn | /Courses | Administrator | 2026-12-11 13:55 | "Course created successfully!" |
+| BC00333-student-registration-before.png | Trước khi đăng ký môn | /StudentPortal/Registration | Student | 2026-12-11 13:55 | Đạt |
+| BC00333-student-registration-after.png | Sau khi đăng ký môn | /StudentPortal/Registration | Student | 2026-12-11 13:55 | "Course registration successful!" |
+| BC00333-access-denied.png | Student mở trang của Admin (/Students) | /Identity/Account/AccessDenied | Student | 2026-12-11 13:55 | Bị chặn: Access denied |
+| BC00333-coverage-html.png | Trang đầu ReportGenerator: line 84.1% (3031/3601), branch 71% (1366 of 1922) | Evidence/final/coverage-report/index.html (mở file) | Không | 2026-12-11 14:17 | Đạt |
+| BC00333-dashboard-admin.png | Dashboard, biểu đồ theo dữ liệu thật | / | Administrator | 2026-12-11 14:17 | Đạt |
+| BC00333-dashboard-faculty.png | Dashboard của giảng viên | / | Faculty | 2026-12-11 14:17 | Đạt |
+| BC00333-dashboard-student.png | Dashboard của sinh viên | / | Student | 2026-12-11 14:17 | Đạt |
+| BC00333-test-terminal.png | Kết quả dotnet test: 417 đạt, 0 trượt | Cửa sổ console | Không | 2026-12-11 | Đạt |
+| BC00333-github-actions.png | Lượt chạy GitHub Actions của bd2e944: success | github.com/KiemDe2612/SIMS/actions (xem không đăng nhập) | Không | 2026-12-11 | Đạt |

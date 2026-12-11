@@ -1,23 +1,23 @@
 Summary
-  Generated on: 12/11/2026 - 1:13:56 PM
-  Coverage date: 12/11/2026 - 1:13:50 PM
+  Generated on: 12/11/2026 - 2:16:39 PM
+  Coverage date: 12/11/2026 - 2:16:33 PM
   Parser: Cobertura
   Assemblies: 5
-  Classes: 118
-  Files: 93
-  Line coverage: 82.1%
-  Covered lines: 2918
-  Uncovered lines: 633
-  Coverable lines: 3551
-  Total lines: 6927
-  Branch coverage: 69.4% (1316 of 1896)
-  Covered branches: 1316
-  Total branches: 1896
-  Method coverage: 90.9% (480 of 528)
-  Full method coverage: 84% (444 of 528)
-  Covered methods: 480
-  Fully covered methods: 444
-  Total methods: 528
+  Classes: 119
+  Files: 94
+  Line coverage: 84.1%
+  Covered lines: 3031
+  Uncovered lines: 570
+  Coverable lines: 3601
+  Total lines: 6990
+  Branch coverage: 71% (1366 of 1922)
+  Covered branches: 1366
+  Total branches: 1922
+  Method coverage: 91.9% (489 of 532)
+  Full method coverage: 84.7% (451 of 532)
+  Covered methods: 489
+  Fully covered methods: 451
+  Total methods: 532
 
 SIMS.Application                                                       98.3%
   SIMS.Application.DTOs.AvailableCourseDto                              100%
@@ -83,12 +83,12 @@ SIMS.Domain                                                             100%
   SIMS.Domain.Entities.Semester                                         100%
   SIMS.Domain.Entities.Student                                          100%
 
-SIMS.Infrastructure                                                    68.1%
+SIMS.Infrastructure                                                    68.4%
   SIMS.Infrastructure.Exporters.CsvExporter                             100%
   SIMS.Infrastructure.Exporters.ExcelExporter                          70.5%
   SIMS.Infrastructure.Exporters.PdfExporter                            87.9%
   SIMS.Infrastructure.Exporters.StudentTranscriptItem                     0%
-  SIMS.Infrastructure.Repositories.CachingStudentRepository            85.4%
+  SIMS.Infrastructure.Repositories.CachingStudentRepository            86.2%
   SIMS.Infrastructure.Repositories.CsvRepository<T>                    98.8%
   SIMS.Infrastructure.Repositories.CsvRepositoryFactory                88.8%
   SIMS.Infrastructure.Repositories.CsvUnitOfWork                       81.9%
@@ -107,7 +107,7 @@ SIMS.Persistence                                                       97.2%
   SIMS.Persistence.Repositories.GenericRepository<T>                   92.3%
   SIMS.Persistence.Repositories.UnitOfWork                             85.1%
 
-SIMS.Web                                                               66.6%
+SIMS.Web                                                               74.6%
   AspNetCoreGeneratedDocument.Areas_Identity_Pages__ViewStart             0%
   AspNetCoreGeneratedDocument.Views__ViewStart                          100%
   AspNetCoreGeneratedDocument.Views_Courses_Create                      100%
@@ -116,13 +116,13 @@ SIMS.Web                                                               66.6%
   AspNetCoreGeneratedDocument.Views_Faculty_CourseGrades                100%
   AspNetCoreGeneratedDocument.Views_Faculty_ImportGrades                100%
   AspNetCoreGeneratedDocument.Views_Faculty_Index                       100%
-  AspNetCoreGeneratedDocument.Views_Home_Index                          100%
+  AspNetCoreGeneratedDocument.Views_Home_Index                         93.9%
   AspNetCoreGeneratedDocument.Views_Home_Privacy                          0%
   AspNetCoreGeneratedDocument.Views_Reports__SummaryCards               100%
   AspNetCoreGeneratedDocument.Views_Reports_Course                      100%
   AspNetCoreGeneratedDocument.Views_Reports_Index                         0%
   AspNetCoreGeneratedDocument.Views_Reports_Semester                   86.6%
-  AspNetCoreGeneratedDocument.Views_Shared__Layout                     79.1%
+  AspNetCoreGeneratedDocument.Views_Shared__Layout                      100%
   AspNetCoreGeneratedDocument.Views_Shared__LoginPartial                100%
   AspNetCoreGeneratedDocument.Views_Shared__Pager                       100%
   AspNetCoreGeneratedDocument.Views_Shared_Error                          0%
@@ -130,7 +130,7 @@ SIMS.Web                                                               66.6%
   AspNetCoreGeneratedDocument.Views_StudentPortal_Profile              88.2%
   AspNetCoreGeneratedDocument.Views_StudentPortal_Registration         91.3%
   AspNetCoreGeneratedDocument.Views_Students_Create                     100%
-  AspNetCoreGeneratedDocument.Views_Students_Edit                         0%
+  AspNetCoreGeneratedDocument.Views_Students_Edit                       100%
   AspNetCoreGeneratedDocument.Views_Students_Import                     100%
   AspNetCoreGeneratedDocument.Views_Students_Index                      100%
   SIMS.Web.Controllers.CoursesController                               18.8%
@@ -138,10 +138,11 @@ SIMS.Web                                                               66.6%
   SIMS.Web.Controllers.HomeController                                   100%
   SIMS.Web.Controllers.ReportsController                               84.1%
   SIMS.Web.Controllers.StudentPortalController                         38.8%
-  SIMS.Web.Controllers.StudentsController                              46.2%
+  SIMS.Web.Controllers.StudentsController                                85%
   SIMS.Web.Models.CourseListViewModel                                   100%
   SIMS.Web.Models.CourseReportViewModel                                 100%
   SIMS.Web.Models.ErrorViewModel                                          0%
+  SIMS.Web.Models.RecentEnrollment                                      100%
   SIMS.Web.Models.ReportCourseItem                                        0%
   SIMS.Web.Models.ScaleOption                                           100%
   SIMS.Web.Models.SemesterReportViewModel                               100%

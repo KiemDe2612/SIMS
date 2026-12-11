@@ -1,6 +1,6 @@
 # Coverage: dòng chưa chạy (commit 441d33f, coverlet.runsettings của lần chạy 317)
 
-Nguồn: `coverage.cobertura.xml` của lần chạy 410 test (410 đạt) lúc 13:11 ngày 11/12/2026 (2918/3551 dòng, 1329/1916 nhánh), commit 441d33f cộng bản sửa DEF-002, DEF-003 và 5 file test chưa commit.
+Nguồn: `coverage.cobertura.xml` của lần chạy 417 test (417 đạt) lúc 14:13 ngày 11/12/2026 (3031/3601 dòng, 1383/1946 nhánh), commit bd2e944 cộng thay đổi chưa commit.
 
 ## 1. 16 dòng đã kiểm chứng ở bản cũ: vẫn CHƯA chạy (hits = 0)
 
@@ -21,7 +21,7 @@ Ba dòng cuối là thuộc tính record không được đọc, không phải n
 | File | Dòng chưa chạy / tổng | Vì sao chưa test | Test nên thêm |
 |---|---|---|---|
 | `ExportService.cs` | 243 / 393 | Không test nào gọi `ExportCoursesAsync`, `ExportEnrollmentsBySemesterAsync`, `ExportCourseGradesAsync` (0 dòng chạy). | Unit test cho 3 phương thức này, có dữ liệu thật trong mock và cả CSV, Excel, PDF. |
-| `StudentsController.cs` | 72 / 134 | Integration test gọi danh sách, Export, Import và tạo sinh viên hợp lệ; `Edit`, `Delete` chưa được gọi. | Integration test Admin sửa, xóa sinh viên và tạo không hợp lệ. |
+| `StudentsController.cs` | 20 / 134 | Integration test gọi danh sách, Export, Import, tạo, sửa và xóa sinh viên hợp lệ. | Test dữ liệu không hợp lệ, xóa sinh viên đang có môn học. |
 | `CoursesController.cs` | 82 / 101 | Integration test chỉ mở `/Courses`; `Edit`, `Delete` và 3 action export chưa chạy. | Integration test CRUD môn học và 3 endpoint export. |
 | `StudentPortalController.cs` | 41 / 67 | Integration test chỉ mở `Profile`; `Enroll`, `Drop` và 2 action export chưa chạy. | Integration test sinh viên đăng ký, hủy môn và tải bảng điểm. |
 | `FacultyController.cs` | 37 / 90 | `ExportGrades` chưa được gọi qua HTTP; `SaveGrades` và các nhánh kiểm tra file upload mới chạy một phần. | Integration test lưu điểm, xuất bảng điểm, upload sai định dạng hoặc file rỗng. |
