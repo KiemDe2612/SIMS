@@ -1,0 +1,17 @@
+
+/* ===== BC00698 · "Sunset Bold": orange gradient header, sharp corners ===== */
+:root { --radius-sm: 0.2rem; --radius-md: 0.3rem; --radius-lg: 0.4rem; }
+body { background: #fbf7f4; }
+h1, h2, h3, .page-title, .card-title { font-family: Cambria, "Segoe UI", serif; letter-spacing: 0; }
+.app-header { background: linear-gradient(90deg, #7c2d12, #c2410c 55%, #ea7a1f); border-bottom: 0; }
+.app-header .app-brand, .app-header .app-header-user, .app-header .app-header-user a, .app-header .app-header-user button, .app-header .user-name { color: #fff !important; }
+.app-header .app-brand-logo { background: #fff; color: var(--sims-primary); }
+.app-header .role-badge { background: #fff; color: var(--sims-primary-active); }
+.app-sidebar { background: #fff7ed !important; border-right: 1px solid #fed7aa !important; }
+.sidebar-link { border-left: 4px solid transparent; }
+.sidebar-link.active { background: #fff; color: var(--sims-primary-active); border-left-color: var(--sims-primary); }
+.page-header { border-bottom: 2px solid #fed7aa; padding-bottom: 0.9rem; }
+.card { border-top: 4px solid var(--sims-primary); }
+.table > thead th { background: #431407; color: #ffedd5; border-bottom: 0; }
+.stat-card { border-left-width: 6px; }
+.app-footer { background: #431407; color: #ffedd5; border-top: 0; }

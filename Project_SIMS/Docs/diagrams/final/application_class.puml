@@ -1,0 +1,339 @@
+@startuml application_class
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #FFFFFF
+skinparam ArrowColor #444444
+left to right direction
+
+title SIMS.Application - services, interfaces and DTOs (final: only what exists in source)
+
+' Source of truth: SIMS.Application/{Interfaces,Services,DTOs}/*.cs (main @ 1c3894a).
+' Implementations that live in other projects are drawn in their own package:
+'   ExportService (SIMS.Infrastructure), StudentQueryService / CourseQueryService (SIMS.Persistence).
+' AutoMapper and FluentValidation are referenced in SIMS.Application.csproj but never used in code, so they are not drawn.
+
+package "SIMS.Application.Interfaces" as Ifaces #F4F8FB {
+    interface IStudentService {
+        + GetAllStudentsAsync() : Task<IEnumerable<StudentDto>>
+        + GetStudentByIdAsync(id) : Task<StudentDto?>
+        + CreateStudentAsync(dto) : Task<bool>
+        + UpdateStudentAsync(dto) : Task<bool>
+        + DeleteStudentAsync(id) : Task<bool>
+        + GetDepartmentsAsync() : Task<IEnumerable<Department>>
+    }
+    interface ICourseService {
+        + GetAllCoursesAsync() : Task<IEnumerable<CourseDto>>
+        + GetCourseByIdAsync(id) : Task<Course?>
+        + CreateCourseAsync(dto) : Task<bool>
+        + UpdateCourseAsync(dto) : Task<bool>
+        + DeleteCourseAsync(id) : Task<bool>
+        + GetDepartmentsAsync() : Task<IEnumerable<Department>>
+        + GetFacultiesAsync() : Task<IEnumerable<Faculty>>
+    }
+    interface IFacultyService {
+        + GetAssignedCoursesAsync(userId) : Task<IEnumerable<Course>>
+        + GetCourseByIdAsync(courseId) : Task<Course?>
+        + GetCourseGradesAsync(courseId) : Task<IEnumerable<CourseGradeDto>>
+        + UpdateGradesAsync(updates) : Task
+        + CanManageCourseAsync(userId, isAdministrator, courseId) : Task<bool>
+    }
+    interface IStudentPortalService {
+        + GetStudentEntityByUserIdAsync(userId) : Task<Student?>
+        + GetMyProfileAsync(userId) : Task<MyProfileDto?>
+        + GetAvailableCoursesAsync(userId) : Task<IEnumerable<AvailableCourseDto>>
+        + EnrollInCourseAsync(userId, courseId) : Task<bool>
+        + DropCourseAsync(userId, courseId) : Task<bool>
+        + GetMyGradesAsync(userId) : Task<IEnumerable<MyGradeDto>>
+    }
+    interface ITranscriptService {
+        + CurrentStrategy : IGpaCalculationStrategy
+        + SetStrategy(strategy) : void
+        + Calculate(semesterId, allGrades) : GpaCalculationResult
+        + CalculateStudentTranscriptAsync(studentId, currentSemesterId?) : Task<GpaCalculationResult>
+    }
+    interface IAcademicStatisticsService {
+        + GetSemestersAsync() : Task<IReadOnlyList<SemesterOption>>
+        + GetCourseStatisticsAsync(courseId, semesterId?) : Task<CourseStatistics?>
+        + GetSemesterStatisticsAsync(semesterId, strategy, topN) : Task<SemesterStatistics?>
+    }
+    interface IStudentImportService {
+        + ImportAsync(csv, cancellationToken) : Task<ImportResult>
+    }
+    interface IGradeImportService {
+        + ImportAsync(courseId, actorUserId, actorIsAdministrator, csv, cancellationToken) : Task<ImportResult>
+    }
+    interface IUserFactory {
+        + CreateUser(request) : AppUser
+        + CreateUserWithRoleAsync(request) : Task<(IdentityResult, AppUser?)>
+    }
+    interface IExportService {
+        + ExportStudentsAsync(userId, format) : Task<ExportResult>
+        + ExportCoursesAsync(userId, format) : Task<ExportResult>
+        + ExportEnrollmentsBySemesterAsync(userId, semesterId?, format) : Task<ExportResult>
+        + ExportCourseGradesAsync(userId, courseId, format) : Task<ExportResult>
+        + ExportFacultyCourseGradesAsync(facultyUserId, courseId, format) : Task<ExportResult>
+        + ExportStudentGradesAsync(studentUserId, format) : Task<ExportResult>
+        + ExportStudentEnrollmentsAsync(studentUserId, format) : Task<ExportResult>
+    }
+    interface IStudentQueryService {
+        + GetPageAsync(query, cancellationToken) : Task<PagedResult<StudentDto>>
+    }
+    interface ICourseQueryService {
+        + GetPageAsync(query, cancellationToken) : Task<PagedResult<CourseDto>>
+    }
+    interface IGpaCalculationStrategy {
+        + ScaleName : string
+        + ConvertGrade(gradeOn10Scale) : double
+        + CalculateGpa(semesterGrades) : double
+        + CalculateCpa(allGrades) : double
+        + DetermineAcademicStatus(cpa) : string
+    }
+    interface IEnrollmentSubject {
+        + Attach(observer) : void
+        + Detach(observer) : void
+        + NotifyAsync(eventData) : Task
+    }
+    interface IEnrollmentObserver {
+        + OnEnrollmentCreatedAsync(eventData) : Task
+    }
+    interface IGradeObserver {
+        + OnGradesImportedAsync(eventData) : Task
+    }
+}
+
+package "SIMS.Application.Services" as Svcs #F6FBF4 {
+    class StudentService
+    class CourseService
+    class FacultyService
+    class StudentPortalService
+    class TranscriptService {
+        - _strategy : IGpaCalculationStrategy
+    }
+    class UserFactory
+    class StudentImportService
+    class AcademicStatisticsService
+    class GradeImportService
+    class EnrollmentSubject {
+        + Observers : IReadOnlyList<IEnrollmentObserver>
+    }
+    class FourPointStrategy
+    class LetterGradeStrategy {
+        + ToLetter(gradeOn10Scale) : string
+    }
+    class TenPointStrategy
+    class AuditLogEnrollmentObserver
+    class NotificationEnrollmentObserver
+    class AuditLogGradeObserver
+    class GradeSummaryCalculator <<static>>
+    class CsvParser <<static>>
+}
+
+package "Implemented in other projects" as Others #FBF6F0 {
+    class "ExportService\n(SIMS.Infrastructure)" as ExportService
+    class "StudentQueryService\n(SIMS.Persistence)" as StudentQueryService
+    class "CourseQueryService\n(SIMS.Persistence)" as CourseQueryService
+}
+
+package "SIMS.Application.DTOs" as Dtos #FFFBEA {
+    class StudentDto {
+        + Id : Guid
+        + StudentId : string
+        + FirstName : string
+        + LastName : string
+        + Email : string
+        + DateOfBirth : DateTime
+        + Address : string
+        + DepartmentId : Guid
+        + DepartmentName : string
+    }
+    class CreateStudentDto {
+        + StudentId, FirstName, LastName, Email : string
+        + DateOfBirth : DateTime
+        + Address : string
+        + DepartmentId : Guid
+        + UserId : string
+    }
+    class UpdateStudentDto {
+        + Id : Guid
+        + FirstName, LastName, Address : string
+        + DateOfBirth : DateTime
+        + DepartmentId : Guid
+    }
+    class CourseDto {
+        + Id : Guid
+        + Code, Title : string
+        + Credits : int
+        + DepartmentName, AssignedFacultyName : string
+    }
+    class CreateCourseDto {
+        + Code, Title, Description : string
+        + Credits : int
+        + DepartmentId : Guid
+        + AssignedFacultyId, PrerequisiteCourseId : Guid?
+    }
+    class UpdateCourseDto {
+        + Id : Guid
+        + Title, Description : string
+        + Credits : int
+        + DepartmentId : Guid
+        + AssignedFacultyId, PrerequisiteCourseId : Guid?
+    }
+    class CourseGradeDto {
+        + EnrollmentId, StudentId : Guid
+        + StudentCode, StudentName : string
+        + Grade : double?
+    }
+    class CourseGradeUpdateDto {
+        + EnrollmentId : Guid
+        + Grade : double?
+    }
+    class MyProfileDto {
+        + StudentId, FullName, Email : string
+        + DepartmentName, Address : string
+        + DateOfBirth : DateTime
+    }
+    class AvailableCourseDto {
+        + CourseId : Guid
+        + Code, Title, DepartmentName : string
+        + Credits : int
+        + IsEnrolled : bool
+    }
+    class MyGradeDto {
+        + CourseCode, CourseTitle, SemesterName : string
+        + Credits : int
+        + Grade : double?
+    }
+    class ExportResult {
+        + FileContents : byte[]
+        + ContentType, FileName : string
+    }
+    enum ExportFormat {
+        Csv
+        Excel
+        Pdf
+    }
+    class PageRequest <<record>> {
+        + Page, PageSize : int
+        + Skip : int
+    }
+    class "PagedResult<T>" as PagedResult <<record>> {
+        + Items : IReadOnlyList<T>
+        + Page, PageSize, TotalCount : int
+        + TotalPages : int
+    }
+    class StudentListQuery <<record>> {
+        + Search, Sort : string?
+        + DepartmentId : Guid?
+        + Page, PageSize : int
+    }
+    class CourseListQuery <<record>> {
+        + Search, Sort : string?
+        + DepartmentId : Guid?
+        + Page, PageSize : int
+    }
+    class ImportResult <<record>> {
+        + Total, Imported, Skipped : int
+        + Errors : IReadOnlyList<ImportError>
+    }
+    class ImportError <<record>>
+    class StudentImportRow <<record>>
+    class CourseStatistics <<record>>
+    class SemesterStatistics <<record>>
+    class GradeSummary <<record>>
+    class GradeBucket <<record>>
+    class RankedStudent <<record>>
+    class SemesterOption <<record>>
+    class GradesImportedEvent <<record>>
+    class GradeItem <<record>>
+    class GpaCalculationResult <<record>>
+    class EnrollmentCreatedEvent <<record>>
+    class CreateUserRequest {
+        + Identifier, FirstName, LastName : string
+        + Email, Password : string?
+        + Role : string
+    }
+}
+
+
+' --- implementations ---
+IStudentService <|.. StudentService
+ICourseService <|.. CourseService
+IFacultyService <|.. FacultyService
+IStudentPortalService <|.. StudentPortalService
+ITranscriptService <|.. TranscriptService
+IUserFactory <|.. UserFactory
+IStudentImportService <|.. StudentImportService
+IAcademicStatisticsService <|.. AcademicStatisticsService
+IGradeImportService <|.. GradeImportService
+IEnrollmentSubject <|.. EnrollmentSubject
+IGpaCalculationStrategy <|.. FourPointStrategy
+IGpaCalculationStrategy <|.. LetterGradeStrategy
+IGpaCalculationStrategy <|.. TenPointStrategy
+IEnrollmentObserver <|.. AuditLogEnrollmentObserver
+IEnrollmentObserver <|.. NotificationEnrollmentObserver
+IGradeObserver <|.. AuditLogGradeObserver
+IExportService <|.. ExportService
+IStudentQueryService <|.. StudentQueryService
+ICourseQueryService <|.. CourseQueryService
+
+' --- constructor dependencies (private readonly fields) ---
+StudentPortalService --> IEnrollmentSubject : optional
+GradeImportService --> IGradeObserver : IEnumerable
+EnrollmentSubject o--> IEnrollmentObserver
+TranscriptService --> IGpaCalculationStrategy
+UserFactory ..> CreateUserRequest
+
+' --- DTOs used by the interfaces ---
+IStudentService ..> StudentDto
+IStudentService ..> CreateStudentDto
+IStudentService ..> UpdateStudentDto
+ICourseService ..> CourseDto
+ICourseService ..> CreateCourseDto
+ICourseService ..> UpdateCourseDto
+IFacultyService ..> CourseGradeDto
+IFacultyService ..> CourseGradeUpdateDto
+IStudentPortalService ..> MyProfileDto
+IStudentPortalService ..> AvailableCourseDto
+IStudentPortalService ..> MyGradeDto
+IExportService ..> ExportResult
+IExportService ..> ExportFormat
+IStudentQueryService ..> StudentListQuery
+IStudentQueryService ..> PagedResult
+ICourseQueryService ..> CourseListQuery
+ICourseQueryService ..> PagedResult
+IStudentImportService ..> ImportResult
+IGradeImportService ..> ImportResult
+ImportResult *-- ImportError
+IAcademicStatisticsService ..> CourseStatistics
+IAcademicStatisticsService ..> SemesterStatistics
+IAcademicStatisticsService ..> SemesterOption
+CourseStatistics *-- GradeSummary
+SemesterStatistics *-- GradeSummary
+SemesterStatistics *-- RankedStudent
+GradeSummary *-- GradeBucket
+ITranscriptService ..> GpaCalculationResult
+ITranscriptService ..> GradeItem
+IEnrollmentObserver ..> EnrollmentCreatedEvent
+IGradeObserver ..> GradesImportedEvent
+StudentImportService ..> StudentImportRow
+StudentImportService ..> CsvParser
+GradeImportService ..> CsvParser
+AcademicStatisticsService ..> GradeSummaryCalculator
+StudentQueryService ..> PageRequest
+CourseQueryService ..> PageRequest
+
+note as N_Uow
+  Dependency on IUnitOfWork (constructor + private readonly field), arrows omitted for readability:
+  StudentService, CourseService, FacultyService, StudentPortalService, TranscriptService,
+  StudentImportService, AcademicStatisticsService, GradeImportService,
+  AuditLogEnrollmentObserver, AuditLogGradeObserver, ExportService (SIMS.Infrastructure).
+  They reach the data only through IUnitOfWork.Repository<T>() and CompleteAsync().
+  UserFactory uses UserManager<AppUser> (ASP.NET Core Identity) instead;
+  NotificationEnrollmentObserver, FourPoint/LetterGrade/TenPoint strategies and
+  EnrollmentSubject do not use IUnitOfWork.
+end note
+@enduml

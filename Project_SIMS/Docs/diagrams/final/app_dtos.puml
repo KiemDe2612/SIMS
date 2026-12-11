@@ -1,0 +1,155 @@
+@startuml app_dtos
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam classBackgroundColor #FFFFFF
+skinparam ArrowColor #444444
+hide empty members
+title SIMS.Application - DTOs (the project has no validator classes)
+' Source: main @ 1c3894a. Only types that exist in the code.
+    class StudentDto {
+        + Id : Guid
+        + StudentId : string
+        + FirstName : string
+        + LastName : string
+        + Email : string
+        + DateOfBirth : DateTime
+        + Address : string
+        + DepartmentId : Guid
+        + DepartmentName : string
+    }
+    class CreateStudentDto {
+        + StudentId, FirstName, LastName, Email : string
+        + DateOfBirth : DateTime
+        + Address : string
+        + DepartmentId : Guid
+        + UserId : string
+    }
+    class UpdateStudentDto {
+        + Id : Guid
+        + FirstName, LastName, Address : string
+        + DateOfBirth : DateTime
+        + DepartmentId : Guid
+    }
+    class CourseDto {
+        + Id : Guid
+        + Code, Title : string
+        + Credits : int
+        + DepartmentName, AssignedFacultyName : string
+    }
+    class CreateCourseDto {
+        + Code, Title, Description : string
+        + Credits : int
+        + DepartmentId : Guid
+        + AssignedFacultyId, PrerequisiteCourseId : Guid?
+    }
+    class UpdateCourseDto {
+        + Id : Guid
+        + Title, Description : string
+        + Credits : int
+        + DepartmentId : Guid
+        + AssignedFacultyId, PrerequisiteCourseId : Guid?
+    }
+    class CourseGradeDto {
+        + EnrollmentId, StudentId : Guid
+        + StudentCode, StudentName : string
+        + Grade : double?
+    }
+    class CourseGradeUpdateDto {
+        + EnrollmentId : Guid
+        + Grade : double?
+    }
+    class MyProfileDto {
+        + StudentId, FullName, Email : string
+        + DepartmentName, Address : string
+        + DateOfBirth : DateTime
+    }
+    class AvailableCourseDto {
+        + CourseId : Guid
+        + Code, Title, DepartmentName : string
+        + Credits : int
+        + IsEnrolled : bool
+    }
+    class MyGradeDto {
+        + CourseCode, CourseTitle, SemesterName : string
+        + Credits : int
+        + Grade : double?
+    }
+    class ExportResult {
+        + FileContents : byte[]
+        + ContentType, FileName : string
+    }
+    enum ExportFormat {
+        Csv
+        Excel
+        Pdf
+    }
+    class PageRequest <<record>> {
+        + Page, PageSize : int
+        + Skip : int
+    }
+    class "PagedResult<T>" as PagedResult <<record>> {
+        + Items : IReadOnlyList<T>
+        + Page, PageSize, TotalCount : int
+        + TotalPages : int
+    }
+    class StudentListQuery <<record>> {
+        + Search, Sort : string?
+        + DepartmentId : Guid?
+        + Page, PageSize : int
+    }
+    class CourseListQuery <<record>> {
+        + Search, Sort : string?
+        + DepartmentId : Guid?
+        + Page, PageSize : int
+    }
+    class ImportResult <<record>> {
+        + Total, Imported, Skipped : int
+        + Errors : IReadOnlyList<ImportError>
+    }
+    class ImportError <<record>>
+    class StudentImportRow <<record>>
+    class CourseStatistics <<record>>
+    class SemesterStatistics <<record>>
+    class GradeSummary <<record>>
+    class GradeBucket <<record>>
+    class RankedStudent <<record>>
+    class SemesterOption <<record>>
+    class GradesImportedEvent <<record>>
+    class GradeItem <<record>>
+    class GpaCalculationResult <<record>>
+    class EnrollmentCreatedEvent <<record>>
+    class CreateUserRequest {
+        + Identifier, FirstName, LastName : string
+        + Email, Password : string?
+        + Role : string
+    }
+StudentDto -[hidden]down- UpdateCourseDto
+CreateStudentDto -[hidden]down- CourseGradeDto
+UpdateStudentDto -[hidden]down- CourseGradeUpdateDto
+CourseDto -[hidden]down- MyProfileDto
+CreateCourseDto -[hidden]down- AvailableCourseDto
+UpdateCourseDto -[hidden]down- MyGradeDto
+CourseGradeDto -[hidden]down- ExportResult
+CourseGradeUpdateDto -[hidden]down- ExportFormat
+MyProfileDto -[hidden]down- PageRequest
+AvailableCourseDto -[hidden]down- PagedResult
+MyGradeDto -[hidden]down- StudentListQuery
+ExportResult -[hidden]down- CourseListQuery
+ExportFormat -[hidden]down- ImportResult
+PageRequest -[hidden]down- ImportError
+PagedResult -[hidden]down- StudentImportRow
+StudentListQuery -[hidden]down- CourseStatistics
+CourseListQuery -[hidden]down- SemesterStatistics
+ImportResult -[hidden]down- GradeSummary
+ImportError -[hidden]down- GradeBucket
+StudentImportRow -[hidden]down- RankedStudent
+CourseStatistics -[hidden]down- SemesterOption
+SemesterStatistics -[hidden]down- GradesImportedEvent
+GradeSummary -[hidden]down- GradeItem
+GradeBucket -[hidden]down- GpaCalculationResult
+RankedStudent -[hidden]down- EnrollmentCreatedEvent
+SemesterOption -[hidden]down- CreateUserRequest
+@enduml

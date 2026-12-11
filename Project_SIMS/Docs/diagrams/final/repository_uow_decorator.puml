@@ -1,0 +1,82 @@
+@startuml repository_uow_decorator
+!pragma layout smetana
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #FFFFFF
+skinparam ArrowColor #444444
+skinparam nodesep 50
+skinparam ranksep 60
+
+title
+SIMS - Repository, Unit of Work and Decorator (final: only what exists in source)
+Program.cs registers CachingStudentRepository as IGenericRepository<Student>, wrapping GenericRepository<Student> + IMemoryCache,
+so UnitOfWork.Repository<Student>() returns the decorator (UnitOfWork asks IServiceProvider before creating GenericRepository<T>).
+end title
+
+' Source of truth (main @ 1c3894a):
+'   SIMS.Domain/Interfaces/{IGenericRepository,IUnitOfWork}.cs
+'   SIMS.Persistence/Repositories/{GenericRepository,UnitOfWork}.cs, Data/ApplicationDbContext.cs
+'   SIMS.Infrastructure/Repositories/CachingStudentRepository.cs
+'   SIMS.Web/Program.cs (DI registrations)
+' CsvRepository / CsvUnitOfWork / SoftDeleteRepository exist only on branch feature/csv-storage, so they are not drawn.
+
+interface IUnitOfWork {
+    + Repository<T>() : IGenericRepository<T>
+    + CompleteAsync() : Task<int>
+}
+interface IDisposable
+
+class UnitOfWork {
+    - _context : ApplicationDbContext
+    - _serviceProvider : IServiceProvider?
+    - _repositories : Hashtable?
+    + Repository<T>() : IGenericRepository<T>
+    + CompleteAsync() : Task<int>
+    + Dispose() : void
+}
+
+interface "IGenericRepository<T>" as IGenericRepository {
+    + GetByIdAsync(id) : Task<T?>
+    + GetAllAsync() : Task<IEnumerable<T>>
+    + FindAsync(expression) : Task<IEnumerable<T>>
+    + GetPagedAsync(pageIndex, pageSize, predicate?)
+    + AddAsync(entity) : Task
+    + AddRangeAsync(entities) : Task
+    + Update(entity) : void
+    + Remove(entity) : void
+    + RemoveRange(entities) : void
+}
+
+class "GenericRepository<T>" as GenericRepository {
+    # _context : ApplicationDbContext
+    # _dbSet : DbSet<T>
+}
+
+class CachingStudentRepository {
+    - _innerRepository : IGenericRepository<Student>
+    - _cache : IMemoryCache
+    + InnerRepository : IGenericRepository<Student>
+    + GetByIdAsync(id) : Task<Student?>
+}
+
+class ApplicationDbContext <<IdentityDbContext<AppUser>>> {
+    + Students, Faculties, Departments, Courses : DbSet
+    + Enrollments, Semesters, AcademicRecords, AuditLogs : DbSet
+}
+
+interface IMemoryCache <<Microsoft.Extensions.Caching.Memory>>
+
+IDisposable <|-- IUnitOfWork
+IUnitOfWork <|.. UnitOfWork
+IGenericRepository <|.. GenericRepository
+IGenericRepository <|.. CachingStudentRepository : IGenericRepository<Student>
+CachingStudentRepository o--> IGenericRepository : wraps (inner)
+CachingStudentRepository --> IMemoryCache
+UnitOfWork ..> IGenericRepository : asks IServiceProvider first
+UnitOfWork ..> GenericRepository : creates when no custom repo
+UnitOfWork --> ApplicationDbContext
+GenericRepository --> ApplicationDbContext
+@enduml

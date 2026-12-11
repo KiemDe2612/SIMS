@@ -1,0 +1,112 @@
+@startuml app_interfaces
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam classBackgroundColor #FFFFFF
+skinparam ArrowColor #444444
+hide empty members
+title SIMS.Application - interfaces
+' Source: main @ 1c3894a. Only types that exist in the code.
+    interface IStudentService {
+        + GetAllStudentsAsync() : Task<IEnumerable<StudentDto>>
+        + GetStudentByIdAsync(id) : Task<StudentDto?>
+        + CreateStudentAsync(dto) : Task<bool>
+        + UpdateStudentAsync(dto) : Task<bool>
+        + DeleteStudentAsync(id) : Task<bool>
+        + GetDepartmentsAsync() : Task<IEnumerable<Department>>
+    }
+    interface ICourseService {
+        + GetAllCoursesAsync() : Task<IEnumerable<CourseDto>>
+        + GetCourseByIdAsync(id) : Task<Course?>
+        + CreateCourseAsync(dto) : Task<bool>
+        + UpdateCourseAsync(dto) : Task<bool>
+        + DeleteCourseAsync(id) : Task<bool>
+        + GetDepartmentsAsync() : Task<IEnumerable<Department>>
+        + GetFacultiesAsync() : Task<IEnumerable<Faculty>>
+    }
+    interface IFacultyService {
+        + GetAssignedCoursesAsync(userId) : Task<IEnumerable<Course>>
+        + GetCourseByIdAsync(courseId) : Task<Course?>
+        + GetCourseGradesAsync(courseId) : Task<IEnumerable<CourseGradeDto>>
+        + UpdateGradesAsync(updates) : Task
+        + CanManageCourseAsync(userId, isAdministrator, courseId) : Task<bool>
+    }
+    interface IStudentPortalService {
+        + GetStudentEntityByUserIdAsync(userId) : Task<Student?>
+        + GetMyProfileAsync(userId) : Task<MyProfileDto?>
+        + GetAvailableCoursesAsync(userId) : Task<IEnumerable<AvailableCourseDto>>
+        + EnrollInCourseAsync(userId, courseId) : Task<bool>
+        + DropCourseAsync(userId, courseId) : Task<bool>
+        + GetMyGradesAsync(userId) : Task<IEnumerable<MyGradeDto>>
+    }
+    interface ITranscriptService {
+        + CurrentStrategy : IGpaCalculationStrategy
+        + SetStrategy(strategy) : void
+        + Calculate(semesterId, allGrades) : GpaCalculationResult
+        + CalculateStudentTranscriptAsync(studentId, currentSemesterId?) : Task<GpaCalculationResult>
+    }
+    interface IAcademicStatisticsService {
+        + GetSemestersAsync() : Task<IReadOnlyList<SemesterOption>>
+        + GetCourseStatisticsAsync(courseId, semesterId?) : Task<CourseStatistics?>
+        + GetSemesterStatisticsAsync(semesterId, strategy, topN) : Task<SemesterStatistics?>
+    }
+    interface IStudentImportService {
+        + ImportAsync(csv, cancellationToken) : Task<ImportResult>
+    }
+    interface IGradeImportService {
+        + ImportAsync(courseId, actorUserId, actorIsAdministrator, csv, cancellationToken) : Task<ImportResult>
+    }
+    interface IUserFactory {
+        + CreateUser(request) : AppUser
+        + CreateUserWithRoleAsync(request) : Task<(IdentityResult, AppUser?)>
+    }
+    interface IExportService {
+        + ExportStudentsAsync(userId, format) : Task<ExportResult>
+        + ExportCoursesAsync(userId, format) : Task<ExportResult>
+        + ExportEnrollmentsBySemesterAsync(userId, semesterId?, format) : Task<ExportResult>
+        + ExportCourseGradesAsync(userId, courseId, format) : Task<ExportResult>
+        + ExportFacultyCourseGradesAsync(facultyUserId, courseId, format) : Task<ExportResult>
+        + ExportStudentGradesAsync(studentUserId, format) : Task<ExportResult>
+        + ExportStudentEnrollmentsAsync(studentUserId, format) : Task<ExportResult>
+    }
+    interface IStudentQueryService {
+        + GetPageAsync(query, cancellationToken) : Task<PagedResult<StudentDto>>
+    }
+    interface ICourseQueryService {
+        + GetPageAsync(query, cancellationToken) : Task<PagedResult<CourseDto>>
+    }
+    interface IGpaCalculationStrategy {
+        + ScaleName : string
+        + ConvertGrade(gradeOn10Scale) : double
+        + CalculateGpa(semesterGrades) : double
+        + CalculateCpa(allGrades) : double
+        + DetermineAcademicStatus(cpa) : string
+    }
+    interface IEnrollmentSubject {
+        + Attach(observer) : void
+        + Detach(observer) : void
+        + NotifyAsync(eventData) : Task
+    }
+    interface IEnrollmentObserver {
+        + OnEnrollmentCreatedAsync(eventData) : Task
+    }
+    interface IGradeObserver {
+        + OnGradesImportedAsync(eventData) : Task
+    }
+IStudentService -[hidden]down- IFacultyService
+ICourseService -[hidden]down- IStudentPortalService
+IFacultyService -[hidden]down- ITranscriptService
+IStudentPortalService -[hidden]down- IAcademicStatisticsService
+ITranscriptService -[hidden]down- IStudentImportService
+IAcademicStatisticsService -[hidden]down- IGradeImportService
+IStudentImportService -[hidden]down- IUserFactory
+IGradeImportService -[hidden]down- IExportService
+IUserFactory -[hidden]down- IStudentQueryService
+IExportService -[hidden]down- ICourseQueryService
+IStudentQueryService -[hidden]down- IGpaCalculationStrategy
+ICourseQueryService -[hidden]down- IEnrollmentSubject
+IGpaCalculationStrategy -[hidden]down- IEnrollmentObserver
+IEnrollmentSubject -[hidden]down- IGradeObserver
+@enduml

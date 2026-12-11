@@ -1,0 +1,63 @@
+@startuml use_case_final
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam classBackgroundColor #FFFFFF
+skinparam ArrowColor #444444
+hide empty members
+title SIMS use cases (from roles and controller actions)
+' Source: main @ 1c3894a. Only types that exist in the code.
+left to right direction
+actor Admin
+actor Faculty
+actor Student
+rectangle "SIMS" {
+ usecase "Sign in / sign out" as login
+ usecase "View dashboard" as home
+ usecase "Manage students\n(list, search, create, edit, delete)" as stu
+ usecase "Import students from CSV" as imp
+ usecase "Export students" as exs
+ usecase "Manage courses\n(list, create, edit, delete)" as crs
+ usecase "Export courses, course grades,\nenrollments" as exc
+ usecase "View semester ranking" as rank
+ usecase "View assigned courses" as mine
+ usecase "View and save course grades" as grd
+ usecase "Import grades from CSV" as gimp
+ usecase "Export course grade sheet" as gexp
+ usecase "View / export course statistics" as stat
+ usecase "View my profile" as prof
+ usecase "Enroll in / drop a course" as reg
+ usecase "View my grades (GPA/CPA)" as myg
+ usecase "Export my grades / enrollments" as mye
+}
+note bottom of grd : Faculty: only courses assigned to them.\nAdmin: any course.
+Admin -- login
+Admin -- home
+Admin -- stu
+Admin -- imp
+Admin -- exs
+Admin -- crs
+Admin -- exc
+Admin -- rank
+Admin -- mine
+Admin -- grd
+Admin -- gimp
+Admin -- gexp
+Admin -- stat
+login -- Faculty
+home -- Faculty
+mine -- Faculty
+grd -- Faculty
+gimp -- Faculty
+gexp -- Faculty
+stat -- Faculty
+login -- Student
+home -- Student
+prof -- Student
+reg -- Student
+myg -- Student
+mye -- Student
+
+@enduml

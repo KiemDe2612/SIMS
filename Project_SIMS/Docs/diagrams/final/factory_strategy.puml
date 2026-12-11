@@ -1,0 +1,71 @@
+@startuml factory_strategy
+!pragma layout smetana
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #FFFFFF
+skinparam ArrowColor #444444
+skinparam nodesep 50
+skinparam ranksep 60
+
+title
+SIMS - Factory (UserFactory) and Strategy (GPA / CPA) (final: only what exists in source)
+Program.cs registers the three strategies; the single IGpaCalculationStrategy injected into TranscriptService is the last one (TenPointStrategy).
+ReportsController receives all of them as IEnumerable<IGpaCalculationStrategy>.
+end title
+
+' Source of truth (main @ 1c3894a): SIMS.Application/Interfaces/{IUserFactory,IGpaCalculationStrategy,ITranscriptService}.cs,
+' Services/{UserFactory,TranscriptService}.cs, Services/Strategies/*.cs, SIMS.Web/Program.cs.
+
+package "Factory" as Factory #F3E8FD {
+    interface IUserFactory {
+        + CreateUser(request) : AppUser
+        + CreateUserWithRoleAsync(request)
+    }
+    class UserFactory {
+        - _userManager : UserManager<AppUser>
+    }
+    class CreateUserRequest {
+        + Identifier, FirstName, LastName : string
+        + Email, Password : string?
+        + Role : string
+    }
+    class AppUser
+}
+
+package "Strategy (GPA / CPA)" as Strategy #EAF7EA {
+    interface ITranscriptService {
+        + CurrentStrategy : IGpaCalculationStrategy
+        + SetStrategy(strategy) : void
+    }
+    class TranscriptService {
+        - _strategy : IGpaCalculationStrategy
+    }
+    interface IGpaCalculationStrategy {
+        + ScaleName : string
+        + ConvertGrade(gradeOn10Scale) : double
+        + CalculateGpa(semesterGrades) : double
+        + CalculateCpa(allGrades) : double
+        + DetermineAcademicStatus(cpa) : string
+    }
+    class FourPointStrategy
+    class LetterGradeStrategy {
+        + ToLetter(gradeOn10Scale) : string
+    }
+    class TenPointStrategy
+}
+
+IUserFactory <|.. UserFactory
+UserFactory ..> CreateUserRequest
+UserFactory ..> AppUser : creates
+
+ITranscriptService <|.. TranscriptService
+TranscriptService o--> IGpaCalculationStrategy : context
+IGpaCalculationStrategy <|.. FourPointStrategy
+IGpaCalculationStrategy <|.. LetterGradeStrategy
+IGpaCalculationStrategy <|.. TenPointStrategy
+
+Factory -[hidden]down- Strategy
+@enduml

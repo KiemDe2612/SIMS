@@ -1,0 +1,58 @@
+@startuml observer
+!pragma layout smetana
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #FFFFFF
+skinparam ArrowColor #444444
+skinparam nodesep 50
+skinparam ranksep 60
+
+title
+SIMS - Observer pattern (final: only what exists in source)
+Enrollment: StudentPortalService -> IEnrollmentSubject (EnrollmentSubject) notifies every IEnrollmentObserver.
+Note: the grade observers have no subject class - GradeImportService loops over its injected IEnumerable<IGradeObserver>.
+end title
+
+' Source of truth (main @ 1c3894a): SIMS.Application/Interfaces/{IEnrollmentObserver,IGradeImportService}.cs,
+' Services/Observers/*.cs, Services/StudentPortalService.cs, Services/Grading/GradeImportService.cs,
+' DTOs/StatisticsDtos.cs (GradesImportedEvent), SIMS.Web/Program.cs.
+
+class StudentPortalService
+class GradeImportService
+
+interface IEnrollmentSubject {
+    + Attach(observer) : void
+    + Detach(observer) : void
+    + NotifyAsync(eventData) : Task
+}
+class EnrollmentSubject {
+    - _observers : List<IEnrollmentObserver>
+    + Observers : IReadOnlyList<IEnrollmentObserver>
+}
+interface IEnrollmentObserver {
+    + OnEnrollmentCreatedAsync(eventData) : Task
+}
+class AuditLogEnrollmentObserver
+class NotificationEnrollmentObserver
+class EnrollmentCreatedEvent <<record>>
+
+interface IGradeObserver {
+    + OnGradesImportedAsync(eventData) : Task
+}
+class AuditLogGradeObserver
+class GradesImportedEvent <<record>>
+
+StudentPortalService --> IEnrollmentSubject : NotifyAsync after enrol
+IEnrollmentSubject <|.. EnrollmentSubject
+EnrollmentSubject o--> IEnrollmentObserver : observers
+IEnrollmentObserver <|.. AuditLogEnrollmentObserver
+IEnrollmentObserver <|.. NotificationEnrollmentObserver
+IEnrollmentObserver ..> EnrollmentCreatedEvent
+
+GradeImportService --> IGradeObserver : IEnumerable
+IGradeObserver <|.. AuditLogGradeObserver
+IGradeObserver ..> GradesImportedEvent
+@enduml

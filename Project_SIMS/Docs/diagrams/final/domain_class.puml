@@ -1,0 +1,91 @@
+@startuml domain_class
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classBackgroundColor #FFFFFF
+skinparam packageStyle rectangle
+
+title SIMS.Domain - Domain class diagram (final: only what exists in source)
+
+' Source of truth: SIMS.Domain/Entities/*.cs (main @ 1c3894a).
+' Drawn: BaseEntity, Student, Course, Enrollment, Semester, Department.
+' Not drawn (exist in code, outside the requested scope): Faculty, AppUser, AcademicRecord, AuditLog.
+
+package "SIMS.Domain.Entities" as Entities {
+
+    abstract class BaseEntity {
+        + Id : Guid
+        + CreatedAt : DateTime
+        + UpdatedAt : DateTime?
+        + IsDeleted : bool
+    }
+
+    class Department {
+        + Code : string
+        + Name : string
+        + Description : string
+    }
+
+    class Student {
+        + UserId : string
+        + StudentId : string
+        + DateOfBirth : DateTime
+        + Address : string
+        + EnrollmentDate : DateTime
+        + DepartmentId : Guid
+    }
+
+    class Course {
+        + Code : string
+        + Title : string
+        + Description : string
+        + Credits : int
+        + DepartmentId : Guid
+        + AssignedFacultyId : Guid?
+        + PrerequisiteCourseId : Guid?
+    }
+
+    class Semester {
+        + Name : string
+        + StartDate : DateTime
+        + EndDate : DateTime
+        + IsActive : bool
+    }
+
+    class Enrollment {
+        + StudentId : Guid
+        + CourseId : Guid
+        + SemesterId : Guid
+        + EnrollmentDate : DateTime
+        + Grade : double?
+    }
+}
+
+BaseEntity <|-- Department
+BaseEntity <|-- Student
+BaseEntity <|-- Course
+BaseEntity <|-- Semester
+BaseEntity <|-- Enrollment
+
+' Navigation properties (virtual ICollection / reference) in the entities
+Department "1" o-- "0..*" Student : Students / Department
+Department "1" o-- "0..*" Course : Courses / Department
+Student "1" *-- "0..*" Enrollment : Enrollments / Student
+Course "1" *-- "0..*" Enrollment : Enrollments / Course
+Semester "1" *-- "0..*" Enrollment : Enrollments / Semester
+Course "0..1" <-- Course : PrerequisiteCourse
+
+note bottom of Enrollment
+  Grade is null until a grade is entered.
+  Soft delete: IsDeleted (EF global query filter
+  exists for Student, Faculty, Course, Department only).
+end note
+
+note as N_omitted
+  Navigation properties to Faculty / AppUser are left out of this
+  diagram: Student.User, Course.AssignedFaculty (AssignedFacultyId
+  is kept), Department.Faculties.
+end note
+@enduml

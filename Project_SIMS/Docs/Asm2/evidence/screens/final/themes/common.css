@@ -1,0 +1,17 @@
+
+/* ===== Theme (shared polish): footer in flow, no nested table scroll, themed pager ===== */
+@media (min-width: 768px) {
+  .app-sidebar { position: static; height: auto; overflow: visible; }
+}
+@media (min-width: 992px) { .table-responsive { overflow: visible; max-height: none; } }
+.pagination {
+  --bs-pagination-color: var(--sims-primary);
+  --bs-pagination-hover-color: var(--sims-primary-hover);
+  --bs-pagination-hover-bg: var(--sims-primary-subtle);
+  --bs-pagination-focus-color: var(--sims-primary);
+  --bs-pagination-active-bg: var(--sims-primary);
+  --bs-pagination-active-border-color: var(--sims-primary);
+  gap: 0.25rem;
+}
+.pagination .page-link { border-radius: var(--radius-sm); min-width: 2.25rem; text-align: center; }
+.progress-bar { background-color: var(--sims-primary) !important; }

@@ -1,0 +1,12 @@
+
+/* ===== BC00333 · "Navy Pro": blue, dark navy sidebar ===== */
+body { background: #f3f6fc; }
+.app-header { border-bottom: 3px solid var(--sims-primary); }
+.app-sidebar { background: #0f1f3d !important; border-right: 0 !important; }
+.sidebar-link { color: #c7d5f2; }
+.sidebar-link:hover { background: rgb(255 255 255 / 0.09); color: #fff; }
+.sidebar-link.active { background: var(--sims-primary); color: #fff; }
+.nav-section-title { color: #8ea3cc; }
+.card { --bs-card-border-radius: 0.75rem; box-shadow: 0 6px 20px rgb(15 31 61 / 0.08); }
+.table > thead th { background: var(--sims-primary-subtle); color: var(--sims-primary-active); border-bottom: 2px solid var(--sims-primary); }
+.app-footer { background: #0f1f3d; color: #c7d5f2; border-top: 0; }

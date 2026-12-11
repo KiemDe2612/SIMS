@@ -1,0 +1,92 @@
+@startuml package
+!pragma layout smetana
+top to bottom direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #333333
+skinparam RoundCorner 8
+skinparam nodesep 60
+skinparam ranksep 70
+
+title
+SIMS solution - 6 projects and ProjectReference dependencies (final)
+solid arrow = production project reference, dotted grey = test project reference
+end title
+
+' Source of truth: <ProjectReference> and <PackageReference> in each *.csproj (main @ 1c3894a).
+' Arrows are the direct ProjectReference edges only; transitive references are not drawn.
+' Each project is one box; its description is inside the box (no floating notes).
+
+rectangle Tests #EAF7EA [
+**SIMS.Tests**
+----
+xUnit, Moq, FluentAssertions,
+Mvc.Testing, EF Core Sqlite, coverlet
+]
+
+rectangle Web #FFF0F5 [
+**SIMS.Web**
+----
+MVC controllers + views,
+Program.cs (composition root)
+NuGet: Identity.UI, EF Core Design
+]
+
+rectangle Infrastructure #F3E8FD [
+**SIMS.Infrastructure**
+----
+ExportService, CsvExporter,
+ExcelExporter, PdfExporter,
+CachingStudentRepository
+NuGet: ClosedXML, QuestPDF,
+Caching.Memory
+]
+
+rectangle Persistence #FFF8E7 [
+**SIMS.Persistence**
+----
+ApplicationDbContext,
+GenericRepository<T>, UnitOfWork,
+StudentQueryService,
+CourseQueryService, DbInitializer,
+LargeDatasetSeeder, Migrations
+NuGet: Identity.EntityFrameworkCore,
+EF Core SqlServer 8.0.0
+]
+
+rectangle Application #E8F4F8 [
+**SIMS.Application**
+----
+Services, DTOs, interfaces, Strategy,
+Observer, UserFactory
+NuGet: AutoMapper 16.2.0,
+FluentValidation.DI 12.1.1
+(declared in csproj, not used in any .cs)
+]
+
+rectangle Domain #F8F9FA [
+**SIMS.Domain**
+----
+Entities, IGenericRepository<T>, IUnitOfWork,
+AppConstants / AppRoles / ImportConstants
+NuGet: Identity.Stores, no ProjectReference
+Persistence and Infrastructure reach Domain
+only through Application (transitive)
+]
+
+Tests -[hidden]down-> Web
+Infrastructure -[hidden]right- Persistence
+
+Web --> Infrastructure
+Web --> Persistence
+Web --> Application
+Infrastructure --> Application
+Persistence --> Application
+Application --> Domain
+Tests .[#7a7a7a].> Web
+Tests .[#7a7a7a].> Persistence
+Tests .[#7a7a7a].> Infrastructure
+Tests .[#7a7a7a].> Application
+Tests .[#7a7a7a].> Domain
+@enduml

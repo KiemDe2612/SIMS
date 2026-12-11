@@ -1,0 +1,185 @@
+@startuml repository_patterns
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #FFFFFF
+skinparam ArrowColor #444444
+
+title SIMS - Repository, Unit of Work and design patterns (final: only what exists in source)
+
+' Source of truth (main @ 1c3894a):
+'   SIMS.Domain/Interfaces/{IGenericRepository,IUnitOfWork}.cs
+'   SIMS.Persistence/Repositories/{GenericRepository,UnitOfWork}.cs
+'   SIMS.Infrastructure/Repositories/CachingStudentRepository.cs
+'   SIMS.Application/Services/{UserFactory,TranscriptService}.cs, Strategies/*, Observers/*
+'   SIMS.Web/Program.cs (DI registrations)
+' Not in main, therefore NOT drawn: CsvRepository, CsvUnitOfWork, CsvRepositoryFactory, SoftDeleteRepository
+' (they exist only on branch feature/csv-storage).
+
+package "Repository + Unit of Work" #F4F8FB {
+    interface "IGenericRepository<T>" as IGenericRepository {
+        + GetByIdAsync(id) : Task<T?>
+        + GetAllAsync() : Task<IEnumerable<T>>
+        + FindAsync(expression) : Task<IEnumerable<T>>
+        + GetPagedAsync(pageIndex, pageSize, predicate?) : Task<(IEnumerable<T>, int)>
+        + AddAsync(entity) : Task
+        + AddRangeAsync(entities) : Task
+        + Update(entity) : void
+        + Remove(entity) : void
+        + RemoveRange(entities) : void
+    }
+    interface IUnitOfWork {
+        + Repository<T>() : IGenericRepository<T>
+        + CompleteAsync() : Task<int>
+    }
+    interface IDisposable
+    class "GenericRepository<T>" as GenericRepository {
+        # _context : ApplicationDbContext
+        # _dbSet : DbSet<T>
+    }
+    class UnitOfWork {
+        - _context : ApplicationDbContext
+        - _serviceProvider : IServiceProvider?
+        - _repositories : Hashtable?
+        + Repository<T>() : IGenericRepository<T>
+        + CompleteAsync() : Task<int>
+        + Dispose() : void
+    }
+    class ApplicationDbContext <<EF Core, IdentityDbContext<AppUser>>> {
+        + Students, Faculties, Departments, Courses : DbSet
+        + Enrollments, Semesters, AcademicRecords, AuditLogs : DbSet
+    }
+}
+
+package "Decorator" #FFF8E7 {
+    class CachingStudentRepository {
+        - _innerRepository : IGenericRepository<Student>
+        - _cache : IMemoryCache
+        + InnerRepository : IGenericRepository<Student>
+        + GetByIdAsync(id) : Task<Student?>
+    }
+    interface IMemoryCache <<Microsoft.Extensions.Caching.Memory>>
+}
+
+package "Factory" #F3E8FD {
+    interface IUserFactory {
+        + CreateUser(request) : AppUser
+        + CreateUserWithRoleAsync(request) : Task<(IdentityResult, AppUser?)>
+    }
+    class UserFactory {
+        - _userManager : UserManager<AppUser>
+    }
+    class CreateUserRequest {
+        + Identifier, FirstName, LastName : string
+        + Email, Password : string?
+        + Role : string
+    }
+}
+
+package "Strategy (GPA / CPA)" #EAF7EA {
+    interface IGpaCalculationStrategy {
+        + ScaleName : string
+        + ConvertGrade(gradeOn10Scale) : double
+        + CalculateGpa(semesterGrades) : double
+        + CalculateCpa(allGrades) : double
+        + DetermineAcademicStatus(cpa) : string
+    }
+    class FourPointStrategy
+    class LetterGradeStrategy {
+        + ToLetter(gradeOn10Scale) : string
+    }
+    class TenPointStrategy
+    interface ITranscriptService {
+        + CurrentStrategy : IGpaCalculationStrategy
+        + SetStrategy(strategy) : void
+    }
+    class TranscriptService {
+        - _strategy : IGpaCalculationStrategy
+    }
+}
+
+package "Observer" #FFF0F5 {
+    interface IEnrollmentSubject {
+        + Attach(observer) : void
+        + Detach(observer) : void
+        + NotifyAsync(eventData) : Task
+    }
+    class EnrollmentSubject {
+        - _observers : List<IEnrollmentObserver>
+        + Observers : IReadOnlyList<IEnrollmentObserver>
+    }
+    interface IEnrollmentObserver {
+        + OnEnrollmentCreatedAsync(eventData) : Task
+    }
+    class AuditLogEnrollmentObserver
+    class NotificationEnrollmentObserver
+    class EnrollmentCreatedEvent <<record>>
+    interface IGradeObserver {
+        + OnGradesImportedAsync(eventData) : Task
+    }
+    class AuditLogGradeObserver
+    class GradesImportedEvent <<record>>
+    class StudentPortalService
+    class GradeImportService
+}
+
+' --- Repository / Unit of Work ---
+IGenericRepository <|.. GenericRepository
+IUnitOfWork <|.. UnitOfWork
+IDisposable <|-- IUnitOfWork
+GenericRepository --> ApplicationDbContext
+UnitOfWork --> ApplicationDbContext
+UnitOfWork ..> GenericRepository : creates when no custom\nIGenericRepository<T> is registered
+UnitOfWork ..> IGenericRepository : asks IServiceProvider first
+
+' --- Decorator ---
+IGenericRepository <|.. CachingStudentRepository : IGenericRepository<Student>
+CachingStudentRepository o--> IGenericRepository : wraps (inner)
+CachingStudentRepository --> IMemoryCache
+note as N_Caching
+  Program.cs registers it as IGenericRepository<Student>:
+  new CachingStudentRepository(GenericRepository<Student>, IMemoryCache)
+  so UnitOfWork.Repository<Student>() returns the decorator.
+end note
+
+' --- Factory ---
+IUserFactory <|.. UserFactory
+UserFactory ..> CreateUserRequest
+UserFactory ..> AppUser : creates
+
+' --- Strategy ---
+IGpaCalculationStrategy <|.. FourPointStrategy
+IGpaCalculationStrategy <|.. LetterGradeStrategy
+IGpaCalculationStrategy <|.. TenPointStrategy
+ITranscriptService <|.. TranscriptService
+TranscriptService o--> IGpaCalculationStrategy : context
+note as N_Strategy
+  Program.cs registers the three strategies; a single
+  IGpaCalculationStrategy injected into TranscriptService
+  is the last registration (TenPointStrategy).
+  ReportsController receives all of them as
+  IEnumerable<IGpaCalculationStrategy>.
+end note
+
+' --- Observer ---
+IEnrollmentSubject <|.. EnrollmentSubject
+EnrollmentSubject o--> IEnrollmentObserver : observers
+IEnrollmentObserver <|.. AuditLogEnrollmentObserver
+IEnrollmentObserver <|.. NotificationEnrollmentObserver
+IEnrollmentObserver ..> EnrollmentCreatedEvent
+StudentPortalService --> IEnrollmentSubject : NotifyAsync after enrol
+IGradeObserver <|.. AuditLogGradeObserver
+IGradeObserver ..> GradesImportedEvent
+GradeImportService --> IGradeObserver : IEnumerable, notifies directly
+AuditLogEnrollmentObserver --> IUnitOfWork
+AuditLogGradeObserver --> IUnitOfWork
+
+note as N_GradeObs
+  The grade observers have no subject class:
+  GradeImportService loops over its injected
+  IEnumerable<IGradeObserver>.
+end note
+@enduml

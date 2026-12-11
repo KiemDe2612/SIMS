@@ -1,0 +1,62 @@
+@startuml app_services
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam classBackgroundColor #FFFFFF
+skinparam ArrowColor #444444
+hide empty members
+title SIMS.Application - services and their dependencies
+' Source: main @ 1c3894a. Only types that exist in the code.
+left to right direction
+skinparam ranksep 70
+skinparam nodesep 12
+interface IUnitOfWork <<Domain>>
+interface IEnrollmentSubject
+interface IEnrollmentObserver
+interface IGradeObserver
+interface IGpaCalculationStrategy
+class StudentService <<IStudentService>>
+class CourseService <<ICourseService>>
+class FacultyService <<IFacultyService>>
+class StudentPortalService <<IStudentPortalService>>
+class TranscriptService <<ITranscriptService>>
+class UserFactory <<IUserFactory>>
+class StudentImportService <<IStudentImportService>>
+class GradeImportService <<IGradeImportService>>
+class AcademicStatisticsService <<IAcademicStatisticsService>>
+class EnrollmentSubject <<IEnrollmentSubject>>
+class AuditLogEnrollmentObserver
+IEnrollmentObserver <|.. AuditLogEnrollmentObserver
+class NotificationEnrollmentObserver
+IEnrollmentObserver <|.. NotificationEnrollmentObserver
+class AuditLogGradeObserver
+IGradeObserver <|.. AuditLogGradeObserver
+class FourPointStrategy
+IGpaCalculationStrategy <|.. FourPointStrategy
+class LetterGradeStrategy
+IGpaCalculationStrategy <|.. LetterGradeStrategy
+class TenPointStrategy
+IGpaCalculationStrategy <|.. TenPointStrategy
+StudentService ..> IUnitOfWork
+CourseService ..> IUnitOfWork
+FacultyService ..> IUnitOfWork
+StudentPortalService ..> IUnitOfWork
+TranscriptService ..> IUnitOfWork
+StudentImportService ..> IUnitOfWork
+GradeImportService ..> IUnitOfWork
+AcademicStatisticsService ..> IUnitOfWork
+AuditLogEnrollmentObserver ..> IUnitOfWork
+AuditLogGradeObserver ..> IUnitOfWork
+StudentPortalService ..> IEnrollmentSubject
+EnrollmentSubject o-- IEnrollmentObserver
+GradeImportService o-- IGradeObserver
+TranscriptService o-- IGpaCalculationStrategy
+class CsvParser <<static>>
+class GradeSummaryCalculator <<static>>
+StudentImportService ..> CsvParser
+GradeImportService ..> CsvParser
+AcademicStatisticsService ..> GradeSummaryCalculator
+
+@enduml

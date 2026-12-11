@@ -1,0 +1,72 @@
+Summary
+  Generated on: 12/5/2026 - 2:39:31 PM
+  Coverage date: 12/5/2026 - 2:38:24 PM
+  Parser: Cobertura
+  Assemblies: 4
+  Classes: 44
+  Files: 43
+  Line coverage: 96.2%
+  Covered lines: 674
+  Uncovered lines: 26
+  Coverable lines: 700
+  Total lines: 3654
+  Branch coverage: 87.3% (187 of 214)
+  Covered branches: 187
+  Total branches: 214
+  Method coverage: 92.8% (91 of 98)
+  Full method coverage: 88.7% (87 of 98)
+  Covered methods: 91
+  Fully covered methods: 87
+  Total methods: 98
+
+SIMS.Application                                                       98.4%
+  SIMS.Application.DTOs.GradeSummary                                    100%
+  SIMS.Application.DTOs.PagedResult<T>                                  100%
+  SIMS.Application.DTOs.PageRequest                                     100%
+  SIMS.Application.DTOs.StudentImportRow                                100%
+  SIMS.Application.Interfaces.EnrollmentCreatedEvent                    100%
+  SIMS.Application.Interfaces.GpaCalculationResult                      100%
+  SIMS.Application.Services.CourseService                               100%
+  SIMS.Application.Services.FacultyService                              100%
+  SIMS.Application.Services.Grading.AcademicStatisticsService           100%
+  SIMS.Application.Services.Grading.GradeImportService                  100%
+  SIMS.Application.Services.Grading.GradeSummaryCalculator              100%
+  SIMS.Application.Services.Import.CsvParser                            100%
+  SIMS.Application.Services.Import.StudentImportService                 100%
+  SIMS.Application.Services.Observers.AuditLogEnrollmentObserver        100%
+  SIMS.Application.Services.Observers.AuditLogGradeObserver             100%
+  SIMS.Application.Services.Observers.EnrollmentSubject                95.2%
+  SIMS.Application.Services.Observers.NotificationEnrollmentObserver    100%
+  SIMS.Application.Services.Strategies.FourPointStrategy               93.5%
+  SIMS.Application.Services.Strategies.LetterGradeStrategy             97.5%
+  SIMS.Application.Services.Strategies.TenPointStrategy                91.6%
+  SIMS.Application.Services.StudentPortalService                        100%
+  SIMS.Application.Services.StudentService                              100%
+  SIMS.Application.Services.TranscriptService                           100%
+  SIMS.Application.Services.UserFactory                                 100%
+
+SIMS.Infrastructure                                                    94.3%
+  SIMS.Infrastructure.Exporters.CsvExporter                             100%
+  SIMS.Infrastructure.Exporters.PdfExporter                             100%
+  SIMS.Infrastructure.Repositories.CachingStudentRepository            65.2%
+  SIMS.Infrastructure.Services.ExportService                           91.6%
+
+SIMS.Persistence                                                       90.5%
+  SIMS.Persistence.Data.ApplicationDbContext                            100%
+  SIMS.Persistence.Queries.CourseQueryService                           100%
+  SIMS.Persistence.Queries.LikePattern                                  100%
+  SIMS.Persistence.Queries.StudentQueryService                          100%
+  SIMS.Persistence.Repositories.GenericRepository<T>                   57.1%
+  SIMS.Persistence.Repositories.UnitOfWork                             83.3%
+
+SIMS.Web                                                               98.3%
+  AspNetCoreGeneratedDocument.Views_Reports__SummaryCards               100%
+  AspNetCoreGeneratedDocument.Views_Shared__Pager                       100%
+  SIMS.Web.Controllers.CoursesController                                100%
+  SIMS.Web.Controllers.FacultyController                                100%
+  SIMS.Web.Controllers.HomeController                                   100%
+  SIMS.Web.Controllers.ReportsController                                100%
+  SIMS.Web.Controllers.StudentPortalController                          100%
+  SIMS.Web.Controllers.StudentsController                               100%
+  SIMS.Web.Models.ErrorViewModel                                          0%
+  SIMS.Web.Models.SemesterReportViewModel                               100%

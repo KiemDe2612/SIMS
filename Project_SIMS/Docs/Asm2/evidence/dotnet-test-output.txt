@@ -1,0 +1,19 @@
+  Determining projects to restore...
+D:\Asm\Applied Programming and Design Principles\Project_SIMS\SIMS_main\Project_SIMS\SIMS.Application\SIMS.Application.csproj : warning NU1903: Package 'AutoMapper' 16.2.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-6vhm-j9h7-f9gh [D:\Asm\Applied Programming and Design Principles\Project_SIMS\SIMS_main\Project_SIMS\SIMS.sln]
+D:\Asm\Applied Programming and Design Principles\Project_SIMS\SIMS_main\Project_SIMS\SIMS.Application\SIMS.Application.csproj : warning NU1903: Package 'AutoMapper' 16.2.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-gpwp-5797-mjff [D:\Asm\Applied Programming and Design Principles\Project_SIMS\SIMS_main\Project_SIMS\SIMS.sln]
+  All projects are up-to-date for restore.
+D:\Asm\Applied Programming and Design Principles\Project_SIMS\SIMS_main\Project_SIMS\SIMS.Application\SIMS.Application.csproj : warning NU1903: Package 'AutoMapper' 16.2.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-6vhm-j9h7-f9gh
+D:\Asm\Applied Programming and Design Principles\Project_SIMS\SIMS_main\Project_SIMS\SIMS.Application\SIMS.Application.csproj : warning NU1903: Package 'AutoMapper' 16.2.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-gpwp-5797-mjff
+  SIMS.Domain -> D:\Asm\Applied Programming and Design Principles\Project_SIMS\SIMS_main\Project_SIMS\SIMS.Domain\bin\Debug\net8.0\SIMS.Domain.dll
+  SIMS.Application -> D:\Asm\Applied Programming and Design Principles\Project_SIMS\SIMS_main\Project_SIMS\SIMS.Application\bin\Debug\net8.0\SIMS.Application.dll
+  SIMS.Infrastructure -> D:\Asm\Applied Programming and Design Principles\Project_SIMS\SIMS_main\Project_SIMS\SIMS.Infrastructure\bin\Debug\net8.0\SIMS.Infrastructure.dll
+  SIMS.Persistence -> D:\Asm\Applied Programming and Design Principles\Project_SIMS\SIMS_main\Project_SIMS\SIMS.Persistence\bin\Debug\net8.0\SIMS.Persistence.dll
+  SIMS.Web -> D:\Asm\Applied Programming and Design Principles\Project_SIMS\SIMS_main\Project_SIMS\SIMS.Web\bin\Debug\net8.0\SIMS.Web.dll
+  SIMS.Tests -> D:\Asm\Applied Programming and Design Principles\Project_SIMS\SIMS_main\Project_SIMS\SIMS.Tests\bin\Debug\net8.0\SIMS.Tests.dll
+Test run for D:\Asm\Applied Programming and Design Principles\Project_SIMS\SIMS_main\Project_SIMS\SIMS.Tests\bin\Debug\net8.0\SIMS.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   317, Skipped:     0, Total:   317, Duration: 14 s - SIMS.Tests.dll (net8.0)
+
+Attachments:
+  D:\Asm\Applied Programming and Design Principles\Project_SIMS\SIMS_main\Project_SIMS\SIMS.Tests\TestResults\0aa8f7c5-8a04-4c19-9447-320416aac357\coverage.cobertura.xml
