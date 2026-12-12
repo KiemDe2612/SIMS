@@ -18,6 +18,13 @@ public static class LargeDatasetSeeder
     public const string StudentIdPrefix = "LD";
     public const string CourseCodePrefix = "LC";
 
+    private const int PreferredCourseStep = 13;
+
+    /// <summary>
+    /// Adds the missing generated courses, students and enrollments. A student is never enrolled in the same course
+    /// twice, so with fewer courses than requested enrollments each student gets one enrollment per course.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">There is no department or semester yet.</exception>
     public static async Task SeedAsync(ApplicationDbContext context, LargeDatasetOptions options, CancellationToken cancellationToken = default)
     {
         var departments = await context.Departments.OrderBy(d => d.Code).ToListAsync(cancellationToken);
@@ -74,6 +81,8 @@ public static class LargeDatasetSeeder
         List<Semester> semesters, List<Guid> courseIds, CancellationToken ct)
     {
         var random = new Random(RandomSeed);
+        var courseStep = CoprimeStep(courseIds.Count);
+        var coursesPerStudent = Math.Min(options.EnrollmentsPerStudent, courseIds.Count);
         var existingIds = (await context.Students.Where(s => s.StudentId.StartsWith(StudentIdPrefix)).Select(s => s.StudentId).ToListAsync(ct)).ToHashSet();
 
         for (var start = 1; start <= options.Students; start += ImportConstants.BatchSize)
@@ -113,10 +122,9 @@ public static class LargeDatasetSeeder
                 };
                 students.Add(student);
 
-                for (var k = 0; k < grades.Length && courseIds.Count > 0; k++)
+                for (var k = 0; k < coursesPerStudent; k++)
                 {
-                    // 13 is coprime with the default 500 courses, so one student never gets the same course twice.
-                    var courseId = courseIds[(i * 7 + k * 13) % courseIds.Count];
+                    var courseId = courseIds[(i * 7 + k * courseStep) % courseIds.Count];
                     enrollments.Add(new Enrollment
                     {
                         StudentId = student.Id,
@@ -136,4 +144,17 @@ public static class LargeDatasetSeeder
             context.ChangeTracker.Clear();
         }
     }
+
+    // A step that shares no factor with the course count visits every course once before repeating one.
+    private static int CoprimeStep(int courseCount)
+    {
+        var step = PreferredCourseStep;
+        while (GreatestCommonDivisor(step, Math.Max(courseCount, 1)) != 1)
+        {
+            step++;
+        }
+        return step;
+    }
+
+    private static int GreatestCommonDivisor(int a, int b) => b == 0 ? a : GreatestCommonDivisor(b, a % b);
 }
