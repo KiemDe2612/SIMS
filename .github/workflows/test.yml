@@ -28,7 +28,7 @@ jobs:
 
     - name: Build solution
       id: build
-      run:dotnet build Project_SIMS/SIMS.sln --no-restore --configuration Release
+      run: dotnet build Project_SIMS/SIMS.sln --no-restore --configuration Release
 
     - name: Run Tests with Code Coverage
       run: >
