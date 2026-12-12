@@ -1,7 +1,9 @@
 namespace SIMS.Application.Interfaces;
 
+/// <summary>One course result used in a GPA calculation. <paramref name="Grade"/> is on the 10-point scale; null means not graded yet.</summary>
 public record GradeItem(string CourseCode, string CourseTitle, int Credits, Guid SemesterId, double? Grade);
 
+/// <summary>GPA of one semester together with the cumulative CPA, both expressed in the named grading scale.</summary>
 public record GpaCalculationResult(
     double Gpa, 
     double Cpa, 
@@ -11,27 +13,29 @@ public record GpaCalculationResult(
     string ScaleName
 );
 
+/// <summary>A grading scale. New scales are added as new classes, so existing ones stay unchanged.</summary>
 public interface IGpaCalculationStrategy
 {
+    /// <summary>Display name of the scale.</summary>
     string ScaleName { get; }
     
     /// <summary>
-    /// Chuyển đổi điểm số thang 10 sang thang điểm của chiến lược (ví dụ thang 10 hoặc thang 4).
+    /// Converts a grade on the 10-point scale to this strategy's scale.
     /// </summary>
     double ConvertGrade(double gradeOn10Scale);
 
     /// <summary>
-    /// Tính GPA cho một học kỳ cụ thể.
+    /// Credit-weighted GPA of one semester. Ungraded and zero-credit courses are ignored.
     /// </summary>
     double CalculateGpa(IEnumerable<GradeItem> semesterGrades);
 
     /// <summary>
-    /// Tính CPA tích lũy cho toàn bộ các môn đã học.
+    /// Cumulative CPA over every course taken.
     /// </summary>
     double CalculateCpa(IEnumerable<GradeItem> allGrades);
 
     /// <summary>
-    /// Xếp loại học lực dựa trên CPA.
+    /// Academic standing for a CPA expressed in this strategy's scale.
     /// </summary>
     string DetermineAcademicStatus(double cpa);
 }

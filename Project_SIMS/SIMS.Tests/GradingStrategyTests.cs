@@ -103,4 +103,46 @@ public class GradingStrategyTests
     {
         new LetterGradeStrategy().DetermineAcademicStatus(cpa).Should().Be(expected);
     }
+
+    [Theory]
+    [InlineData(9.0, "Excellent")]
+    [InlineData(8.99, "Good")]
+    [InlineData(8.0, "Good")]
+    [InlineData(7.99, "Fairly Good")]
+    [InlineData(7.0, "Fairly Good")]
+    [InlineData(6.99, "Average")]
+    [InlineData(5.0, "Average")]
+    [InlineData(4.99, "Poor/Probation")]
+    public void TenPointStrategy_DetermineAcademicStatus_UsesTenPointThresholds(double cpa, string expected)
+    {
+        // Arrange
+        var strategy = new TenPointStrategy();
+
+        // Act
+        var status = strategy.DetermineAcademicStatus(cpa);
+
+        // Assert
+        status.Should().Be(expected);
+    }
+
+    [Theory]
+    [InlineData(3.6, "Excellent")]
+    [InlineData(3.59, "Good")]
+    [InlineData(3.2, "Good")]
+    [InlineData(3.19, "Fairly Good")]
+    [InlineData(2.5, "Fairly Good")]
+    [InlineData(2.49, "Average")]
+    [InlineData(2.0, "Average")]
+    [InlineData(1.99, "Poor/Probation")]
+    public void FourPointStrategy_DetermineAcademicStatus_UsesFourPointThresholds(double cpa, string expected)
+    {
+        // Arrange
+        var strategy = new FourPointStrategy();
+
+        // Act
+        var status = strategy.DetermineAcademicStatus(cpa);
+
+        // Assert
+        status.Should().Be(expected);
+    }
 }
