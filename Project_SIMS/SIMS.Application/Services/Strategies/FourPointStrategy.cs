@@ -2,10 +2,13 @@ using SIMS.Application.Interfaces;
 
 namespace SIMS.Application.Services.Strategies;
 
+/// <summary>Maps 10-point grades to 4.0 grade points (A to F). Status thresholds: 3.6, 3.2, 2.5 and 2.0.</summary>
 public class FourPointStrategy : IGpaCalculationStrategy
 {
+    /// <inheritdoc />
     public string ScaleName => "4.0 Scale";
 
+    /// <inheritdoc />
     public double ConvertGrade(double gradeOn10Scale)
     {
         return gradeOn10Scale switch
@@ -18,6 +21,7 @@ public class FourPointStrategy : IGpaCalculationStrategy
         };
     }
 
+    /// <inheritdoc />
     public double CalculateGpa(IEnumerable<GradeItem> semesterGrades)
     {
         var validGrades = semesterGrades.Where(g => g.Grade.HasValue && g.Credits > 0).ToList();
@@ -29,11 +33,13 @@ public class FourPointStrategy : IGpaCalculationStrategy
         return totalCredits > 0 ? Math.Round(totalWeightedPoints / totalCredits, 2) : 0.0;
     }
 
+    /// <inheritdoc />
     public double CalculateCpa(IEnumerable<GradeItem> allGrades)
     {
         return CalculateGpa(allGrades);
     }
 
+    /// <inheritdoc />
     public string DetermineAcademicStatus(double cpa)
     {
         return cpa switch
