@@ -31,12 +31,16 @@ public class StudentImportService : IStudentImportService
 
     public async Task<ImportResult> ImportAsync(Stream csv, CancellationToken cancellationToken = default)
     {
-        var records = await CsvParser.ReadRecordsAsync(csv, cancellationToken);
+        var document = await CsvParser.ReadDocumentAsync(csv, cancellationToken);
+        var records = document.Records;
         var errors = new List<ImportError>();
 
         if (records.Count == 0)
         {
-            return new ImportResult(0, 0, 0, new[] { new ImportError(1, "The file is empty.") });
+            var problem = document.UnterminatedQuoteLine is { } quoteLine
+                ? UnterminatedQuote(quoteLine)
+                : new ImportError(1, "The file is empty.");
+            return new ImportResult(0, 0, 0, new[] { problem });
         }
 
         var columnIndex = MapHeader(records[0].Fields, errors);
@@ -115,8 +119,15 @@ public class StudentImportService : IStudentImportService
         }
 
         await FlushAsync();
+        if (document.UnterminatedQuoteLine is { } openQuoteLine)
+        {
+            errors.Add(UnterminatedQuote(openQuoteLine));
+        }
         return new ImportResult(dataRows, imported, dataRows - imported, errors);
     }
+
+    private static ImportError UnterminatedQuote(int lineNumber) => new(lineNumber,
+        "A quoted value opened on this line is never closed; this row and everything after it were not imported.");
 
     private static Dictionary<string, int>? MapHeader(string[] header, List<ImportError> errors)
     {
