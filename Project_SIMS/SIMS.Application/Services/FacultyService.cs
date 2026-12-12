@@ -34,9 +34,10 @@ public class FacultyService : IFacultyService
     {
         var enrollments = (await _unitOfWork.Repository<Enrollment>().FindAsync(e => e.CourseId == courseId)).ToList();
         var studentIds = enrollments.Select(e => e.StudentId).ToHashSet();
-        var allStudents = (await _unitOfWork.Repository<Student>().GetAllAsync()).Where(s => studentIds.Contains(s.Id)).ToDictionary(s => s.Id, s => s);
+        // Only the students of this course and their accounts: loading every account made this page take seconds.
+        var allStudents = (await _unitOfWork.Repository<Student>().FindAsync(s => studentIds.Contains(s.Id))).ToDictionary(s => s.Id);
         var userIds = allStudents.Values.Select(s => s.UserId).ToHashSet();
-        var allUsers = (await _unitOfWork.Repository<AppUser>().GetAllAsync()).Where(u => userIds.Contains(u.Id)).ToDictionary(u => u.Id, u => u);
+        var allUsers = (await _unitOfWork.Repository<AppUser>().FindAsync(u => userIds.Contains(u.Id))).ToDictionary(u => u.Id);
 
         var result = new List<CourseGradeDto>();
         foreach (var enrollment in enrollments)

@@ -104,8 +104,11 @@ public class FacultyServiceAndPortalAdditionalTests
 
         _mockEnrollmentRepo.Setup(r => r.FindAsync(It.IsAny<Expression<Func<Enrollment, bool>>>()))
             .ReturnsAsync(new List<Enrollment> { enrollment });
-        _mockStudentRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(new List<Student> { student });
-        _mockUserRepo.Setup(r => r.GetAllAsync()).ReturnsAsync(new List<AppUser> { appUser });
+        var otherUser = new AppUser { Id = "someone-else", FirstName = "Not", LastName = "Enrolled" };
+        _mockStudentRepo.Setup(r => r.FindAsync(It.IsAny<Expression<Func<Student, bool>>>()))
+            .ReturnsAsync((Expression<Func<Student, bool>> p) => new[] { student }.Where(p.Compile()));
+        _mockUserRepo.Setup(r => r.FindAsync(It.IsAny<Expression<Func<AppUser, bool>>>()))
+            .ReturnsAsync((Expression<Func<AppUser, bool>> p) => new[] { otherUser, appUser }.Where(p.Compile()));
 
         var service = new FacultyService(_mockUow.Object);
         var result = (await service.GetCourseGradesAsync(courseId)).ToList();
@@ -114,6 +117,7 @@ public class FacultyServiceAndPortalAdditionalTests
         result[0].StudentCode.Should().Be("S12345");
         result[0].StudentName.Should().Be("Nguyen An");
         result[0].Grade.Should().Be(8.5);
+        _mockUserRepo.Verify(r => r.GetAllAsync(), Times.Never, "loading every account made the grade page slow");
     }
 
     [Fact]

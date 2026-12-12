@@ -233,6 +233,16 @@ public class ExportService : IExportService
         };
     }
 
+    /// <summary>The students enrolled in one course and their sign-in accounts, without loading every account.</summary>
+    private async Task<(Dictionary<Guid, Student> Students, Dictionary<string, AppUser> Users)> LoadCoursePeopleAsync(Guid courseId)
+    {
+        var studentIds = (await _unitOfWork.Repository<Enrollment>().FindAsync(e => e.CourseId == courseId)).Select(e => e.StudentId).ToHashSet();
+        var students = (await _unitOfWork.Repository<Student>().FindAsync(s => studentIds.Contains(s.Id))).ToDictionary(s => s.Id);
+        var userIds = students.Values.Select(s => s.UserId).ToHashSet();
+        var users = (await _unitOfWork.Repository<AppUser>().FindAsync(u => userIds.Contains(u.Id))).ToDictionary(u => u.Id);
+        return (students, users);
+    }
+
     public async Task<ExportResult> ExportCourseGradesAsync(string userId, Guid courseId, ExportFormat format)
     {
         await LogAuditAsync(userId, "CourseGrade", new { action = "ExportCourseGrades", courseId, format = format.ToString() });
@@ -246,8 +256,7 @@ public class ExportService : IExportService
         var headers = new[] { "Course Code", "Course Title", "Semester", "Student ID", "Student Name", "Grade", "Evaluation" };
         var meta = GetMeta(format);
 
-        var students = (await _unitOfWork.Repository<Student>().GetAllAsync()).ToDictionary(s => s.Id, s => s);
-        var users = (await _unitOfWork.Repository<AppUser>().GetAllAsync()).ToDictionary(u => u.Id, u => u);
+        var (students, users) = await LoadCoursePeopleAsync(courseId);
         var semesters = (await _unitOfWork.Repository<Semester>().GetAllAsync()).ToDictionary(s => s.Id, s => s.Name);
 
         async IAsyncEnumerable<IEnumerable<object?>> GetRowsAsync()
@@ -333,8 +342,7 @@ public class ExportService : IExportService
         var headers = new[] { "Course Code", "Course Title", "Semester", "Student ID", "Student Name", "Grade", "Evaluation" };
         var meta = GetMeta(format);
 
-        var students = (await _unitOfWork.Repository<Student>().GetAllAsync()).ToDictionary(s => s.Id, s => s);
-        var users = (await _unitOfWork.Repository<AppUser>().GetAllAsync()).ToDictionary(u => u.Id, u => u);
+        var (students, users) = await LoadCoursePeopleAsync(courseId);
         var semesters = (await _unitOfWork.Repository<Semester>().GetAllAsync()).ToDictionary(s => s.Id, s => s.Name);
 
         async IAsyncEnumerable<IEnumerable<object?>> GetRowsAsync()
