@@ -30,6 +30,11 @@ public class AuthorizationMatrixTests : IClassFixture<SimsWebApplicationFactory>
         ("/StudentPortal/Profile", StudentOnly),
         ("/StudentPortal/Registration", StudentOnly),
         ("/StudentPortal/MyGrades", StudentOnly),
+        ("/Students/Import", AdminOnly),
+        ("/Students/Export", AdminOnly),
+        ("/Courses/Export", AdminOnly),
+        ("/Reports", StaffOnly),
+        ("/Reports/Semester", AdminOnly),
     };
 
     public static IEnumerable<object[]> Matrix() =>
