@@ -43,12 +43,16 @@ public class GradeImportService : IGradeImportService
             return new ImportResult(0, 0, 0, new[] { new ImportError(1, "Missing required column(s): StudentId, Grade.") });
         }
 
-        // Two lookups for the whole file: enrollments of this course and the students behind them.
+        // Three lookups for the whole file: enrollments of this course, then the students and semesters behind them.
         var enrollments = (await _unitOfWork.Repository<Enrollment>().FindAsync(e => e.CourseId == courseId)).ToList();
         var studentIds = enrollments.Select(e => e.StudentId).ToHashSet();
         var codeByStudent = (await _unitOfWork.Repository<Student>().FindAsync(s => studentIds.Contains(s.Id))).ToDictionary(s => s.Id, s => s.StudentId);
+        var semesterIds = enrollments.Select(e => e.SemesterId).ToHashSet();
+        var startBySemester = (await _unitOfWork.Repository<Semester>().FindAsync(s => semesterIds.Contains(s.Id))).ToDictionary(s => s.Id, s => s.StartDate);
+
+        // A retaken course gives a student one enrollment per semester: ordering by start date makes the latest one win.
         var enrollmentByCode = new Dictionary<string, Enrollment>(StringComparer.OrdinalIgnoreCase);
-        foreach (var enrollment in enrollments)
+        foreach (var enrollment in enrollments.OrderBy(e => startBySemester.GetValueOrDefault(e.SemesterId)))
         {
             if (codeByStudent.TryGetValue(enrollment.StudentId, out var code)) enrollmentByCode[code] = enrollment;
         }

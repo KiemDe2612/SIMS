@@ -184,4 +184,28 @@ public class GradeImportServiceTests
         error.Message.Should().Contain("StudentId is required");
         _first.Grade.Should().Be(9);
     }
+
+    [Fact]
+    public async Task ImportAsync_StudentRetakingTheCourse_UpdatesOnlyTheLatestSemester()
+    {
+        // Arrange: the older enrollment is stored after the current one, so storage order cannot decide the result.
+        var oldSemester = TestDataBuilder.Semester().WithName("Fall 2025").Inactive().Build();
+        oldSemester.StartDate = new DateTime(2025, 9, 1);
+        var currentSemester = TestDataBuilder.Semester().Build();
+        await _uow.InMemory<Semester>().AddRangeAsync(new[] { oldSemester, currentSemester });
+        var student = TestDataBuilder.Student().WithStudentId("SE10003").Build();
+        await _uow.InMemory<Student>().AddAsync(student);
+        var current = TestDataBuilder.Enrollment().For(student.Id, _course.Id, currentSemester.Id).Build();
+        var previous = TestDataBuilder.Enrollment().For(student.Id, _course.Id, oldSemester.Id).WithGrade(3.0).Build();
+        await _uow.InMemory<Enrollment>().AddRangeAsync(new[] { current, previous });
+        using var csv = Csv("StudentId,Grade", "SE10003,8");
+
+        // Act
+        var result = await _service.ImportAsync(_course.Id, "owner-user", false, csv);
+
+        // Assert
+        result.Imported.Should().Be(1);
+        current.Grade.Should().Be(8);
+        previous.Grade.Should().Be(3.0);
+    }
 }
