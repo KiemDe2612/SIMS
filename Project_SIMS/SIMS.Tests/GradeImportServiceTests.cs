@@ -153,4 +153,35 @@ public class GradeImportServiceTests
 
         result.Errors.Should().ContainSingle().Which.Message.Should().Contain("Missing required column");
     }
+
+    [Fact]
+    public async Task ImportAsync_EmptyFile_ReturnsEmptyFileErrorWithoutSaving()
+    {
+        // Arrange
+        using var csv = new MemoryStream();
+
+        // Act
+        var result = await _service.ImportAsync(_course.Id, "owner-user", false, csv);
+
+        // Assert
+        result.Errors.Should().ContainSingle().Which.Message.Should().Contain("empty");
+        _uow.CompleteCallCount.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task ImportAsync_BlankStudentId_IsReportedAndOthersStillImported()
+    {
+        // Arrange
+        using var csv = Csv("StudentId,Grade", ",7", "SE10001,9");
+
+        // Act
+        var result = await _service.ImportAsync(_course.Id, "owner-user", false, csv);
+
+        // Assert
+        result.Imported.Should().Be(1);
+        var error = result.Errors.Should().ContainSingle().Which;
+        error.RowNumber.Should().Be(2);
+        error.Message.Should().Contain("StudentId is required");
+        _first.Grade.Should().Be(9);
+    }
 }
