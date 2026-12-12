@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ "main", "master" ]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     name: Build & Run Tests
@@ -24,6 +27,7 @@ jobs:
       run: dotnet restore Project_SIMS/SIMS.sln
 
     - name: Build solution
+      id: build
       run: dotnet build Project_SIMS/SIMS.sln --no-restore --configuration Release
 
     - name: Run Tests with Code Coverage
@@ -45,3 +49,9 @@ jobs:
       with:
         name: test-results
         path: TestResults/
+
+    - name: Run Security Tests
+      if: always() && steps.build.outcome == 'success'
+      run: >
+        dotnet test Project_SIMS/SIMS.sln --no-build --configuration Release
+        --filter "Category=Security"
