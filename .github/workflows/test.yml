@@ -27,7 +27,8 @@ jobs:
       run: dotnet restore Project_SIMS/SIMS.sln
 
     - name: Build solution
-      run: dotnet build Project_SIMS/SIMS.sln --no-restore --configuration Release
+      id: build
+      run:dotnet build Project_SIMS/SIMS.sln --no-restore --configuration Release
 
     - name: Run Tests with Code Coverage
       run: >
@@ -48,3 +49,9 @@ jobs:
       with:
         name: test-results
         path: TestResults/
+
+    - name: Run Security Tests
+      if: always() && steps.build.outcome == 'success'
+      run: >
+        dotnet test Project_SIMS/SIMS.sln --no-build --configuration Release
+        --filter "Category=Security"
