@@ -77,6 +77,32 @@ public class LargeDatasetSeederTests : IDisposable
         duplicates.Should().Be(0);
     }
 
+    [Theory]
+    [InlineData(26, 10)]
+    [InlineData(13, 10)]
+    [InlineData(5, 5)]
+    [InlineData(0, 0)]
+    public async Task SeedAsync_AnyCourseCount_EnrollsEachStudentInDistinctCourses(int courses, int expectedPerStudent)
+    {
+        await LargeDatasetSeeder.SeedAsync(_context, new LargeDatasetOptions(Students: 3, Courses: courses, EnrollmentsPerStudent: 10));
+
+        var pairs = await _context.Enrollments.Select(e => new { e.StudentId, e.CourseId }).ToListAsync();
+        pairs.Should().HaveCount(3 * expectedPerStudent);
+        pairs.Should().OnlyHaveUniqueItems();
+    }
+
+    [Fact]
+    public async Task SeedAsync_DefaultCourseCount_KeepsTheSameCoursePattern()
+    {
+        await LargeDatasetSeeder.SeedAsync(_context, new LargeDatasetOptions(Students: 1, Courses: 500, EnrollmentsPerStudent: 3));
+
+        var codes = await _context.Enrollments
+            .Join(_context.Courses, e => e.CourseId, c => c.Id, (_, c) => c.Code)
+            .OrderBy(code => code)
+            .ToListAsync();
+        codes.Should().Equal("LC008", "LC021", "LC034");
+    }
+
     public void Dispose()
     {
         _context.Dispose();

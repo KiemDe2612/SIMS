@@ -56,6 +56,24 @@ public class ImportCsvParserTests
     }
 
     [Fact]
+    public void ParseDocument_UnterminatedQuote_DropsBrokenRecordAndReportsLineOfQuote()
+    {
+        var document = CsvParser.ParseDocument("a,b\nc,d\ne,\"f\ng,h\n");
+
+        document.Records.Select(r => string.Join("|", r.Fields)).Should().Equal("a|b", "c|d");
+        document.UnterminatedQuoteLine.Should().Be(3);
+    }
+
+    [Fact]
+    public void ParseDocument_AllQuotesClosed_ReportsNoUnterminatedQuote()
+    {
+        var document = CsvParser.ParseDocument("a,\"b,c\"\n");
+
+        document.Records.Should().ContainSingle();
+        document.UnterminatedQuoteLine.Should().BeNull();
+    }
+
+    [Fact]
     public void Parse_EmptyTrailingField_IsKept()
     {
         var records = CsvParser.Parse("a,b,\n");
