@@ -58,4 +58,21 @@ public class AntiForgerySecurityTests : IClassFixture<SimsWebApplicationFactory>
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
     }
+
+    [Theory]
+    [InlineData("/Courses/Create", AppRoles.Administrator, SeedLookup.AdminEmail)]
+    [InlineData("/Courses/Edit/11111111-1111-1111-1111-111111111111", AppRoles.Administrator, SeedLookup.AdminEmail)]
+    [InlineData("/Students/Import", AppRoles.Administrator, SeedLookup.AdminEmail)]
+    [InlineData("/Students/Edit/11111111-1111-1111-1111-111111111111", AppRoles.Administrator, SeedLookup.AdminEmail)]
+    [InlineData("/Students/Delete/11111111-1111-1111-1111-111111111111", AppRoles.Administrator, SeedLookup.AdminEmail)]
+    [InlineData("/Faculty/ImportGrades/11111111-1111-1111-1111-111111111111", AppRoles.Faculty, SeedLookup.FacultyEmail)]
+    [InlineData("/StudentPortal/Drop", AppRoles.Student, SeedLookup.StudentEmail)]
+    public async Task Post_WithoutToken_IsRejectedWithBadRequest(string url, string role, string email)
+    {
+        using var client = _factory.CreateClientAs(role, await SeedLookup.GetUserIdAsync(_factory, email));
+
+        var response = await client.SendAsync(AntiForgeryHelper.BuildPost(url, new Dictionary<string, string>(), token: null, cookieHeader: string.Empty));
+
+        response.StatusCode.Should().Be(HttpStatusCode.BadRequest, $"{url} must not accept a POST without a token");
+    }
 }
