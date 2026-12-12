@@ -225,6 +225,31 @@ public class ImportStudentServiceTests
         result.Errors.Should().ContainSingle().Which.Message.Should().Contain("never closed");
     }
 
+    [Theory]
+    [InlineData(Header, "SE10001,An,Le,an@test.local,2003-05-10,12 Tran Phu, Hanoi,SE")]
+    [InlineData("StudentId,FirstName,LastName,Email,DateOfBirth,DepartmentCode,Address", "SE10001,An,Le,an@test.local,2003-05-10,SE,12 Tran Phu, Hanoi")]
+    public async Task ImportAsync_UnquotedCommaAddsAValue_SkipsRowInsteadOfShiftingOrCuttingData(string header, string row)
+    {
+        using var csv = Csv(header, row);
+
+        var result = await _service.ImportAsync(csv);
+
+        result.Imported.Should().Be(0);
+        result.Skipped.Should().Be(1);
+        result.Errors.Should().ContainSingle().Which.Message.Should().Contain("8 values").And.Contain("7 columns");
+    }
+
+    [Fact]
+    public async Task ImportAsync_EmptyValuesAfterTheLastColumn_AreIgnored()
+    {
+        using var csv = Csv(Header, Row(1) + ",,");
+
+        var result = await _service.ImportAsync(csv);
+
+        result.Imported.Should().Be(1);
+        result.Errors.Should().BeEmpty();
+    }
+
     [Fact]
     public async Task ImportAsync_EmptyFile_ReturnsError()
     {

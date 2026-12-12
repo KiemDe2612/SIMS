@@ -78,6 +78,15 @@ public class StudentImportService : IStudentImportService
         {
             cancellationToken.ThrowIfCancellationRequested();
             var (lineNumber, fields) = records[i];
+            var columnCount = records[0].Fields.Length;
+            // Extra values mean an unquoted comma moved data into the wrong column; empty ones (spreadsheet exports) are harmless.
+            if (fields.Skip(columnCount).Any(value => !string.IsNullOrWhiteSpace(value)))
+            {
+                errors.Add(new ImportError(lineNumber,
+                    $"The row has {fields.Length} values but the header has {columnCount} columns. Put values that contain a comma in double quotes."));
+                continue;
+            }
+
             var row = ToRow(lineNumber, fields, columnIndex);
             var rowErrors = Validate(row, departmentsByCode, knownStudentIds, knownEmails, seenInFile, seenEmailsInFile, out var departmentId, out var dateOfBirth);
 
